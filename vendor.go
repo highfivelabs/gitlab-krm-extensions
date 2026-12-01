@@ -14,6 +14,8 @@ import (
 var Vendor = &rest.Vendor{
 	Name:           "gitlab",
 	DefaultBaseURL: "https://gitlab.com/api/v4",
+	// No AllowedHosts: GitLab is gitlab.com or a customer's own instance, at any host; under the
+	// "public" endpoint policy (--endpoints), any public https host.
 	CredentialKeys: []string{"token"},
 	Authorize:      func(r *http.Request, c map[string]string) { r.Header.Set("PRIVATE-TOKEN", c["token"]) },
 	// The GraphQL kinds' endpoint, /api/graphql, takes the place of the
