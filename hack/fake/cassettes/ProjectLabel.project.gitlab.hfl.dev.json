@@ -12,21 +12,21 @@
       "body": "{\"color\":\"#FF0000\",\"name\":\"{{name}}\"}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"closed_issues_count\":0,\"color\":\"#FF0000\",\"description_html\":\"\\u003cp\\u003eBug reported by user\\u003c/p\\u003e\",\"id\":1,\"is_project_label\":true,\"name\":\"{{name}}\",\"open_issues_count\":1,\"open_merge_requests_count\":1,\"subscribed\":false,\"text_color\":\"#FFFFFF\"}\n"
+      "response": "{\"closed_issues_count\":0,\"color\":\"#FF0000\",\"description_html\":\"\\u003cp\\u003eBug reported by user\\u003c/p\\u003e\",\"is_project_label\":true,\"name\":\"{{name}}\",\"open_issues_count\":1,\"open_merge_requests_count\":1,\"subscribed\":false,\"text_color\":\"#FFFFFF\"}\n"
     },
     {
       "method": "GET",
       "path": "/projects/280000002/labels/{{name}}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"closed_issues_count\":0,\"color\":\"#FF0000\",\"description_html\":\"\\u003cp\\u003eBug reported by user\\u003c/p\\u003e\",\"id\":1,\"is_project_label\":true,\"name\":\"{{name}}\",\"open_issues_count\":1,\"open_merge_requests_count\":1,\"subscribed\":false,\"text_color\":\"#FFFFFF\"}\n"
+      "response": "{\"closed_issues_count\":0,\"color\":\"#FF0000\",\"description_html\":\"\\u003cp\\u003eBug reported by user\\u003c/p\\u003e\",\"is_project_label\":true,\"name\":\"{{name}}\",\"open_issues_count\":1,\"open_merge_requests_count\":1,\"subscribed\":false,\"text_color\":\"#FFFFFF\"}\n"
     },
     {
       "method": "GET",
       "path": "/projects/280000002/labels/{{name}}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"closed_issues_count\":0,\"color\":\"#FF0000\",\"description_html\":\"\\u003cp\\u003eBug reported by user\\u003c/p\\u003e\",\"id\":1,\"is_project_label\":true,\"name\":\"{{name}}\",\"open_issues_count\":1,\"open_merge_requests_count\":1,\"subscribed\":false,\"text_color\":\"#FFFFFF\"}\n"
+      "response": "{\"closed_issues_count\":0,\"color\":\"#FF0000\",\"description_html\":\"\\u003cp\\u003eBug reported by user\\u003c/p\\u003e\",\"is_project_label\":true,\"name\":\"{{name}}\",\"open_issues_count\":1,\"open_merge_requests_count\":1,\"subscribed\":false,\"text_color\":\"#FFFFFF\"}\n"
     },
     {
       "method": "PUT",
@@ -34,14 +34,14 @@
       "body": "{\"color\":\"#00FF00\",\"name\":\"{{name}}\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"closed_issues_count\":0,\"color\":\"#00FF00\",\"description_html\":\"\\u003cp\\u003eBug reported by user\\u003c/p\\u003e\",\"id\":1,\"is_project_label\":true,\"name\":\"{{name}}\",\"open_issues_count\":1,\"open_merge_requests_count\":1,\"subscribed\":false,\"text_color\":\"#FFFFFF\"}\n"
+      "response": "{\"closed_issues_count\":0,\"color\":\"#00FF00\",\"description_html\":\"\\u003cp\\u003eBug reported by user\\u003c/p\\u003e\",\"is_project_label\":true,\"name\":\"{{name}}\",\"open_issues_count\":1,\"open_merge_requests_count\":1,\"subscribed\":false,\"text_color\":\"#FFFFFF\"}\n"
     },
     {
       "method": "GET",
       "path": "/projects/280000002/labels/{{name}}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"closed_issues_count\":0,\"color\":\"#00FF00\",\"description_html\":\"\\u003cp\\u003eBug reported by user\\u003c/p\\u003e\",\"id\":1,\"is_project_label\":true,\"name\":\"{{name}}\",\"open_issues_count\":1,\"open_merge_requests_count\":1,\"subscribed\":false,\"text_color\":\"#FFFFFF\"}\n"
+      "response": "{\"closed_issues_count\":0,\"color\":\"#00FF00\",\"description_html\":\"\\u003cp\\u003eBug reported by user\\u003c/p\\u003e\",\"is_project_label\":true,\"name\":\"{{name}}\",\"open_issues_count\":1,\"open_merge_requests_count\":1,\"subscribed\":false,\"text_color\":\"#FFFFFF\"}\n"
     },
     {
       "method": "PUT",
@@ -49,14 +49,14 @@
       "body": "{\"color\":\"#0000FF\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"closed_issues_count\":0,\"color\":\"#0000FF\",\"description_html\":\"\\u003cp\\u003eBug reported by user\\u003c/p\\u003e\",\"id\":1,\"is_project_label\":true,\"name\":\"{{name}}\",\"open_issues_count\":1,\"open_merge_requests_count\":1,\"subscribed\":false,\"text_color\":\"#FFFFFF\"}\n"
+      "response": "{\"closed_issues_count\":0,\"color\":\"#0000FF\",\"description_html\":\"\\u003cp\\u003eBug reported by user\\u003c/p\\u003e\",\"is_project_label\":true,\"name\":\"{{name}}\",\"open_issues_count\":1,\"open_merge_requests_count\":1,\"subscribed\":false,\"text_color\":\"#FFFFFF\"}\n"
     },
     {
       "method": "GET",
       "path": "/projects/280000002/labels/{{name}}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"closed_issues_count\":0,\"color\":\"#0000FF\",\"description_html\":\"\\u003cp\\u003eBug reported by user\\u003c/p\\u003e\",\"id\":1,\"is_project_label\":true,\"name\":\"{{name}}\",\"open_issues_count\":1,\"open_merge_requests_count\":1,\"subscribed\":false,\"text_color\":\"#FFFFFF\"}\n"
+      "response": "{\"closed_issues_count\":0,\"color\":\"#0000FF\",\"description_html\":\"\\u003cp\\u003eBug reported by user\\u003c/p\\u003e\",\"is_project_label\":true,\"name\":\"{{name}}\",\"open_issues_count\":1,\"open_merge_requests_count\":1,\"subscribed\":false,\"text_color\":\"#FFFFFF\"}\n"
     },
     {
       "method": "PUT",
@@ -64,14 +64,14 @@
       "body": "{\"color\":\"#00FF00\",\"name\":\"{{name}}\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"closed_issues_count\":0,\"color\":\"#00FF00\",\"description_html\":\"\\u003cp\\u003eBug reported by user\\u003c/p\\u003e\",\"id\":1,\"is_project_label\":true,\"name\":\"{{name}}\",\"open_issues_count\":1,\"open_merge_requests_count\":1,\"subscribed\":false,\"text_color\":\"#FFFFFF\"}\n"
+      "response": "{\"closed_issues_count\":0,\"color\":\"#00FF00\",\"description_html\":\"\\u003cp\\u003eBug reported by user\\u003c/p\\u003e\",\"is_project_label\":true,\"name\":\"{{name}}\",\"open_issues_count\":1,\"open_merge_requests_count\":1,\"subscribed\":false,\"text_color\":\"#FFFFFF\"}\n"
     },
     {
       "method": "GET",
       "path": "/projects/280000002/labels/{{name}}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"closed_issues_count\":0,\"color\":\"#00FF00\",\"description_html\":\"\\u003cp\\u003eBug reported by user\\u003c/p\\u003e\",\"id\":1,\"is_project_label\":true,\"name\":\"{{name}}\",\"open_issues_count\":1,\"open_merge_requests_count\":1,\"subscribed\":false,\"text_color\":\"#FFFFFF\"}\n"
+      "response": "{\"closed_issues_count\":0,\"color\":\"#00FF00\",\"description_html\":\"\\u003cp\\u003eBug reported by user\\u003c/p\\u003e\",\"is_project_label\":true,\"name\":\"{{name}}\",\"open_issues_count\":1,\"open_merge_requests_count\":1,\"subscribed\":false,\"text_color\":\"#FFFFFF\"}\n"
     },
     {
       "method": "DELETE",

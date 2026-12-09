@@ -20,21 +20,21 @@
       "body": "{\"merge_access_level\":40,\"name\":\"{{name}}\",\"push_access_level\":40}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"id\":1,\"inherited\":true,\"merge_access_levels\":[],\"name\":\"{{name}}\",\"push_access_levels\":[],\"unprotect_access_levels\":[]}\n"
+      "response": "{\"inherited\":true,\"merge_access_levels\":[],\"name\":\"{{name}}\",\"push_access_levels\":[],\"unprotect_access_levels\":[]}\n"
     },
     {
       "method": "GET",
       "path": "/projects/280000002/protected_branches/{{name}}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"id\":1,\"inherited\":true,\"merge_access_levels\":[],\"name\":\"{{name}}\",\"push_access_levels\":[],\"unprotect_access_levels\":[]}\n"
+      "response": "{\"inherited\":true,\"merge_access_levels\":[],\"name\":\"{{name}}\",\"push_access_levels\":[],\"unprotect_access_levels\":[]}\n"
     },
     {
       "method": "GET",
       "path": "/projects/280000002/protected_branches/{{name}}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"id\":1,\"inherited\":true,\"merge_access_levels\":[],\"name\":\"{{name}}\",\"push_access_levels\":[],\"unprotect_access_levels\":[]}\n"
+      "response": "{\"inherited\":true,\"merge_access_levels\":[],\"name\":\"{{name}}\",\"push_access_levels\":[],\"unprotect_access_levels\":[]}\n"
     },
     {
       "method": "PATCH",
@@ -42,14 +42,14 @@
       "body": "{\"allow_force_push\":true,\"merge_access_level\":40,\"name\":\"{{name}}\",\"push_access_level\":40}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"allow_force_push\":true,\"id\":1,\"inherited\":true,\"merge_access_levels\":[],\"name\":\"{{name}}\",\"push_access_levels\":[],\"unprotect_access_levels\":[]}\n"
+      "response": "{\"allow_force_push\":true,\"inherited\":true,\"merge_access_levels\":[],\"name\":\"{{name}}\",\"push_access_levels\":[],\"unprotect_access_levels\":[]}\n"
     },
     {
       "method": "GET",
       "path": "/projects/280000002/protected_branches/{{name}}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"allow_force_push\":true,\"id\":1,\"inherited\":true,\"merge_access_levels\":[],\"name\":\"{{name}}\",\"push_access_levels\":[],\"unprotect_access_levels\":[]}\n"
+      "response": "{\"allow_force_push\":true,\"inherited\":true,\"merge_access_levels\":[],\"name\":\"{{name}}\",\"push_access_levels\":[],\"unprotect_access_levels\":[]}\n"
     },
     {
       "method": "PATCH",
@@ -57,14 +57,14 @@
       "body": "{\"allow_force_push\":false}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"allow_force_push\":false,\"id\":1,\"inherited\":true,\"merge_access_levels\":[],\"name\":\"{{name}}\",\"push_access_levels\":[],\"unprotect_access_levels\":[]}\n"
+      "response": "{\"allow_force_push\":false,\"inherited\":true,\"merge_access_levels\":[],\"name\":\"{{name}}\",\"push_access_levels\":[],\"unprotect_access_levels\":[]}\n"
     },
     {
       "method": "GET",
       "path": "/projects/280000002/protected_branches/{{name}}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"allow_force_push\":false,\"id\":1,\"inherited\":true,\"merge_access_levels\":[],\"name\":\"{{name}}\",\"push_access_levels\":[],\"unprotect_access_levels\":[]}\n"
+      "response": "{\"allow_force_push\":false,\"inherited\":true,\"merge_access_levels\":[],\"name\":\"{{name}}\",\"push_access_levels\":[],\"unprotect_access_levels\":[]}\n"
     },
     {
       "method": "PATCH",
@@ -72,14 +72,14 @@
       "body": "{\"allow_force_push\":true,\"merge_access_level\":40,\"name\":\"{{name}}\",\"push_access_level\":40}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"allow_force_push\":true,\"id\":1,\"inherited\":true,\"merge_access_levels\":[],\"name\":\"{{name}}\",\"push_access_levels\":[],\"unprotect_access_levels\":[]}\n"
+      "response": "{\"allow_force_push\":true,\"inherited\":true,\"merge_access_levels\":[],\"name\":\"{{name}}\",\"push_access_levels\":[],\"unprotect_access_levels\":[]}\n"
     },
     {
       "method": "GET",
       "path": "/projects/280000002/protected_branches/{{name}}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"allow_force_push\":true,\"id\":1,\"inherited\":true,\"merge_access_levels\":[],\"name\":\"{{name}}\",\"push_access_levels\":[],\"unprotect_access_levels\":[]}\n"
+      "response": "{\"allow_force_push\":true,\"inherited\":true,\"merge_access_levels\":[],\"name\":\"{{name}}\",\"push_access_levels\":[],\"unprotect_access_levels\":[]}\n"
     },
     {
       "method": "DELETE",
