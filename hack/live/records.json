@@ -9,10 +9,10 @@
       "delete",
       "gone"
     ],
-    "run": "hfl-live-2611170145-4330",
-    "date": "2026-11-17T01:46:21Z",
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T19:54:34Z",
     "target": "GitLab 19.5.5",
-    "lastPass": "2026-11-17T01:46:21Z"
+    "lastPass": "2026-12-09T19:54:34Z"
   },
   "ApplicationAppearance.application.gitlab.hfl.dev": {
     "result": "pass",
@@ -23,10 +23,10 @@
       "drift",
       "delete"
     ],
-    "run": "hfl-live-2611170145-4330",
-    "date": "2026-11-17T01:46:22Z",
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T19:54:35Z",
     "target": "GitLab 19.5.5",
-    "lastPass": "2026-11-17T01:46:22Z"
+    "lastPass": "2026-12-09T19:54:35Z"
   },
   "ApplicationSettings.application.gitlab.hfl.dev": {
     "result": "pass",
@@ -37,10 +37,10 @@
       "drift",
       "delete"
     ],
-    "run": "hfl-live-2611170145-4330",
-    "date": "2026-11-17T01:46:22Z",
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T19:54:36Z",
     "target": "GitLab 19.5.5",
-    "lastPass": "2026-11-17T01:46:22Z"
+    "lastPass": "2026-12-09T19:54:36Z"
   },
   "Branch.branch.gitlab.hfl.dev": {
     "result": "pass",
@@ -50,10 +50,10 @@
       "delete",
       "gone"
     ],
-    "run": "hfl-live-2611170145-4330",
-    "date": "2026-11-17T01:46:13Z",
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T19:54:21Z",
     "target": "GitLab 19.5.5",
-    "lastPass": "2026-11-17T01:46:13Z"
+    "lastPass": "2026-12-09T19:54:21Z"
   },
   "BranchProtection.branch.gitlab.hfl.dev": {
     "result": "pass",
@@ -65,10 +65,10 @@
       "delete",
       "gone"
     ],
-    "run": "hfl-live-2611170145-4330",
-    "date": "2026-11-17T01:46:14Z",
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T19:54:23Z",
     "target": "GitLab 19.5.5",
-    "lastPass": "2026-11-17T01:46:14Z"
+    "lastPass": "2026-12-09T19:54:23Z"
   },
   "ClusterAgent.cluster.gitlab.hfl.dev": {
     "result": "pass",
@@ -78,10 +78,10 @@
       "delete",
       "gone"
     ],
-    "run": "hfl-live-2611170145-4330",
-    "date": "2026-11-17T01:46:22Z",
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T19:54:36Z",
     "target": "GitLab 19.5.5",
-    "lastPass": "2026-11-17T01:46:22Z"
+    "lastPass": "2026-12-09T19:54:36Z"
   },
   "ClusterAgentToken.cluster.gitlab.hfl.dev": {
     "result": "pass",
@@ -90,10 +90,10 @@
       "read",
       "delete"
     ],
-    "run": "hfl-live-2611170145-4330",
-    "date": "2026-11-17T01:46:23Z",
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T19:54:37Z",
     "target": "GitLab 19.5.5",
-    "lastPass": "2026-11-17T01:46:23Z"
+    "lastPass": "2026-12-09T19:54:37Z"
   },
   "DeployKey.deploy.gitlab.hfl.dev": {
     "result": "pass",
@@ -105,10 +105,39 @@
       "delete",
       "gone"
     ],
-    "run": "hfl-live-2611170145-4330",
-    "date": "2026-11-17T01:46:16Z",
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T19:54:26Z",
     "target": "GitLab 19.5.5",
-    "lastPass": "2026-11-17T01:46:16Z"
+    "lastPass": "2026-12-09T19:54:26Z"
+  },
+  "DeployKeyEnable.deploy.gitlab.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T20:00:16Z",
+    "target": "GitLab 19.5.5",
+    "lastPass": "2026-12-09T20:00:16Z"
+  },
+  "GlobalLevelNotifications.global.gitlab.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete"
+    ],
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T20:00:10Z",
+    "target": "GitLab 19.5.5",
+    "lastPass": "2026-12-09T20:00:10Z"
   },
   "Group.group.gitlab.hfl.dev": {
     "result": "pass",
@@ -119,10 +148,10 @@
       "drift",
       "delete"
     ],
-    "run": "hfl-live-2611170145-4330",
-    "date": "2026-11-17T01:45:53Z",
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T19:52:20Z",
     "target": "GitLab 19.5.5",
-    "lastPass": "2026-11-17T01:45:53Z"
+    "lastPass": "2026-12-09T19:52:20Z"
   },
   "GroupAccessToken.group.gitlab.hfl.dev": {
     "result": "pass",
@@ -131,10 +160,10 @@
       "read",
       "delete"
     ],
-    "run": "hfl-live-2611170145-4330",
-    "date": "2026-11-17T01:46:18Z",
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T19:54:29Z",
     "target": "GitLab 19.5.5",
-    "lastPass": "2026-11-17T01:46:18Z"
+    "lastPass": "2026-12-09T19:54:29Z"
   },
   "GroupBadge.group.gitlab.hfl.dev": {
     "result": "pass",
@@ -146,18 +175,25 @@
       "delete",
       "gone"
     ],
-    "run": "hfl-live-2611170145-4330",
-    "date": "2026-11-17T01:46:17Z",
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T19:54:28Z",
     "target": "GitLab 19.5.5",
-    "lastPass": "2026-11-17T01:46:17Z"
+    "lastPass": "2026-12-09T19:54:28Z"
   },
-  "GroupBranchProtection.group.gitlab.hfl.dev": {
-    "result": "fail",
-    "steps": [],
-    "reason": "create: reconcile: create: not found (SyncFailed: create: not found)",
-    "run": "hfl-live-2611151732-41d8",
-    "date": "2026-11-15T17:37:14Z",
-    "target": "GitLab 19.5.5"
+  "GroupCluster.group.gitlab.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T20:00:44Z",
+    "target": "GitLab 19.5.5",
+    "lastPass": "2026-12-09T20:00:44Z"
   },
   "GroupCustomAttribute.group.gitlab.hfl.dev": {
     "result": "pass",
@@ -169,10 +205,38 @@
       "delete",
       "gone"
     ],
-    "run": "hfl-live-2611170145-4330",
-    "date": "2026-11-17T01:46:17Z",
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T19:54:29Z",
     "target": "GitLab 19.5.5",
-    "lastPass": "2026-11-17T01:46:17Z"
+    "lastPass": "2026-12-09T19:54:29Z"
+  },
+  "GroupDependencyProxy.group.gitlab.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete"
+    ],
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T20:00:37Z",
+    "target": "GitLab 19.5.5",
+    "lastPass": "2026-12-09T20:00:37Z"
+  },
+  "GroupDependencyProxyImageTtlPolicy.group.gitlab.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete"
+    ],
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T20:00:38Z",
+    "target": "GitLab 19.5.5",
+    "lastPass": "2026-12-09T20:00:38Z"
   },
   "GroupDeployToken.group.gitlab.hfl.dev": {
     "result": "pass",
@@ -182,18 +246,79 @@
       "delete",
       "gone"
     ],
-    "run": "hfl-live-2611170145-4330",
-    "date": "2026-11-17T01:46:18Z",
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T19:54:29Z",
     "target": "GitLab 19.5.5",
-    "lastPass": "2026-11-17T01:46:18Z"
+    "lastPass": "2026-12-09T19:54:29Z"
   },
-  "GroupHook.group.gitlab.hfl.dev": {
-    "result": "fail",
-    "steps": [],
-    "reason": "create: reconcile: create: not found (SyncFailed: create: not found)",
-    "run": "hfl-live-2611151732-41d8",
-    "date": "2026-11-15T17:37:14Z",
-    "target": "GitLab 19.5.5"
+  "GroupIntegrationDatadog.group.gitlab.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete"
+    ],
+    "run": "hfl-live-2612092018-62f5",
+    "date": "2026-12-09T20:18:29Z",
+    "target": "GitLab 19.5.5",
+    "lastPass": "2026-12-09T20:18:29Z"
+  },
+  "GroupIntegrationHarbor.group.gitlab.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "delete"
+    ],
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T20:00:37Z",
+    "target": "GitLab 19.5.5",
+    "lastPass": "2026-12-09T20:00:37Z"
+  },
+  "GroupIntegrationJira.group.gitlab.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete"
+    ],
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T20:00:36Z",
+    "target": "GitLab 19.5.5",
+    "lastPass": "2026-12-09T20:00:36Z"
+  },
+  "GroupIntegrationMattermost.group.gitlab.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete"
+    ],
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T20:00:32Z",
+    "target": "GitLab 19.5.5",
+    "lastPass": "2026-12-09T20:00:32Z"
+  },
+  "GroupIntegrationMicrosoftTeams.group.gitlab.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete"
+    ],
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T20:00:33Z",
+    "target": "GitLab 19.5.5",
+    "lastPass": "2026-12-09T20:00:33Z"
   },
   "GroupLabel.group.gitlab.hfl.dev": {
     "result": "pass",
@@ -205,10 +330,10 @@
       "delete",
       "gone"
     ],
-    "run": "hfl-live-2611170145-4330",
-    "date": "2026-11-17T01:46:16Z",
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T19:54:27Z",
     "target": "GitLab 19.5.5",
-    "lastPass": "2026-11-17T01:46:16Z"
+    "lastPass": "2026-12-09T19:54:27Z"
   },
   "GroupMembership.group.gitlab.hfl.dev": {
     "result": "pass",
@@ -220,26 +345,10 @@
       "delete",
       "gone"
     ],
-    "run": "hfl-live-2611170145-4330",
-    "date": "2026-11-17T01:46:19Z",
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T19:54:31Z",
     "target": "GitLab 19.5.5",
-    "lastPass": "2026-11-17T01:46:19Z"
-  },
-  "GroupProtectedEnvironment.group.gitlab.hfl.dev": {
-    "result": "fail",
-    "steps": [],
-    "reason": "create: reconcile: create: not found (SyncFailed: create: not found)",
-    "run": "hfl-live-2611151732-41d8",
-    "date": "2026-11-15T17:37:14Z",
-    "target": "GitLab 19.5.5"
-  },
-  "GroupSamlLink.group.gitlab.hfl.dev": {
-    "result": "fail",
-    "steps": [],
-    "reason": "create: reconcile: create: not found (SyncFailed: create: not found)",
-    "run": "hfl-live-2611151732-41d8",
-    "date": "2026-11-15T17:39:12Z",
-    "target": "GitLab 19.5.5"
+    "lastPass": "2026-12-09T19:54:31Z"
   },
   "GroupServiceAccount.group.gitlab.hfl.dev": {
     "result": "pass",
@@ -251,10 +360,35 @@
       "delete",
       "gone"
     ],
-    "run": "hfl-live-2611170145-4330",
-    "date": "2026-11-17T01:48:04Z",
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T19:56:03Z",
     "target": "GitLab 19.5.5",
-    "lastPass": "2026-11-17T01:48:04Z"
+    "lastPass": "2026-12-09T19:56:03Z"
+  },
+  "GroupServiceAccountAccessToken.group.gitlab.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "delete"
+    ],
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T20:00:19Z",
+    "target": "GitLab 19.5.5",
+    "lastPass": "2026-12-09T20:00:19Z"
+  },
+  "GroupShareGroup.group.gitlab.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T20:00:19Z",
+    "target": "GitLab 19.5.5",
+    "lastPass": "2026-12-09T20:00:19Z"
   },
   "GroupVariable.group.gitlab.hfl.dev": {
     "result": "pass",
@@ -266,10 +400,69 @@
       "delete",
       "gone"
     ],
-    "run": "hfl-live-2611170145-4330",
-    "date": "2026-11-17T01:46:17Z",
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T19:54:27Z",
     "target": "GitLab 19.5.5",
-    "lastPass": "2026-11-17T01:46:17Z"
+    "lastPass": "2026-12-09T19:54:27Z"
+  },
+  "InstanceCluster.instance.gitlab.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T20:00:45Z",
+    "target": "GitLab 19.5.5",
+    "lastPass": "2026-12-09T20:00:45Z"
+  },
+  "InstanceServiceAccount.instance.gitlab.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T20:00:06Z",
+    "target": "GitLab 19.5.5",
+    "lastPass": "2026-12-09T20:00:06Z"
+  },
+  "InstanceVariable.instance.gitlab.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T19:58:05Z",
+    "target": "GitLab 19.5.5",
+    "lastPass": "2026-12-09T19:58:05Z"
+  },
+  "IntegrationSlack.integration.gitlab.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete"
+    ],
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T20:00:20Z",
+    "target": "GitLab 19.5.5",
+    "lastPass": "2026-12-09T20:00:20Z"
   },
   "PagesDomain.pages.gitlab.hfl.dev": {
     "result": "pass",
@@ -280,10 +473,22 @@
       "delete",
       "gone"
     ],
-    "run": "hfl-live-2611170145-4330",
-    "date": "2026-11-17T01:46:27Z",
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T19:54:44Z",
     "target": "GitLab 19.5.5",
-    "lastPass": "2026-11-17T01:46:27Z"
+    "lastPass": "2026-12-09T19:54:44Z"
+  },
+  "PersonalAccessToken.personal.gitlab.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "delete"
+    ],
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T20:00:07Z",
+    "target": "GitLab 19.5.5",
+    "lastPass": "2026-12-09T20:00:07Z"
   },
   "PipelineSchedule.pipeline.gitlab.hfl.dev": {
     "result": "pass",
@@ -295,10 +500,10 @@
       "delete",
       "gone"
     ],
-    "run": "hfl-live-2611170145-4330",
-    "date": "2026-11-17T01:46:12Z",
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T19:54:19Z",
     "target": "GitLab 19.5.5",
-    "lastPass": "2026-11-17T01:46:12Z"
+    "lastPass": "2026-12-09T19:54:19Z"
   },
   "PipelineScheduleVariable.pipeline.gitlab.hfl.dev": {
     "result": "pass",
@@ -310,10 +515,10 @@
       "delete",
       "gone"
     ],
-    "run": "hfl-live-2611170145-4330",
-    "date": "2026-11-17T01:46:24Z",
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T19:54:38Z",
     "target": "GitLab 19.5.5",
-    "lastPass": "2026-11-17T01:46:24Z"
+    "lastPass": "2026-12-09T19:54:38Z"
   },
   "PipelineTrigger.pipeline.gitlab.hfl.dev": {
     "result": "pass",
@@ -325,10 +530,10 @@
       "delete",
       "gone"
     ],
-    "run": "hfl-live-2611170145-4330",
-    "date": "2026-11-17T01:46:12Z",
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T19:54:19Z",
     "target": "GitLab 19.5.5",
-    "lastPass": "2026-11-17T01:46:12Z"
+    "lastPass": "2026-12-09T19:54:19Z"
   },
   "Project.project.gitlab.hfl.dev": {
     "result": "pass",
@@ -339,10 +544,10 @@
       "drift",
       "delete"
     ],
-    "run": "hfl-live-2611170145-4330",
-    "date": "2026-11-17T01:45:52Z",
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T19:52:19Z",
     "target": "GitLab 19.5.5",
-    "lastPass": "2026-11-17T01:45:52Z"
+    "lastPass": "2026-12-09T19:52:19Z"
   },
   "ProjectAccessToken.project.gitlab.hfl.dev": {
     "result": "pass",
@@ -351,18 +556,10 @@
       "read",
       "delete"
     ],
-    "run": "hfl-live-2611170145-4330",
-    "date": "2026-11-17T01:46:16Z",
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T19:54:25Z",
     "target": "GitLab 19.5.5",
-    "lastPass": "2026-11-17T01:46:16Z"
-  },
-  "ProjectApprovalRule.project.gitlab.hfl.dev": {
-    "result": "fail",
-    "steps": [],
-    "reason": "create: reconcile: create: not found (SyncFailed: create: not found)",
-    "run": "hfl-live-2611151732-41d8",
-    "date": "2026-11-15T17:37:15Z",
-    "target": "GitLab 19.5.5"
+    "lastPass": "2026-12-09T19:54:25Z"
   },
   "ProjectBadge.project.gitlab.hfl.dev": {
     "result": "pass",
@@ -374,10 +571,66 @@
       "delete",
       "gone"
     ],
-    "run": "hfl-live-2611170145-4330",
-    "date": "2026-11-17T01:46:08Z",
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T19:54:13Z",
     "target": "GitLab 19.5.5",
-    "lastPass": "2026-11-17T01:46:08Z"
+    "lastPass": "2026-12-09T19:54:13Z"
+  },
+  "ProjectCicdCatalog.project.gitlab.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T20:00:39Z",
+    "target": "GitLab 19.5.5",
+    "lastPass": "2026-12-09T20:00:39Z"
+  },
+  "ProjectCluster.project.gitlab.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T20:00:43Z",
+    "target": "GitLab 19.5.5",
+    "lastPass": "2026-12-09T20:00:43Z"
+  },
+  "ProjectContainerRepositoryProtection.project.gitlab.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T20:00:42Z",
+    "target": "GitLab 19.5.5",
+    "lastPass": "2026-12-09T20:00:42Z"
+  },
+  "ProjectContainerTagProtection.project.gitlab.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T20:00:42Z",
+    "target": "GitLab 19.5.5",
+    "lastPass": "2026-12-09T20:00:42Z"
   },
   "ProjectCustomAttribute.project.gitlab.hfl.dev": {
     "result": "pass",
@@ -389,10 +642,10 @@
       "delete",
       "gone"
     ],
-    "run": "hfl-live-2611170145-4330",
-    "date": "2026-11-17T01:46:17Z",
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T19:54:28Z",
     "target": "GitLab 19.5.5",
-    "lastPass": "2026-11-17T01:46:17Z"
+    "lastPass": "2026-12-09T19:54:28Z"
   },
   "ProjectDeployToken.project.gitlab.hfl.dev": {
     "result": "pass",
@@ -402,10 +655,10 @@
       "delete",
       "gone"
     ],
-    "run": "hfl-live-2611170145-4330",
-    "date": "2026-11-17T01:46:15Z",
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T19:54:25Z",
     "target": "GitLab 19.5.5",
-    "lastPass": "2026-11-17T01:46:15Z"
+    "lastPass": "2026-12-09T19:54:25Z"
   },
   "ProjectEnvironment.project.gitlab.hfl.dev": {
     "result": "pass",
@@ -417,10 +670,23 @@
       "delete",
       "gone"
     ],
-    "run": "hfl-live-2611170145-4330",
-    "date": "2026-11-17T01:46:13Z",
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T19:54:20Z",
     "target": "GitLab 19.5.5",
-    "lastPass": "2026-11-17T01:46:13Z"
+    "lastPass": "2026-12-09T19:54:20Z"
+  },
+  "ProjectErrorTrackingClientKey.project.gitlab.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T20:00:14Z",
+    "target": "GitLab 19.5.5",
+    "lastPass": "2026-12-09T20:00:14Z"
   },
   "ProjectErrorTrackingSettings.project.gitlab.hfl.dev": {
     "result": "pass",
@@ -430,10 +696,10 @@
       "update",
       "delete"
     ],
-    "run": "hfl-live-2611170145-4330",
-    "date": "2026-11-17T01:46:24Z",
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T19:54:38Z",
     "target": "GitLab 19.5.5",
-    "lastPass": "2026-11-17T01:46:24Z"
+    "lastPass": "2026-12-09T19:54:38Z"
   },
   "ProjectFeatureFlag.project.gitlab.hfl.dev": {
     "result": "pass",
@@ -445,10 +711,10 @@
       "delete",
       "gone"
     ],
-    "run": "hfl-live-2611170145-4330",
-    "date": "2026-11-17T01:46:25Z",
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T19:54:40Z",
     "target": "GitLab 19.5.5",
-    "lastPass": "2026-11-17T01:46:25Z"
+    "lastPass": "2026-12-09T19:54:40Z"
   },
   "ProjectFeatureFlagUserList.project.gitlab.hfl.dev": {
     "result": "pass",
@@ -460,10 +726,10 @@
       "delete",
       "gone"
     ],
-    "run": "hfl-live-2611170145-4330",
-    "date": "2026-11-17T01:46:25Z",
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T19:54:40Z",
     "target": "GitLab 19.5.5",
-    "lastPass": "2026-11-17T01:46:25Z"
+    "lastPass": "2026-12-09T19:54:40Z"
   },
   "ProjectFreezePeriod.project.gitlab.hfl.dev": {
     "result": "pass",
@@ -475,10 +741,10 @@
       "delete",
       "gone"
     ],
-    "run": "hfl-live-2611170145-4330",
-    "date": "2026-11-17T01:46:13Z",
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T19:54:21Z",
     "target": "GitLab 19.5.5",
-    "lastPass": "2026-11-17T01:46:13Z"
+    "lastPass": "2026-12-09T19:54:21Z"
   },
   "ProjectHook.project.gitlab.hfl.dev": {
     "result": "pass",
@@ -490,10 +756,215 @@
       "delete",
       "gone"
     ],
-    "run": "hfl-live-2611170145-4330",
-    "date": "2026-11-17T01:46:09Z",
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T19:54:14Z",
     "target": "GitLab 19.5.5",
-    "lastPass": "2026-11-17T01:46:09Z"
+    "lastPass": "2026-12-09T19:54:14Z"
+  },
+  "ProjectIntegrationCustomIssueTracker.project.gitlab.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "delete"
+    ],
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T20:00:30Z",
+    "target": "GitLab 19.5.5",
+    "lastPass": "2026-12-09T20:00:30Z"
+  },
+  "ProjectIntegrationDatadog.project.gitlab.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete"
+    ],
+    "run": "hfl-live-2612092018-62f5",
+    "date": "2026-12-09T20:18:28Z",
+    "target": "GitLab 19.5.5",
+    "lastPass": "2026-12-09T20:18:28Z"
+  },
+  "ProjectIntegrationEmailsOnPush.project.gitlab.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete"
+    ],
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T20:00:27Z",
+    "target": "GitLab 19.5.5",
+    "lastPass": "2026-12-09T20:00:27Z"
+  },
+  "ProjectIntegrationExternalWiki.project.gitlab.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "delete"
+    ],
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T20:00:30Z",
+    "target": "GitLab 19.5.5",
+    "lastPass": "2026-12-09T20:00:30Z"
+  },
+  "ProjectIntegrationGoogleChat.project.gitlab.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete"
+    ],
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T20:00:23Z",
+    "target": "GitLab 19.5.5",
+    "lastPass": "2026-12-09T20:00:23Z"
+  },
+  "ProjectIntegrationHarbor.project.gitlab.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "delete"
+    ],
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T20:00:29Z",
+    "target": "GitLab 19.5.5",
+    "lastPass": "2026-12-09T20:00:29Z"
+  },
+  "ProjectIntegrationJenkins.project.gitlab.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete"
+    ],
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T20:00:26Z",
+    "target": "GitLab 19.5.5",
+    "lastPass": "2026-12-09T20:00:26Z"
+  },
+  "ProjectIntegrationJira.project.gitlab.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete"
+    ],
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T20:00:29Z",
+    "target": "GitLab 19.5.5",
+    "lastPass": "2026-12-09T20:00:29Z"
+  },
+  "ProjectIntegrationMatrix.project.gitlab.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete"
+    ],
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T20:00:24Z",
+    "target": "GitLab 19.5.5",
+    "lastPass": "2026-12-09T20:00:24Z"
+  },
+  "ProjectIntegrationMattermost.project.gitlab.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete"
+    ],
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T20:00:21Z",
+    "target": "GitLab 19.5.5",
+    "lastPass": "2026-12-09T20:00:21Z"
+  },
+  "ProjectIntegrationMicrosoftTeams.project.gitlab.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete"
+    ],
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T20:00:23Z",
+    "target": "GitLab 19.5.5",
+    "lastPass": "2026-12-09T20:00:23Z"
+  },
+  "ProjectIntegrationPipelinesEmail.project.gitlab.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete"
+    ],
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T20:00:28Z",
+    "target": "GitLab 19.5.5",
+    "lastPass": "2026-12-09T20:00:28Z"
+  },
+  "ProjectIntegrationRedmine.project.gitlab.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "delete"
+    ],
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T20:00:31Z",
+    "target": "GitLab 19.5.5",
+    "lastPass": "2026-12-09T20:00:31Z"
+  },
+  "ProjectIntegrationTelegram.project.gitlab.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete"
+    ],
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T20:00:25Z",
+    "target": "GitLab 19.5.5",
+    "lastPass": "2026-12-09T20:00:25Z"
+  },
+  "ProjectIntegrationYoutrack.project.gitlab.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "delete"
+    ],
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T20:00:31Z",
+    "target": "GitLab 19.5.5",
+    "lastPass": "2026-12-09T20:00:31Z"
   },
   "ProjectIssue.project.gitlab.hfl.dev": {
     "result": "pass",
@@ -505,10 +976,25 @@
       "delete",
       "gone"
     ],
-    "run": "hfl-live-2611170145-4330",
-    "date": "2026-11-17T01:46:10Z",
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T19:54:16Z",
     "target": "GitLab 19.5.5",
-    "lastPass": "2026-11-17T01:46:10Z"
+    "lastPass": "2026-12-09T19:54:16Z"
+  },
+  "ProjectIssueBoard.project.gitlab.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T20:00:12Z",
+    "target": "GitLab 19.5.5",
+    "lastPass": "2026-12-09T20:00:12Z"
   },
   "ProjectIssueLink.project.gitlab.hfl.dev": {
     "result": "pass",
@@ -518,10 +1004,10 @@
       "delete",
       "gone"
     ],
-    "run": "hfl-live-2611170145-4330",
-    "date": "2026-11-17T01:46:26Z",
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T19:54:41Z",
     "target": "GitLab 19.5.5",
-    "lastPass": "2026-11-17T01:46:26Z"
+    "lastPass": "2026-12-09T19:54:41Z"
   },
   "ProjectJobTokenScope.project.gitlab.hfl.dev": {
     "result": "pass",
@@ -531,10 +1017,10 @@
       "update",
       "delete"
     ],
-    "run": "hfl-live-2611170145-4330",
-    "date": "2026-11-17T01:46:24Z",
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T19:54:39Z",
     "target": "GitLab 19.5.5",
-    "lastPass": "2026-11-17T01:46:24Z"
+    "lastPass": "2026-12-09T19:54:39Z"
   },
   "ProjectLabel.project.gitlab.hfl.dev": {
     "result": "pass",
@@ -546,10 +1032,24 @@
       "delete",
       "gone"
     ],
-    "run": "hfl-live-2611170145-4330",
-    "date": "2026-11-17T01:46:07Z",
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T19:54:11Z",
     "target": "GitLab 19.5.5",
-    "lastPass": "2026-11-17T01:46:07Z"
+    "lastPass": "2026-12-09T19:54:11Z"
+  },
+  "ProjectLevelNotifications.project.gitlab.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete"
+    ],
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T20:00:11Z",
+    "target": "GitLab 19.5.5",
+    "lastPass": "2026-12-09T20:00:11Z"
   },
   "ProjectMembership.project.gitlab.hfl.dev": {
     "result": "pass",
@@ -561,10 +1061,10 @@
       "delete",
       "gone"
     ],
-    "run": "hfl-live-2611170145-4330",
-    "date": "2026-11-17T01:46:20Z",
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T19:54:32Z",
     "target": "GitLab 19.5.5",
-    "lastPass": "2026-11-17T01:46:20Z"
+    "lastPass": "2026-12-09T19:54:32Z"
   },
   "ProjectMergeRequestNote.project.gitlab.hfl.dev": {
     "result": "pass",
@@ -576,10 +1076,10 @@
       "delete",
       "gone"
     ],
-    "run": "hfl-live-2611170145-4330",
-    "date": "2026-11-17T01:46:27Z",
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T19:54:43Z",
     "target": "GitLab 19.5.5",
-    "lastPass": "2026-11-17T01:46:27Z"
+    "lastPass": "2026-12-09T19:54:43Z"
   },
   "ProjectMilestone.project.gitlab.hfl.dev": {
     "result": "pass",
@@ -591,18 +1091,66 @@
       "delete",
       "gone"
     ],
-    "run": "hfl-live-2611170145-4330",
-    "date": "2026-11-17T01:46:08Z",
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T19:54:13Z",
     "target": "GitLab 19.5.5",
-    "lastPass": "2026-11-17T01:46:08Z"
+    "lastPass": "2026-12-09T19:54:13Z"
   },
-  "ProjectProtectedEnvironment.project.gitlab.hfl.dev": {
-    "result": "fail",
-    "steps": [],
-    "reason": "create: reconcile: create: not found (SyncFailed: create: not found)",
-    "run": "hfl-live-2611151732-41d8",
-    "date": "2026-11-15T17:37:15Z",
-    "target": "GitLab 19.5.5"
+  "ProjectPackageProtectionRule.project.gitlab.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T20:00:14Z",
+    "target": "GitLab 19.5.5",
+    "lastPass": "2026-12-09T20:00:14Z"
+  },
+  "ProjectPagesSettings.project.gitlab.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "delete"
+    ],
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T20:00:13Z",
+    "target": "GitLab 19.5.5",
+    "lastPass": "2026-12-09T20:00:13Z"
+  },
+  "ProjectPushMirror.project.gitlab.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T20:00:13Z",
+    "target": "GitLab 19.5.5",
+    "lastPass": "2026-12-09T20:00:13Z"
+  },
+  "ProjectRunnerEnablement.project.gitlab.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T20:00:17Z",
+    "target": "GitLab 19.5.5",
+    "lastPass": "2026-12-09T20:00:17Z"
   },
   "ProjectSecureFile.project.gitlab.hfl.dev": {
     "result": "pass",
@@ -612,18 +1160,10 @@
       "delete",
       "gone"
     ],
-    "run": "hfl-live-2611170145-4330",
-    "date": "2026-11-17T01:46:27Z",
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T19:54:44Z",
     "target": "GitLab 19.5.5",
-    "lastPass": "2026-11-17T01:46:27Z"
-  },
-  "ProjectSecuritySettings.project.gitlab.hfl.dev": {
-    "result": "fail",
-    "steps": [],
-    "reason": "settings: reading the current settings to restore them later: not found",
-    "run": "hfl-live-2611151732-41d8",
-    "date": "2026-11-15T17:39:12Z",
-    "target": "GitLab 19.5.5"
+    "lastPass": "2026-12-09T19:54:44Z"
   },
   "ProjectServiceAccount.project.gitlab.hfl.dev": {
     "result": "pass",
@@ -635,10 +1175,35 @@
       "delete",
       "gone"
     ],
-    "run": "hfl-live-2611170145-4330",
-    "date": "2026-11-17T01:50:06Z",
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T19:58:04Z",
     "target": "GitLab 19.5.5",
-    "lastPass": "2026-11-17T01:50:06Z"
+    "lastPass": "2026-12-09T19:58:04Z"
+  },
+  "ProjectServiceAccountAccessToken.project.gitlab.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "delete"
+    ],
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T20:00:18Z",
+    "target": "GitLab 19.5.5",
+    "lastPass": "2026-12-09T20:00:18Z"
+  },
+  "ProjectShareGroup.project.gitlab.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T20:00:15Z",
+    "target": "GitLab 19.5.5",
+    "lastPass": "2026-12-09T20:00:15Z"
   },
   "ProjectTag.project.gitlab.hfl.dev": {
     "result": "pass",
@@ -648,10 +1213,10 @@
       "delete",
       "gone"
     ],
-    "run": "hfl-live-2611170145-4330",
-    "date": "2026-11-17T01:46:14Z",
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T19:54:22Z",
     "target": "GitLab 19.5.5",
-    "lastPass": "2026-11-17T01:46:14Z"
+    "lastPass": "2026-12-09T19:54:22Z"
   },
   "ProjectVariable.project.gitlab.hfl.dev": {
     "result": "pass",
@@ -663,10 +1228,10 @@
       "delete",
       "gone"
     ],
-    "run": "hfl-live-2611170145-4330",
-    "date": "2026-11-17T01:46:07Z",
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T19:54:12Z",
     "target": "GitLab 19.5.5",
-    "lastPass": "2026-11-17T01:46:07Z"
+    "lastPass": "2026-12-09T19:54:12Z"
   },
   "ProjectWikiPage.project.gitlab.hfl.dev": {
     "result": "pass",
@@ -678,10 +1243,10 @@
       "delete",
       "gone"
     ],
-    "run": "hfl-live-2611170145-4330",
-    "date": "2026-11-17T01:46:11Z",
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T19:54:18Z",
     "target": "GitLab 19.5.5",
-    "lastPass": "2026-11-17T01:46:11Z"
+    "lastPass": "2026-12-09T19:54:18Z"
   },
   "Release.release.gitlab.hfl.dev": {
     "result": "pass",
@@ -693,10 +1258,10 @@
       "delete",
       "gone"
     ],
-    "run": "hfl-live-2611170145-4330",
-    "date": "2026-11-17T01:46:15Z",
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T19:54:25Z",
     "target": "GitLab 19.5.5",
-    "lastPass": "2026-11-17T01:46:15Z"
+    "lastPass": "2026-12-09T19:54:25Z"
   },
   "ReleaseLink.release.gitlab.hfl.dev": {
     "result": "pass",
@@ -708,10 +1273,10 @@
       "delete",
       "gone"
     ],
-    "run": "hfl-live-2611170145-4330",
-    "date": "2026-11-17T01:46:27Z",
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T19:54:44Z",
     "target": "GitLab 19.5.5",
-    "lastPass": "2026-11-17T01:46:27Z"
+    "lastPass": "2026-12-09T19:54:44Z"
   },
   "RepositoryFile.repository.gitlab.hfl.dev": {
     "result": "pass",
@@ -723,26 +1288,25 @@
       "delete",
       "gone"
     ],
-    "run": "hfl-live-2611170145-4330",
-    "date": "2026-11-17T01:46:06Z",
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T19:54:10Z",
     "target": "GitLab 19.5.5",
-    "lastPass": "2026-11-17T01:46:06Z"
+    "lastPass": "2026-12-09T19:54:10Z"
   },
-  "RunnerController.runner.gitlab.hfl.dev": {
-    "result": "fail",
-    "steps": [],
-    "reason": "create: reconcile: create: not found (SyncFailed: create: not found)",
-    "run": "hfl-live-2611151732-41d8",
-    "date": "2026-11-15T17:37:14Z",
-    "target": "GitLab 19.5.5"
-  },
-  "RunnerControllerToken.runner.gitlab.hfl.dev": {
-    "result": "fail",
-    "steps": [],
-    "reason": "before POST /runner_controllers: not found",
-    "run": "hfl-live-2611151732-41d8",
-    "date": "2026-11-15T17:37:14Z",
-    "target": "GitLab 19.5.5"
+  "SystemHook.system.gitlab.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T19:58:05Z",
+    "target": "GitLab 19.5.5",
+    "lastPass": "2026-12-09T19:58:05Z"
   },
   "TagProtection.tag.gitlab.hfl.dev": {
     "result": "pass",
@@ -752,10 +1316,10 @@
       "delete",
       "gone"
     ],
-    "run": "hfl-live-2611170145-4330",
-    "date": "2026-11-17T01:46:15Z",
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T19:54:23Z",
     "target": "GitLab 19.5.5",
-    "lastPass": "2026-11-17T01:46:15Z"
+    "lastPass": "2026-12-09T19:54:23Z"
   },
   "Topic.topic.gitlab.hfl.dev": {
     "result": "pass",
@@ -767,10 +1331,10 @@
       "delete",
       "gone"
     ],
-    "run": "hfl-live-2611170145-4330",
-    "date": "2026-11-17T01:45:53Z",
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T19:52:20Z",
     "target": "GitLab 19.5.5",
-    "lastPass": "2026-11-17T01:45:53Z"
+    "lastPass": "2026-12-09T19:52:20Z"
   },
   "User.user.gitlab.hfl.dev": {
     "result": "pass",
@@ -782,10 +1346,23 @@
       "delete",
       "gone"
     ],
-    "run": "hfl-live-2611170145-4330",
-    "date": "2026-11-17T01:46:04Z",
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T19:54:08Z",
     "target": "GitLab 19.5.5",
-    "lastPass": "2026-11-17T01:46:04Z"
+    "lastPass": "2026-12-09T19:54:08Z"
+  },
+  "UserAvatar.user.gitlab.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "delete"
+    ],
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T20:00:41Z",
+    "target": "GitLab 19.5.5",
+    "lastPass": "2026-12-09T20:00:41Z"
   },
   "UserCustomAttribute.user.gitlab.hfl.dev": {
     "result": "pass",
@@ -797,10 +1374,38 @@
       "delete",
       "gone"
     ],
-    "run": "hfl-live-2611170145-4330",
-    "date": "2026-11-17T01:46:21Z",
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T19:54:33Z",
     "target": "GitLab 19.5.5",
-    "lastPass": "2026-11-17T01:46:21Z"
+    "lastPass": "2026-12-09T19:54:33Z"
+  },
+  "UserGpgkey.user.gitlab.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T20:00:09Z",
+    "target": "GitLab 19.5.5",
+    "lastPass": "2026-12-09T20:00:09Z"
+  },
+  "UserIdentity.user.gitlab.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T20:00:46Z",
+    "target": "GitLab 19.5.5",
+    "lastPass": "2026-12-09T20:00:46Z"
   },
   "UserImpersonationToken.user.gitlab.hfl.dev": {
     "result": "pass",
@@ -809,9 +1414,52 @@
       "read",
       "delete"
     ],
-    "run": "hfl-live-2611170145-4330",
-    "date": "2026-11-17T01:46:21Z",
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T19:54:34Z",
     "target": "GitLab 19.5.5",
-    "lastPass": "2026-11-17T01:46:21Z"
+    "lastPass": "2026-12-09T19:54:34Z"
+  },
+  "UserRunner.user.gitlab.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T20:00:11Z",
+    "target": "GitLab 19.5.5",
+    "lastPass": "2026-12-09T20:00:11Z"
+  },
+  "UserSavedReply.user.gitlab.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T20:00:40Z",
+    "target": "GitLab 19.5.5",
+    "lastPass": "2026-12-09T20:00:40Z"
+  },
+  "UserSshkey.user.gitlab.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612091952-cb33",
+    "date": "2026-12-09T20:00:07Z",
+    "target": "GitLab 19.5.5",
+    "lastPass": "2026-12-09T20:00:07Z"
   }
 }

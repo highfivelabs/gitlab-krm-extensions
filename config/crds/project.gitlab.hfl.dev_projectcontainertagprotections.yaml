@@ -6,7 +6,7 @@ metadata:
   annotations:
     hfl.dev/terraform: gitlab_project_container_tag_protection
     hfl.dev/api-path: /projects/{id}/registry/protection/tag/rules/{protection_rule_id}
-    hfl.dev/readiness: fake
+    hfl.dev/readiness: live
 spec:
   group: project.gitlab.hfl.dev
   scope: Namespaced

@@ -8,7 +8,10 @@ By the numbers: `gitlabhq/gitlab` is the #29 Terraform provider by downloads
 cover 0. This repository adds **141 kinds** standing in for
 **142 more**. Each gap kind is listed below with its Terraform equivalent.
 
-**Readiness: 52 of 141 kinds also proven against the real API.** Every kind passes
+**Readiness: 104 of 141 kinds also proven against the real API** (GitLab CE 19.5.5). The
+other 37 are skipped in `live.yaml`, each with its reason: all need GitLab Premium or Ultimate
+(runner controllers included; group LDAP sync also needs an LDAP server, and container scanning a
+container registry). Every kind passes
 create, update, drift repair and delete against a fake built from the same
 descriptors (`TestEveryKindOnFake`). The kinds in `hack/live/live.yaml` run the
 same steps against a real GitLab (`TestEveryKindLive`; `task live:gitlab` starts GitLab CE in Docker, on an offload VM);

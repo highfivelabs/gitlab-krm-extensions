@@ -22,79 +22,79 @@
   "interactions": [
     {
       "method": "POST",
-      "path": "/projects/example-id/registry/protection/repository/rules",
-      "body": "{\"repository_path_pattern\":\"example-repository-path-pattern\"}",
+      "path": "/projects/280000002/registry/protection/repository/rules",
+      "body": "{\"minimum_access_level_for_push\":\"maintainer\",\"repository_path_pattern\":\"{{run}}/{{run}}/{{name}}*\"}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"id\":270000053,\"project_id\":1,\"repository_path_pattern\":\"example-repository-path-pattern\"}\n"
+      "response": "{\"id\":270000053,\"minimum_access_level_for_push\":\"maintainer\",\"project_id\":1,\"repository_path_pattern\":\"{{run}}/{{run}}/{{name}}*\"}\n"
     },
     {
       "method": "GET",
-      "path": "/projects/example-id/registry/protection/repository/rules?per_page=100",
+      "path": "/projects/280000002/registry/protection/repository/rules?per_page=100",
       "status": 200,
       "contentType": "application/json",
-      "response": "[{\"id\":270000053,\"repository_path_pattern\":\"example-repository-path-pattern\"}]\n"
+      "response": "[{\"id\":270000053,\"minimum_access_level_for_push\":\"maintainer\",\"repository_path_pattern\":\"{{run}}/{{run}}/{{name}}*\"}]\n"
     },
     {
       "method": "GET",
-      "path": "/projects/example-id/registry/protection/repository/rules?per_page=100",
+      "path": "/projects/280000002/registry/protection/repository/rules?per_page=100",
       "status": 200,
       "contentType": "application/json",
-      "response": "[{\"id\":270000053,\"repository_path_pattern\":\"example-repository-path-pattern\"}]\n"
+      "response": "[{\"id\":270000053,\"minimum_access_level_for_push\":\"maintainer\",\"repository_path_pattern\":\"{{run}}/{{run}}/{{name}}*\"}]\n"
     },
     {
       "method": "PATCH",
-      "path": "/projects/example-id/registry/protection/repository/rules/270000053",
-      "body": "{\"repository_path_pattern\":\"changed-repository_path_pattern\"}",
+      "path": "/projects/280000002/registry/protection/repository/rules/270000053",
+      "body": "{\"minimum_access_level_for_push\":\"owner\",\"repository_path_pattern\":\"{{run}}/{{run}}/{{name}}*\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"id\":270000053,\"project_id\":1,\"repository_path_pattern\":\"changed-repository_path_pattern\"}\n"
+      "response": "{\"id\":270000053,\"minimum_access_level_for_push\":\"owner\",\"project_id\":1,\"repository_path_pattern\":\"{{run}}/{{run}}/{{name}}*\"}\n"
     },
     {
       "method": "GET",
-      "path": "/projects/example-id/registry/protection/repository/rules?per_page=100",
+      "path": "/projects/280000002/registry/protection/repository/rules?per_page=100",
       "status": 200,
       "contentType": "application/json",
-      "response": "[{\"id\":270000053,\"repository_path_pattern\":\"changed-repository_path_pattern\"}]\n"
+      "response": "[{\"id\":270000053,\"minimum_access_level_for_push\":\"owner\",\"repository_path_pattern\":\"{{run}}/{{run}}/{{name}}*\"}]\n"
     },
     {
       "method": "PATCH",
-      "path": "/projects/example-id/registry/protection/repository/rules/270000053",
-      "body": "{\"repository_path_pattern\":\"hfl-live-drift\"}",
+      "path": "/projects/280000002/registry/protection/repository/rules/270000053",
+      "body": "{\"minimum_access_level_for_push\":\"admin\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"id\":270000053,\"project_id\":1,\"repository_path_pattern\":\"hfl-live-drift\"}\n"
+      "response": "{\"id\":270000053,\"minimum_access_level_for_push\":\"admin\",\"project_id\":1,\"repository_path_pattern\":\"{{run}}/{{run}}/{{name}}*\"}\n"
     },
     {
       "method": "GET",
-      "path": "/projects/example-id/registry/protection/repository/rules?per_page=100",
+      "path": "/projects/280000002/registry/protection/repository/rules?per_page=100",
       "status": 200,
       "contentType": "application/json",
-      "response": "[{\"id\":270000053,\"repository_path_pattern\":\"hfl-live-drift\"}]\n"
+      "response": "[{\"id\":270000053,\"minimum_access_level_for_push\":\"admin\",\"repository_path_pattern\":\"{{run}}/{{run}}/{{name}}*\"}]\n"
     },
     {
       "method": "PATCH",
-      "path": "/projects/example-id/registry/protection/repository/rules/270000053",
-      "body": "{\"repository_path_pattern\":\"changed-repository_path_pattern\"}",
+      "path": "/projects/280000002/registry/protection/repository/rules/270000053",
+      "body": "{\"minimum_access_level_for_push\":\"owner\",\"repository_path_pattern\":\"{{run}}/{{run}}/{{name}}*\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"id\":270000053,\"project_id\":1,\"repository_path_pattern\":\"changed-repository_path_pattern\"}\n"
+      "response": "{\"id\":270000053,\"minimum_access_level_for_push\":\"owner\",\"project_id\":1,\"repository_path_pattern\":\"{{run}}/{{run}}/{{name}}*\"}\n"
     },
     {
       "method": "GET",
-      "path": "/projects/example-id/registry/protection/repository/rules?per_page=100",
+      "path": "/projects/280000002/registry/protection/repository/rules?per_page=100",
       "status": 200,
       "contentType": "application/json",
-      "response": "[{\"id\":270000053,\"repository_path_pattern\":\"changed-repository_path_pattern\"}]\n"
+      "response": "[{\"id\":270000053,\"minimum_access_level_for_push\":\"owner\",\"repository_path_pattern\":\"{{run}}/{{run}}/{{name}}*\"}]\n"
     },
     {
       "method": "DELETE",
-      "path": "/projects/example-id/registry/protection/repository/rules/270000053",
+      "path": "/projects/280000002/registry/protection/repository/rules/270000053",
       "status": 204
     },
     {
       "method": "GET",
-      "path": "/projects/example-id/registry/protection/repository/rules?per_page=100",
+      "path": "/projects/280000002/registry/protection/repository/rules?per_page=100",
       "status": 200,
       "contentType": "application/json",
       "response": "[]\n"

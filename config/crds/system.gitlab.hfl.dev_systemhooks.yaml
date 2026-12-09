@@ -6,7 +6,7 @@ metadata:
   annotations:
     hfl.dev/terraform: gitlab_system_hook
     hfl.dev/api-path: /hooks/{hook_id}
-    hfl.dev/readiness: fake
+    hfl.dev/readiness: live
 spec:
   group: system.gitlab.hfl.dev
   scope: Namespaced

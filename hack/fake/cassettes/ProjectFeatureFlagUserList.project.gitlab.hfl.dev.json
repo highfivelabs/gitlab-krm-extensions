@@ -15,21 +15,21 @@
       "body": "{\"name\":\"{{name}}\",\"user_xids\":\"u1,u2\"}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"created_at\":\"2020-02-04T08:13:10.507Z\",\"edit_path\":\"example-edit-path\",\"iid\":270000024,\"name\":\"{{name}}\",\"path\":\"example-path\",\"project_id\":2,\"updated_at\":\"2020-02-04T08:13:10.507Z\",\"user_xids\":\"u1,u2\"}\n"
+      "response": "{\"created_at\":\"2020-02-04T08:13:10.507Z\",\"edit_path\":\"example-edit-path\",\"id\":1,\"iid\":270000024,\"name\":\"{{name}}\",\"path\":\"example-path\",\"project_id\":2,\"updated_at\":\"2020-02-04T08:13:10.507Z\",\"user_xids\":\"u1,u2\"}\n"
     },
     {
       "method": "GET",
       "path": "/projects/280000002/feature_flags_user_lists/270000024",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"created_at\":\"2020-02-04T08:13:10.507Z\",\"edit_path\":\"example-edit-path\",\"iid\":270000024,\"name\":\"{{name}}\",\"path\":\"example-path\",\"project_id\":2,\"updated_at\":\"2020-02-04T08:13:10.507Z\",\"user_xids\":\"u1,u2\"}\n"
+      "response": "{\"created_at\":\"2020-02-04T08:13:10.507Z\",\"edit_path\":\"example-edit-path\",\"id\":1,\"iid\":270000024,\"name\":\"{{name}}\",\"path\":\"example-path\",\"project_id\":2,\"updated_at\":\"2020-02-04T08:13:10.507Z\",\"user_xids\":\"u1,u2\"}\n"
     },
     {
       "method": "GET",
       "path": "/projects/280000002/feature_flags_user_lists/270000024",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"created_at\":\"2020-02-04T08:13:10.507Z\",\"edit_path\":\"example-edit-path\",\"iid\":270000024,\"name\":\"{{name}}\",\"path\":\"example-path\",\"project_id\":2,\"updated_at\":\"2020-02-04T08:13:10.507Z\",\"user_xids\":\"u1,u2\"}\n"
+      "response": "{\"created_at\":\"2020-02-04T08:13:10.507Z\",\"edit_path\":\"example-edit-path\",\"id\":1,\"iid\":270000024,\"name\":\"{{name}}\",\"path\":\"example-path\",\"project_id\":2,\"updated_at\":\"2020-02-04T08:13:10.507Z\",\"user_xids\":\"u1,u2\"}\n"
     },
     {
       "method": "PUT",
@@ -37,14 +37,14 @@
       "body": "{\"name\":\"{{name}}\",\"user_xids\":\"u1\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"created_at\":\"2020-02-04T08:13:10.507Z\",\"edit_path\":\"example-edit-path\",\"iid\":270000024,\"name\":\"{{name}}\",\"path\":\"example-path\",\"project_id\":2,\"updated_at\":\"2020-02-04T08:13:10.507Z\",\"user_xids\":\"u1\"}\n"
+      "response": "{\"created_at\":\"2020-02-04T08:13:10.507Z\",\"edit_path\":\"example-edit-path\",\"id\":1,\"iid\":270000024,\"name\":\"{{name}}\",\"path\":\"example-path\",\"project_id\":2,\"updated_at\":\"2020-02-04T08:13:10.507Z\",\"user_xids\":\"u1\"}\n"
     },
     {
       "method": "GET",
       "path": "/projects/280000002/feature_flags_user_lists/270000024",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"created_at\":\"2020-02-04T08:13:10.507Z\",\"edit_path\":\"example-edit-path\",\"iid\":270000024,\"name\":\"{{name}}\",\"path\":\"example-path\",\"project_id\":2,\"updated_at\":\"2020-02-04T08:13:10.507Z\",\"user_xids\":\"u1\"}\n"
+      "response": "{\"created_at\":\"2020-02-04T08:13:10.507Z\",\"edit_path\":\"example-edit-path\",\"id\":1,\"iid\":270000024,\"name\":\"{{name}}\",\"path\":\"example-path\",\"project_id\":2,\"updated_at\":\"2020-02-04T08:13:10.507Z\",\"user_xids\":\"u1\"}\n"
     },
     {
       "method": "PUT",
@@ -52,14 +52,14 @@
       "body": "{\"user_xids\":\"hfl-live-drift\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"created_at\":\"2020-02-04T08:13:10.507Z\",\"edit_path\":\"example-edit-path\",\"iid\":270000024,\"name\":\"{{name}}\",\"path\":\"example-path\",\"project_id\":2,\"updated_at\":\"2020-02-04T08:13:10.507Z\",\"user_xids\":\"hfl-live-drift\"}\n"
+      "response": "{\"created_at\":\"2020-02-04T08:13:10.507Z\",\"edit_path\":\"example-edit-path\",\"id\":1,\"iid\":270000024,\"name\":\"{{name}}\",\"path\":\"example-path\",\"project_id\":2,\"updated_at\":\"2020-02-04T08:13:10.507Z\",\"user_xids\":\"hfl-live-drift\"}\n"
     },
     {
       "method": "GET",
       "path": "/projects/280000002/feature_flags_user_lists/270000024",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"created_at\":\"2020-02-04T08:13:10.507Z\",\"edit_path\":\"example-edit-path\",\"iid\":270000024,\"name\":\"{{name}}\",\"path\":\"example-path\",\"project_id\":2,\"updated_at\":\"2020-02-04T08:13:10.507Z\",\"user_xids\":\"hfl-live-drift\"}\n"
+      "response": "{\"created_at\":\"2020-02-04T08:13:10.507Z\",\"edit_path\":\"example-edit-path\",\"id\":1,\"iid\":270000024,\"name\":\"{{name}}\",\"path\":\"example-path\",\"project_id\":2,\"updated_at\":\"2020-02-04T08:13:10.507Z\",\"user_xids\":\"hfl-live-drift\"}\n"
     },
     {
       "method": "PUT",
@@ -67,14 +67,14 @@
       "body": "{\"name\":\"{{name}}\",\"user_xids\":\"u1\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"created_at\":\"2020-02-04T08:13:10.507Z\",\"edit_path\":\"example-edit-path\",\"iid\":270000024,\"name\":\"{{name}}\",\"path\":\"example-path\",\"project_id\":2,\"updated_at\":\"2020-02-04T08:13:10.507Z\",\"user_xids\":\"u1\"}\n"
+      "response": "{\"created_at\":\"2020-02-04T08:13:10.507Z\",\"edit_path\":\"example-edit-path\",\"id\":1,\"iid\":270000024,\"name\":\"{{name}}\",\"path\":\"example-path\",\"project_id\":2,\"updated_at\":\"2020-02-04T08:13:10.507Z\",\"user_xids\":\"u1\"}\n"
     },
     {
       "method": "GET",
       "path": "/projects/280000002/feature_flags_user_lists/270000024",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"created_at\":\"2020-02-04T08:13:10.507Z\",\"edit_path\":\"example-edit-path\",\"iid\":270000024,\"name\":\"{{name}}\",\"path\":\"example-path\",\"project_id\":2,\"updated_at\":\"2020-02-04T08:13:10.507Z\",\"user_xids\":\"u1\"}\n"
+      "response": "{\"created_at\":\"2020-02-04T08:13:10.507Z\",\"edit_path\":\"example-edit-path\",\"id\":1,\"iid\":270000024,\"name\":\"{{name}}\",\"path\":\"example-path\",\"project_id\":2,\"updated_at\":\"2020-02-04T08:13:10.507Z\",\"user_xids\":\"u1\"}\n"
     },
     {
       "method": "DELETE",
