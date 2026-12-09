@@ -17,94 +17,107 @@
     "schedule": 280000009,
     "src": 280000027,
     "sub": 280000036,
-    "user": 280000020
+    "user": 280000045
   },
   "interactions": [
     {
+      "method": "POST",
+      "path": "/users",
+      "body": "{\"email\":\"{{name}}@example.com\",\"force_random_password\":true,\"name\":\"{{name}}\",\"skip_confirmation\":true,\"username\":\"{{name}}\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"_stub\":\"rehearsal stand-in: the fake API has no such resource\",\"email\":\"{{name}}@example.com\",\"force_random_password\":true,\"id\":280000045,\"name\":\"{{name}}\",\"skip_confirmation\":true,\"username\":\"{{name}}\"}\n"
+    },
+    {
       "method": "GET",
-      "path": "/users/7",
+      "path": "/users/280000045",
       "status": 200,
       "contentType": "application/json",
       "response": "{\"avatar_url\":\"https://gitlab.example.com/uploads/-/system/user/avatar/7/avatar.png\"}\n"
     },
     {
       "method": "PUT",
-      "path": "/users/7",
-      "body": "{\"extern_uid\":\"example-uid\",\"provider\":\"example-provider\"}",
+      "path": "/users/280000045",
+      "body": "{\"extern_uid\":\"{{name}}\",\"provider\":\"google_oauth2\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"avatar_url\":\"https://gitlab.example.com/uploads/-/system/user/avatar/7/avatar.png\",\"extern_uid\":\"example-uid\",\"provider\":\"example-provider\"}\n"
+      "response": "{\"avatar_url\":\"https://gitlab.example.com/uploads/-/system/user/avatar/7/avatar.png\",\"extern_uid\":\"{{name}}\",\"provider\":\"google_oauth2\"}\n"
     },
     {
       "method": "GET",
-      "path": "/users/7",
+      "path": "/users/280000045",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"avatar_url\":\"https://gitlab.example.com/uploads/-/system/user/avatar/7/avatar.png\",\"extern_uid\":\"example-uid\",\"identities\":[{\"extern_uid\":\"example-uid\",\"provider\":\"example-provider\"}],\"provider\":\"example-provider\"}\n"
+      "response": "{\"avatar_url\":\"https://gitlab.example.com/uploads/-/system/user/avatar/7/avatar.png\",\"extern_uid\":\"{{name}}\",\"identities\":[{\"extern_uid\":\"{{name}}\",\"provider\":\"google_oauth2\"}],\"provider\":\"google_oauth2\"}\n"
     },
     {
       "method": "GET",
-      "path": "/users/7",
+      "path": "/users/280000045",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"avatar_url\":\"https://gitlab.example.com/uploads/-/system/user/avatar/7/avatar.png\",\"extern_uid\":\"example-uid\",\"identities\":[{\"extern_uid\":\"example-uid\",\"provider\":\"example-provider\"}],\"provider\":\"example-provider\"}\n"
+      "response": "{\"avatar_url\":\"https://gitlab.example.com/uploads/-/system/user/avatar/7/avatar.png\",\"extern_uid\":\"{{name}}\",\"identities\":[{\"extern_uid\":\"{{name}}\",\"provider\":\"google_oauth2\"}],\"provider\":\"google_oauth2\"}\n"
     },
     {
       "method": "PUT",
-      "path": "/users/7",
-      "body": "{\"extern_uid\":\"changed-extern_uid\",\"provider\":\"example-provider\"}",
+      "path": "/users/280000045",
+      "body": "{\"extern_uid\":\"{{name}}-changed\",\"provider\":\"google_oauth2\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"avatar_url\":\"https://gitlab.example.com/uploads/-/system/user/avatar/7/avatar.png\",\"extern_uid\":\"changed-extern_uid\",\"provider\":\"example-provider\"}\n"
+      "response": "{\"avatar_url\":\"https://gitlab.example.com/uploads/-/system/user/avatar/7/avatar.png\",\"extern_uid\":\"{{name}}-changed\",\"provider\":\"google_oauth2\"}\n"
     },
     {
       "method": "GET",
-      "path": "/users/7",
+      "path": "/users/280000045",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"avatar_url\":\"https://gitlab.example.com/uploads/-/system/user/avatar/7/avatar.png\",\"extern_uid\":\"changed-extern_uid\",\"identities\":[{\"extern_uid\":\"changed-extern_uid\",\"provider\":\"example-provider\"}],\"provider\":\"example-provider\"}\n"
+      "response": "{\"avatar_url\":\"https://gitlab.example.com/uploads/-/system/user/avatar/7/avatar.png\",\"extern_uid\":\"{{name}}-changed\",\"identities\":[{\"extern_uid\":\"{{name}}-changed\",\"provider\":\"google_oauth2\"}],\"provider\":\"google_oauth2\"}\n"
     },
     {
       "method": "PUT",
-      "path": "/users/7",
-      "body": "{\"extern_uid\":\"hfl-live-drift\",\"provider\":\"example-provider\"}",
+      "path": "/users/280000045",
+      "body": "{\"extern_uid\":\"{{name}}-drift\",\"provider\":\"google_oauth2\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"avatar_url\":\"https://gitlab.example.com/uploads/-/system/user/avatar/7/avatar.png\",\"extern_uid\":\"hfl-live-drift\",\"provider\":\"example-provider\"}\n"
+      "response": "{\"avatar_url\":\"https://gitlab.example.com/uploads/-/system/user/avatar/7/avatar.png\",\"extern_uid\":\"{{name}}-drift\",\"provider\":\"google_oauth2\"}\n"
     },
     {
       "method": "GET",
-      "path": "/users/7",
+      "path": "/users/280000045",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"avatar_url\":\"https://gitlab.example.com/uploads/-/system/user/avatar/7/avatar.png\",\"extern_uid\":\"hfl-live-drift\",\"identities\":[{\"extern_uid\":\"hfl-live-drift\",\"provider\":\"example-provider\"}],\"provider\":\"example-provider\"}\n"
+      "response": "{\"avatar_url\":\"https://gitlab.example.com/uploads/-/system/user/avatar/7/avatar.png\",\"extern_uid\":\"{{name}}-drift\",\"identities\":[{\"extern_uid\":\"{{name}}-drift\",\"provider\":\"google_oauth2\"}],\"provider\":\"google_oauth2\"}\n"
     },
     {
       "method": "PUT",
-      "path": "/users/7",
-      "body": "{\"extern_uid\":\"changed-extern_uid\",\"provider\":\"example-provider\"}",
+      "path": "/users/280000045",
+      "body": "{\"extern_uid\":\"{{name}}-changed\",\"provider\":\"google_oauth2\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"avatar_url\":\"https://gitlab.example.com/uploads/-/system/user/avatar/7/avatar.png\",\"extern_uid\":\"changed-extern_uid\",\"provider\":\"example-provider\"}\n"
+      "response": "{\"avatar_url\":\"https://gitlab.example.com/uploads/-/system/user/avatar/7/avatar.png\",\"extern_uid\":\"{{name}}-changed\",\"provider\":\"google_oauth2\"}\n"
     },
     {
       "method": "GET",
-      "path": "/users/7",
+      "path": "/users/280000045",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"avatar_url\":\"https://gitlab.example.com/uploads/-/system/user/avatar/7/avatar.png\",\"extern_uid\":\"changed-extern_uid\",\"identities\":[{\"extern_uid\":\"changed-extern_uid\",\"provider\":\"example-provider\"}],\"provider\":\"example-provider\"}\n"
+      "response": "{\"avatar_url\":\"https://gitlab.example.com/uploads/-/system/user/avatar/7/avatar.png\",\"extern_uid\":\"{{name}}-changed\",\"identities\":[{\"extern_uid\":\"{{name}}-changed\",\"provider\":\"google_oauth2\"}],\"provider\":\"google_oauth2\"}\n"
     },
     {
       "method": "DELETE",
-      "path": "/users/7/identities/example-provider",
+      "path": "/users/280000045/identities/google_oauth2",
       "status": 204
     },
     {
       "method": "GET",
-      "path": "/users/7",
+      "path": "/users/280000045",
       "status": 200,
       "contentType": "application/json",
       "response": "{\"avatar_url\":\"https://gitlab.example.com/uploads/-/system/user/avatar/7/avatar.png\"}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/users/280000045?hard_delete=true",
+      "status": 204
     }
   ]
 }

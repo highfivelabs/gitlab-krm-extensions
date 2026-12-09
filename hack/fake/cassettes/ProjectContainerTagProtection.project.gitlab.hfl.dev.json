@@ -22,27 +22,27 @@
   "interactions": [
     {
       "method": "POST",
-      "path": "/projects/example-id/registry/protection/tag/rules",
-      "body": "{\"minimum_access_level_for_delete\":\"maintainer\",\"minimum_access_level_for_push\":\"maintainer\",\"tag_name_pattern\":\"example-tag-name-pattern\"}",
+      "path": "/projects/280000002/registry/protection/tag/rules",
+      "body": "{\"minimum_access_level_for_delete\":\"owner\",\"minimum_access_level_for_push\":\"maintainer\",\"tag_name_pattern\":\"{{name}}\"}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"id\":270000054,\"minimum_access_level_for_delete\":\"maintainer\",\"minimum_access_level_for_push\":\"maintainer\",\"project_id\":123,\"tag_name_pattern\":\"example-tag-name-pattern\"}\n"
+      "response": "{\"id\":270000054,\"minimum_access_level_for_delete\":\"owner\",\"minimum_access_level_for_push\":\"maintainer\",\"project_id\":123,\"tag_name_pattern\":\"{{name}}\"}\n"
     },
     {
       "method": "GET",
-      "path": "/projects/example-id/registry/protection/tag/rules?per_page=100",
+      "path": "/projects/280000002/registry/protection/tag/rules?per_page=100",
       "status": 200,
       "contentType": "application/json",
-      "response": "[{\"id\":270000054,\"minimum_access_level_for_delete\":\"maintainer\",\"minimum_access_level_for_push\":\"maintainer\",\"tag_name_pattern\":\"example-tag-name-pattern\"}]\n"
+      "response": "[{\"id\":270000054,\"minimum_access_level_for_delete\":\"owner\",\"minimum_access_level_for_push\":\"maintainer\",\"tag_name_pattern\":\"{{name}}\"}]\n"
     },
     {
       "method": "DELETE",
-      "path": "/projects/example-id/registry/protection/tag/rules/270000054",
+      "path": "/projects/280000002/registry/protection/tag/rules/270000054",
       "status": 204
     },
     {
       "method": "GET",
-      "path": "/projects/example-id/registry/protection/tag/rules?per_page=100",
+      "path": "/projects/280000002/registry/protection/tag/rules?per_page=100",
       "status": 200,
       "contentType": "application/json",
       "response": "[]\n"

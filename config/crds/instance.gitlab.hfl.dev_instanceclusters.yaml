@@ -6,7 +6,7 @@ metadata:
   annotations:
     hfl.dev/terraform: gitlab_instance_cluster
     hfl.dev/api-path: /admin/clusters/{cluster_id}
-    hfl.dev/readiness: fake
+    hfl.dev/readiness: live
 spec:
   group: instance.gitlab.hfl.dev
   scope: Namespaced

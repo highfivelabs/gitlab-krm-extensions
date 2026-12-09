@@ -32,7 +32,8 @@ metadata:
 spec:
   api_key: hfllivenotanapikey0000000000000000
   api_url: https://hfl-live.example
-  pipeline_events: true
+  datadog_service: hfl-live
+  push_events: true
   fieldRefs:
     groupID:
       kind: Group

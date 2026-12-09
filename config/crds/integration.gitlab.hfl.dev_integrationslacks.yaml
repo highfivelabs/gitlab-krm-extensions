@@ -6,7 +6,7 @@ metadata:
   annotations:
     hfl.dev/terraform: gitlab_integration_slack
     hfl.dev/api-path: /projects/{id}/integrations/slack
-    hfl.dev/readiness: fake
+    hfl.dev/readiness: live
 spec:
   group: integration.gitlab.hfl.dev
   scope: Namespaced

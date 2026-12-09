@@ -39,10 +39,11 @@ up() {
     local password
     password="hfl-live-$(od -An -N8 -tx1 /dev/urandom | tr -d ' \n')"
     # The API listens on 127.0.0.1 only. Prometheus and extra workers are off
-    # to keep memory near 4 GB; Pages is on so PagesDomain can run.
+    # to keep memory near 4 GB; Pages is on so PagesDomain can run, and a
+    # registry address so the container protection rules can be stored.
     docker run -d --name "$name" --shm-size 256m -p "127.0.0.1:${port}:80" \
       -e GITLAB_ROOT_PASSWORD="$password" \
-      -e GITLAB_OMNIBUS_CONFIG="external_url 'http://127.0.0.1'; pages_external_url 'http://pages.hfl-live.example'; prometheus_monitoring['enable'] = false; puma['worker_processes'] = 0; sidekiq['concurrency'] = 5" \
+      -e GITLAB_OMNIBUS_CONFIG="external_url 'http://127.0.0.1'; pages_external_url 'http://pages.hfl-live.example'; registry_external_url 'http://127.0.0.1:5050'; prometheus_monitoring['enable'] = false; puma['worker_processes'] = 0; sidekiq['concurrency'] = 5" \
       "$image" >/dev/null
   fi
 

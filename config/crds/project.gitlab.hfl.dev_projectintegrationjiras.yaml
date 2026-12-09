@@ -6,7 +6,7 @@ metadata:
   annotations:
     hfl.dev/terraform: gitlab_project_integration_jira
     hfl.dev/api-path: /projects/{id}/integrations/jira
-    hfl.dev/readiness: fake
+    hfl.dev/readiness: live
 spec:
   group: project.gitlab.hfl.dev
   scope: Namespaced

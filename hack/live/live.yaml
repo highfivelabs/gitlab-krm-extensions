@@ -431,8 +431,9 @@ kinds:
 - kind: UserSshkey
   replaceSample: true
   # The token user's own key (/user/keys). A key is unique on the instance:
-  # this one is used nowhere else in this file.
-  spec: {title: "{{name}}", key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIM8XnBs9w12HKE3OUGhBTCwdK6MfrUPukZ3D52noxOTd hfl-live-user-key"}
+  # this one is used nowhere else in this file. GitLab rewrites a user key's
+  # comment to "<user's name> (<host>)": the sandbox's root user on 127.0.0.1.
+  spec: {title: "{{name}}", key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIM8XnBs9w12HKE3OUGhBTCwdK6MfrUPukZ3D52noxOTd Administrator (127.0.0.1)"}
 
 - kind: UserGpgkey
   replaceSample: true
@@ -635,8 +636,10 @@ kinds:
 - kind: ProjectIntegrationDatadog
   replaceSample: true
   # api_url replaces the Datadog site, so events would go to hfl-live.example.
-  spec: {projectID: "{{var:project}}", api_key: hfllivenotanapikey0000000000000000, api_url: "https://hfl-live.example", pipeline_events: true}
-  change: {pipeline_events: false}
+  spec: {projectID: "{{var:project}}", api_key: hfllivenotanapikey0000000000000000, api_url: "https://hfl-live.example", datadog_service: hfl-live, push_events: true}
+  # Not pipeline_events: GitLab answers it true whatever is sent. Not
+  # datadog_service: a read nests it under properties, so drift is not seen.
+  change: {push_events: false}
   drift: true
   driftFull: true
   stays: deleting an integration turns it off (active false); GitLab still answers a read
@@ -732,8 +735,10 @@ kinds:
   after:
   - {method: DELETE, path: "/groups/{{var:sub}}", ok: [404]}
   replaceSample: true
-  spec: {groupID: "{{var:sub}}", api_key: hfllivenotanapikey0000000000000000, api_url: "https://hfl-live.example", pipeline_events: true}
-  change: {pipeline_events: false}
+  spec: {groupID: "{{var:sub}}", api_key: hfllivenotanapikey0000000000000000, api_url: "https://hfl-live.example", datadog_service: hfl-live, push_events: true}
+  # Not pipeline_events: GitLab answers it true whatever is sent. Not
+  # datadog_service: a read nests it under properties, so drift is not seen.
+  change: {push_events: false}
   drift: true
   driftFull: true
   stays: deleting an integration turns it off (active false); GitLab still answers a read
@@ -840,21 +845,44 @@ kinds:
 - kind: RunnerControllerToken
   skip: "not in GitLab CE (404 on 19.5.5; the Terraform provider tests it only on EE). KLIVE3: try with the self-managed Ultimate trial license on 19.6 or later"
 
+# The sandbox configures a registry address, which is all a rule needs.
 - kind: ProjectContainerRepositoryProtection
-  skip: "needs the container registry, which hack/live/gitlab-sandbox.sh does not run (GitLab refuses registry rules without it)"
-
+  replaceSample: true
+  spec: {projectID: "{{var:project}}", repository_path_pattern: "{{run}}/{{run}}/{{name}}*", minimum_access_level_for_push: maintainer}
+  change: {minimum_access_level_for_push: owner}
+  drift: admin
 - kind: ProjectContainerTagProtection
-  skip: "needs the container registry with its metadata database, which hack/live/gitlab-sandbox.sh does not run"
-
+  replaceSample: true
+  spec: {projectID: "{{var:project}}", tag_name_pattern: "{{name}}", minimum_access_level_for_push: maintainer, minimum_access_level_for_delete: owner}
+# Certificate-based clusters are behind a feature flag, off since GitLab
+# 15.0. GitLab stores the cluster without reaching it.
 - kind: ProjectCluster
-  skip: "not yet tried: certificate-based clusters are off since GitLab 15.0 (the Terraform provider tests them only before 15.0); whether the certificate_based_clusters feature flag still turns them on in 19.5 is unknown"
-
+  before:
+  - {method: POST, path: /features/certificate_based_clusters, body: {value: true}}
+  after:
+  - {method: POST, path: /features/certificate_based_clusters, body: {value: false}}
+  replaceSample: true
+  spec: {projectID: "{{var:project}}", name: "{{name}}", environment_scope: "{{name}}", platform_kubernetes_attributes: {api_url: "https://hfl-live.example", token: hfl-live-not-a-secret}}
+  change: {name: "{{name}}-changed"}
+  drift: "{{name}}-drift"
 - kind: GroupCluster
-  skip: "not yet tried: certificate-based clusters are off since GitLab 15.0 (the Terraform provider tests them only before 15.0); whether the certificate_based_clusters feature flag still turns them on in 19.5 is unknown"
-
+  before:
+  - {method: POST, path: /features/certificate_based_clusters, body: {value: true}}
+  after:
+  - {method: POST, path: /features/certificate_based_clusters, body: {value: false}}
+  replaceSample: true
+  spec: {groupID: "{{var:group}}", name: "{{name}}", environment_scope: "{{name}}", platform_kubernetes_attributes: {api_url: "https://hfl-live.example", token: hfl-live-not-a-secret}}
+  change: {name: "{{name}}-changed"}
+  drift: "{{name}}-drift"
 - kind: InstanceCluster
-  skip: "not yet tried: certificate-based clusters are off since GitLab 15.0 (the Terraform provider tests them only before 15.0); whether the certificate_based_clusters feature flag still turns them on in 19.5 is unknown"
-
+  before:
+  - {method: POST, path: /features/certificate_based_clusters, body: {value: true}}
+  after:
+  - {method: POST, path: /features/certificate_based_clusters, body: {value: false}}
+  replaceSample: true
+  spec: {name: "{{name}}", environment_scope: "{{name}}", platform_kubernetes_attributes: {api_url: "https://hfl-live.example", token: hfl-live-not-a-secret}}
+  change: {name: "{{name}}-changed"}
+  drift: "{{name}}-drift"
 - kind: ComplianceFramework
   skip: "GitLab Premium (compliance frameworks); CE answers that the feature is unavailable. KLIVE3: runs with the self-managed Ultimate trial license"
 
@@ -909,5 +937,14 @@ kinds:
 - kind: RunnerControllerRunnerScope
   skip: "needs a runner controller (RunnerController is skipped: not in GitLab CE, 404 on 19.5.5). KLIVE3: try with the self-managed Ultimate trial license on 19.6 or later"
 
+# An identity of a user made for it. GitLab stores the provider's name and
+# the user's ID there without the provider being configured.
 - kind: UserIdentity
-  skip: "not yet tried: an identity names an OmniAuth or LDAP provider configured on the instance (provider and extern_uid); the sandbox configures none"
+  before:
+  - {method: POST, path: /users, body: {username: "{{name}}", name: "{{name}}", email: "{{name}}@example.com", force_random_password: true, skip_confirmation: true}, save: {user: id}}
+  after:
+  - {method: DELETE, path: "/users/{{var:user}}?hard_delete=true", ok: [404]}
+  replaceSample: true
+  spec: {user_id: "{{var:user}}", provider: google_oauth2, extern_uid: "{{name}}"}
+  change: {extern_uid: "{{name}}-changed"}
+  drift: "{{name}}-drift"

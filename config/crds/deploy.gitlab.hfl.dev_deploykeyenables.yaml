@@ -6,7 +6,7 @@ metadata:
   annotations:
     hfl.dev/terraform: gitlab_deploy_key_enable
     hfl.dev/api-path: /projects/{id}/deploy_keys/{enabled_key_id}
-    hfl.dev/readiness: fake
+    hfl.dev/readiness: live
 spec:
   group: deploy.gitlab.hfl.dev
   scope: Namespaced

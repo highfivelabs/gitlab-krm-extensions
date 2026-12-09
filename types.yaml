@@ -406,7 +406,7 @@ kinds:
     projects_with_write_access: []
     title: Sample key 25
     usage_type: auth
-  readiness: fake
+  readiness: live
 - kind: GlobalLevelNotifications
   group: global.gitlab.hfl.dev
   version: v1alpha1
@@ -449,7 +449,7 @@ kinds:
     level: example-level
   serverFields:
     events: example-events
-  readiness: fake
+  readiness: live
 - kind: Group
   group: group.gitlab.hfl.dev
   version: v1alpha1
@@ -704,7 +704,7 @@ kinds:
     provider_gcp: {}
     provider_type: example-provider-type
     user: {}
-  readiness: fake
+  readiness: live
 - kind: GroupCustomAttribute
   group: group.gitlab.hfl.dev
   version: v1alpha1
@@ -856,7 +856,7 @@ kinds:
     updated_at: '2019-11-20T12:24:37.498Z'
     vulnerability_events: true
     wiki_page_events: true
-  readiness: fake
+  readiness: live
 - kind: GroupIntegrationHarbor
   group: group.gitlab.hfl.dev
   version: v1alpha1
@@ -912,7 +912,7 @@ kinds:
     updated_at: '2019-11-20T12:24:37.498Z'
     vulnerability_events: true
     wiki_page_events: true
-  readiness: fake
+  readiness: live
 - kind: GroupIntegrationJira
   group: group.gitlab.hfl.dev
   version: v1alpha1
@@ -978,7 +978,7 @@ kinds:
     updated_at: '2019-11-20T12:24:37.498Z'
     vulnerability_events: true
     wiki_page_events: true
-  readiness: fake
+  readiness: live
 - kind: GroupIntegrationMattermost
   group: group.gitlab.hfl.dev
   version: v1alpha1
@@ -1038,7 +1038,7 @@ kinds:
     slug: jenkins
     title: Jenkins CI
     updated_at: '2019-11-20T12:24:37.498Z'
-  readiness: fake
+  readiness: live
 - kind: GroupIntegrationMicrosoftTeams
   group: group.gitlab.hfl.dev
   version: v1alpha1
@@ -1084,7 +1084,7 @@ kinds:
     title: Jenkins CI
     updated_at: '2019-11-20T12:24:37.498Z'
     vulnerability_events: true
-  readiness: fake
+  readiness: live
 - kind: GroupIssueBoard
   group: group.gitlab.hfl.dev
   version: v1alpha1
@@ -1403,7 +1403,7 @@ kinds:
     last_used_ips: []
     revoked: true
     user_id: 3
-  readiness: fake
+  readiness: live
 - kind: GroupShareGroup
   group: group.gitlab.hfl.dev
   version: v1alpha1
@@ -1438,7 +1438,7 @@ kinds:
     group_id: 1
     group_access: 5
     expires_at: example-expires-at
-  readiness: fake
+  readiness: live
 - kind: GroupVariable
   group: group.gitlab.hfl.dev
   version: v1alpha1
@@ -1512,7 +1512,7 @@ kinds:
     provider_gcp: {}
     provider_type: example-provider-type
     user: {}
-  readiness: fake
+  readiness: live
 - kind: InstanceServiceAccount
   group: instance.gitlab.hfl.dev
   version: v1alpha1
@@ -1589,7 +1589,7 @@ kinds:
     web_url: https://gitlab.example.com/root
     website_url: example-website-url
     work_information: example-work-information
-  readiness: fake
+  readiness: live
 - kind: InstanceVariable
   group: instance.gitlab.hfl.dev
   version: v1alpha1
@@ -1618,7 +1618,7 @@ kinds:
   serverFields:
     environment_scope: "*"
     hidden: true
-  readiness: fake
+  readiness: live
 - kind: IntegrationSlack
   group: integration.gitlab.hfl.dev
   version: v1alpha1
@@ -1677,7 +1677,7 @@ kinds:
     slug: jenkins
     title: Jenkins CI
     updated_at: '2019-11-20T12:24:37.498Z'
-  readiness: fake
+  readiness: live
 - kind: MemberRole
   group: member.gitlab.hfl.dev
   version: v1alpha1
@@ -1779,7 +1779,7 @@ kinds:
     last_used_ips: []
     revoked: true
     user_id: 3
-  readiness: fake
+  readiness: live
 - kind: PipelineSchedule
   group: pipeline.gitlab.hfl.dev
   version: v1alpha1
@@ -2170,7 +2170,7 @@ kinds:
     provider_gcp: {}
     provider_type: example-provider-type
     user: {}
-  readiness: fake
+  readiness: live
 - kind: ProjectContainerRepositoryProtection
   group: project.gitlab.hfl.dev
   version: v1alpha1
@@ -2206,7 +2206,7 @@ kinds:
     repository_path_pattern: example-repository-path-pattern
   serverFields:
     project_id: 1
-  readiness: fake
+  readiness: live
 - kind: ProjectContainerTagProtection
   group: project.gitlab.hfl.dev
   version: v1alpha1
@@ -2241,7 +2241,7 @@ kinds:
     minimum_access_level_for_delete: maintainer
   serverFields:
     project_id: 123
-  readiness: fake
+  readiness: live
 - kind: ProjectCustomAttribute
   group: project.gitlab.hfl.dev
   version: v1alpha1
@@ -2374,7 +2374,7 @@ kinds:
     active: true
     public_key: glet_aa77551d849c083f76d0bc545ed053a3
     sentry_dsn: https://glet_aa77551d849c083f76d0bc545ed053a3@example.com/errortracking/api/v1/projects/5
-  readiness: fake
+  readiness: live
 - kind: ProjectErrorTrackingSettings
   group: project.gitlab.hfl.dev
   version: v1alpha1
@@ -2638,7 +2638,7 @@ kinds:
     updated_at: '2019-11-20T12:24:37.498Z'
     vulnerability_events: true
     wiki_page_events: true
-  readiness: fake
+  readiness: live
 - kind: ProjectIntegrationDatadog
   group: project.gitlab.hfl.dev
   version: v1alpha1
@@ -2693,7 +2693,7 @@ kinds:
     updated_at: '2019-11-20T12:24:37.498Z'
     vulnerability_events: true
     wiki_page_events: true
-  readiness: fake
+  readiness: live
 - kind: ProjectIntegrationEmailsOnPush
   group: project.gitlab.hfl.dev
   version: v1alpha1
@@ -2744,7 +2744,7 @@ kinds:
     updated_at: '2019-11-20T12:24:37.498Z'
     vulnerability_events: true
     wiki_page_events: true
-  readiness: fake
+  readiness: live
 - kind: ProjectIntegrationExternalWiki
   group: project.gitlab.hfl.dev
   version: v1alpha1
@@ -2794,7 +2794,7 @@ kinds:
     updated_at: '2019-11-20T12:24:37.498Z'
     vulnerability_events: true
     wiki_page_events: true
-  readiness: fake
+  readiness: live
 - kind: ProjectIntegrationGithub
   group: project.gitlab.hfl.dev
   version: v1alpha1
@@ -2892,7 +2892,7 @@ kinds:
     title: Jenkins CI
     updated_at: '2019-11-20T12:24:37.498Z'
     vulnerability_events: true
-  readiness: fake
+  readiness: live
 - kind: ProjectIntegrationHarbor
   group: project.gitlab.hfl.dev
   version: v1alpha1
@@ -2948,7 +2948,7 @@ kinds:
     updated_at: '2019-11-20T12:24:37.498Z'
     vulnerability_events: true
     wiki_page_events: true
-  readiness: fake
+  readiness: live
 - kind: ProjectIntegrationJenkins
   group: project.gitlab.hfl.dev
   version: v1alpha1
@@ -3000,7 +3000,7 @@ kinds:
     updated_at: '2019-11-20T12:24:37.498Z'
     vulnerability_events: true
     wiki_page_events: true
-  readiness: fake
+  readiness: live
 - kind: ProjectIntegrationJira
   group: project.gitlab.hfl.dev
   version: v1alpha1
@@ -3066,7 +3066,7 @@ kinds:
     updated_at: '2019-11-20T12:24:37.498Z'
     vulnerability_events: true
     wiki_page_events: true
-  readiness: fake
+  readiness: live
 - kind: ProjectIntegrationMatrix
   group: project.gitlab.hfl.dev
   version: v1alpha1
@@ -3113,7 +3113,7 @@ kinds:
     slug: jenkins
     title: Jenkins CI
     updated_at: '2019-11-20T12:24:37.498Z'
-  readiness: fake
+  readiness: live
 - kind: ProjectIntegrationMattermost
   group: project.gitlab.hfl.dev
   version: v1alpha1
@@ -3173,7 +3173,7 @@ kinds:
     slug: jenkins
     title: Jenkins CI
     updated_at: '2019-11-20T12:24:37.498Z'
-  readiness: fake
+  readiness: live
 - kind: ProjectIntegrationMicrosoftTeams
   group: project.gitlab.hfl.dev
   version: v1alpha1
@@ -3219,7 +3219,7 @@ kinds:
     title: Jenkins CI
     updated_at: '2019-11-20T12:24:37.498Z'
     vulnerability_events: true
-  readiness: fake
+  readiness: live
 - kind: ProjectIntegrationPipelinesEmail
   group: project.gitlab.hfl.dev
   version: v1alpha1
@@ -3273,7 +3273,7 @@ kinds:
     updated_at: '2019-11-20T12:24:37.498Z'
     vulnerability_events: true
     wiki_page_events: true
-  readiness: fake
+  readiness: live
 - kind: ProjectIntegrationRedmine
   group: project.gitlab.hfl.dev
   version: v1alpha1
@@ -3326,7 +3326,7 @@ kinds:
     updated_at: '2019-11-20T12:24:37.498Z'
     vulnerability_events: true
     wiki_page_events: true
-  readiness: fake
+  readiness: live
 - kind: ProjectIntegrationTelegram
   group: project.gitlab.hfl.dev
   version: v1alpha1
@@ -3374,7 +3374,7 @@ kinds:
     slug: jenkins
     title: Jenkins CI
     updated_at: '2019-11-20T12:24:37.498Z'
-  readiness: fake
+  readiness: live
 - kind: ProjectIntegrationYoutrack
   group: project.gitlab.hfl.dev
   version: v1alpha1
@@ -3425,7 +3425,7 @@ kinds:
     updated_at: '2019-11-20T12:24:37.498Z'
     vulnerability_events: true
     wiki_page_events: true
-  readiness: fake
+  readiness: live
 - kind: ProjectIssue
   group: project.gitlab.hfl.dev
   version: v1alpha1
@@ -3533,7 +3533,7 @@ kinds:
     milestone: {}
     project: {}
     weight: 0
-  readiness: fake
+  readiness: live
 - kind: ProjectIssueLink
   group: project.gitlab.hfl.dev
   version: v1alpha1
@@ -3707,7 +3707,7 @@ kinds:
     level: example-level
   serverFields:
     events: example-events
-  readiness: fake
+  readiness: live
 - kind: ProjectMembership
   group: project.gitlab.hfl.dev
   version: v1alpha1
@@ -3887,7 +3887,7 @@ kinds:
     package_type: cargo
   serverFields:
     project_id: 1
-  readiness: fake
+  readiness: live
 - kind: ProjectPagesSettings
   group: project.gitlab.hfl.dev
   version: v1alpha1
@@ -3916,7 +3916,7 @@ kinds:
     is_unique_domain_enabled: true
     primary_domain: example-primary-domain
     url: example-url
-  readiness: fake
+  readiness: live
 - kind: ProjectProtectedEnvironment
   group: project.gitlab.hfl.dev
   version: v1alpha1
@@ -4010,7 +4010,7 @@ kinds:
     last_update_at: '2020-01-06T17:32:02.823Z'
     last_update_started_at: '2020-01-06T17:32:02.823Z'
     update_status: finished
-  readiness: fake
+  readiness: live
 - kind: ProjectPushRules
   group: project.gitlab.hfl.dev
   version: v1alpha1
@@ -4086,7 +4086,7 @@ kinds:
     runner_type: instance_type
     status: online
     uuid: 01966aa0-f383-7a6b-b694-cd4f2f96cca1
-  readiness: fake
+  readiness: live
 - kind: ProjectSecureFile
   group: project.gitlab.hfl.dev
   version: v1alpha1
@@ -4222,7 +4222,7 @@ kinds:
     last_used_ips: []
     revoked: true
     user_id: 3
-  readiness: fake
+  readiness: live
 - kind: ProjectShareGroup
   group: project.gitlab.hfl.dev
   version: v1alpha1
@@ -4257,7 +4257,7 @@ kinds:
     group_id: 1
     group_access: 10
     expires_at: example-expires-at
-  readiness: fake
+  readiness: live
 - kind: ProjectTag
   group: project.gitlab.hfl.dev
   version: v1alpha1
@@ -4576,7 +4576,7 @@ kinds:
     organization_id: 1
     signing_token_present: false
     token_present: false
-  readiness: fake
+  readiness: live
 - kind: TagProtection
   group: tag.gitlab.hfl.dev
   version: v1alpha1
@@ -4752,7 +4752,7 @@ kinds:
     key: example-key
   serverFields:
     created_at: '2017-09-05T09:17:46.264Z'
-  readiness: fake
+  readiness: live
 - kind: UserImpersonationToken
   group: user.gitlab.hfl.dev
   version: v1alpha1
@@ -4840,7 +4840,7 @@ kinds:
     status: online
     uuid: 01966aa0-f383-7a6b-b694-cd4f2f96cca1
     version: example-version
-  readiness: fake
+  readiness: live
 - kind: UserSshkey
   group: user.gitlab.hfl.dev
   version: v1alpha1
@@ -4866,7 +4866,7 @@ kinds:
   serverFields:
     created_at: '2015-09-03T07:24:44.627Z'
     last_used_at: '2020-09-03T07:24:44.627Z'
-  readiness: fake
+  readiness: live
 - kind: ComplianceFramework
   group: compliance.gitlab.hfl.dev
   version: v1alpha1
@@ -5115,7 +5115,7 @@ kinds:
     fullPath: example-group
     enabled: true
     identity: example-identity
-  readiness: fake
+  readiness: live
 - kind: GroupDependencyProxyImageTtlPolicy
   group: group.gitlab.hfl.dev
   version: v1alpha1
@@ -5152,7 +5152,7 @@ kinds:
     fullPath: example-group
     enabled: true
     ttl: 30
-  readiness: fake
+  readiness: live
 - kind: GroupEpicBoard
   group: group.gitlab.hfl.dev
   version: v1alpha1
@@ -5423,7 +5423,7 @@ kinds:
   - gitlab_project_cicd_catalog
   sample:
     fullPath: example-group/example-project
-  readiness: fake
+  readiness: live
 - kind: ProjectComplianceFrameworks
   group: project.gitlab.hfl.dev
   version: v1alpha1
@@ -5872,7 +5872,7 @@ kinds:
   sample:
     name: example-name
     content: example-content
-  readiness: fake
+  readiness: live
 - kind: GroupProjectFileTemplate
   group: group.gitlab.hfl.dev
   version: v1alpha1
@@ -5987,7 +5987,7 @@ kinds:
       contentBase64: iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==
   serverFields:
     avatar_url: https://gitlab.example.com/uploads/-/system/user/avatar/7/avatar.png
-  readiness: fake
+  readiness: live
 - kind: UserIdentity
   group: user.gitlab.hfl.dev
   version: v1alpha1
@@ -6018,4 +6018,4 @@ kinds:
     user_id: 7
     provider: example-provider
     extern_uid: example-uid
-  readiness: fake
+  readiness: live

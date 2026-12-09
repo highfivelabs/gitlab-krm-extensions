@@ -6,7 +6,7 @@ metadata:
   annotations:
     hfl.dev/terraform: gitlab_project_error_tracking_client_key
     hfl.dev/api-path: /projects/{id}/error_tracking/client_keys/{key_id}
-    hfl.dev/readiness: fake
+    hfl.dev/readiness: live
 spec:
   group: project.gitlab.hfl.dev
   scope: Namespaced
