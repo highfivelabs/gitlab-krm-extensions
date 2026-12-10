@@ -49,52 +49,39 @@ spec:
             type: object
             properties:
               name:
-                description: Name of the cluster.
                 nullable: true
                 type: string
               enabled:
-                description: If `true`, the cluster is active and GitLab's connection to the Kubernetes cluster is enabled.
                 type: boolean
               environment_scope:
-                description: Associated environment to the cluster.
                 type: string
               namespace_per_environment:
-                description: If `true`, deploys each environment to a separate Kubernetes namespace.
                 type: boolean
               domain:
-                description: "[Base domain](https://docs.gitlab.com/user/project/clusters/gitlab_managed_clusters/#base-domain) of the cluster."
                 nullable: true
                 type: string
               management_project_id:
-                description: ID of the [management project](https://docs.gitlab.com/user/clusters/management_project/) for the cluster.
                 nullable: true
                 type: integer
               managed:
-                description: If `true`, GitLab manages namespaces and service accounts for this cluster.
                 type: boolean
               platform_kubernetes_attributes:
-                description: Platform Kubernetes data.
                 nullable: true
                 type: object
                 properties:
                   api_url:
-                    description: URL to access the Kubernetes API.
                     nullable: true
                     type: string
                   token:
-                    description: Token to authenticate against Kubernetes.
                     nullable: true
                     type: string
                   ca_cert:
-                    description: TLS certificate (needed if API is using a self-signed TLS certificate).
                     nullable: true
                     type: string
                   namespace:
-                    description: Kubernetes namespace that environments deploy to. Allowed only when `managed` is `false`.
                     nullable: true
                     type: string
                   authorization_type:
-                    description: Cluster authorization type.
                     type: string
                     enum:
                     - unknown_authorization

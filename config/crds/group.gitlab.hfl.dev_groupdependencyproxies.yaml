@@ -50,15 +50,11 @@ spec:
             properties:
               fullPath:
                 type: string
-                description: The group's full path.
               enabled:
-                description: Indicates whether the dependency proxy is enabled for the group.
                 type: boolean
               identity:
-                description: Identity credential used to authenticate with Docker Hub when pulling images. Can be a username (for password or personal access token (PAT)) or organization name (for organization access token (OAT)).
                 type: string
               secret:
-                description: Secret credential used to authenticate with Docker Hub when pulling images. Can be a password, personal access token (PAT), or organization access token (OAT). Never read back; set it from a Secret (spec.secretRefs.secret).
                 type: string
               connectionRef:
                 type: object

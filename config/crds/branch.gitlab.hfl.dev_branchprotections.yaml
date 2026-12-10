@@ -52,47 +52,38 @@ spec:
                 type: string
                 description: Fills {id} in /projects/{id}/protected_branches/{name}.
               name:
-                description: Name of the branch or wildcard.
                 nullable: true
                 type: string
               push_access_level:
-                description: Access level allowed to push. Defaults to `40` (Maintainer role).
                 nullable: true
                 type: integer
               merge_access_level:
-                description: Access level allowed to merge. Defaults to `40` (Maintainer role).
                 nullable: true
                 type: integer
               allow_force_push:
-                description: If `true`, members who can push to this branch can also force push.
                 type: boolean
               allowed_to_push:
-                description: Array of users, groups, deploy keys, or access levels allowed to push to protected branches
                 nullable: true
                 type: array
                 items:
                   type: object
                   x-kubernetes-preserve-unknown-fields: true
               unprotect_access_level:
-                description: Access level allowed to unprotect. Defaults to `40` (Maintainer role). Does not support custom roles. Use `allowed_to_unprotect` with `member_role_id` instead.
                 nullable: true
                 type: integer
               allowed_to_merge:
-                description: Array of users, groups, or access levels allowed to merge protected branches
                 nullable: true
                 type: array
                 items:
                   type: object
                   x-kubernetes-preserve-unknown-fields: true
               allowed_to_unprotect:
-                description: Array of users, groups, or access levels allowed to unprotect protected branches
                 nullable: true
                 type: array
                 items:
                   type: object
                   x-kubernetes-preserve-unknown-fields: true
               code_owner_approval_required:
-                description: Prevent pushes to this branch if it matches an item in CODEOWNERS
                 nullable: true
                 type: boolean
               connectionRef:

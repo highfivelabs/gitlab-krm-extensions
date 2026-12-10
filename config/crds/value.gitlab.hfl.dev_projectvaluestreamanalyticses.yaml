@@ -50,36 +50,26 @@ spec:
             properties:
               projectFullPath:
                 type: string
-                description: The project's full path, the namespace the value stream is in (Terraform's project_full_path).
               name:
-                description: The name of the value stream.
                 type: string
               stages:
-                description: Stages of the value stream.
                 type: array
                 items:
                   type: object
                   properties:
                     name:
-                      description: The name of the value stream stage.
                       type: string
                     custom:
-                      description: Boolean whether the stage is customized. If false
                       type: boolean
                     hidden:
-                      description: Boolean whether the stage is hidden.
                       type: boolean
                     startEventIdentifier:
-                      description: "Start event identifier (a ValueStreamStageEvent: MERGE_REQUEST_CREATED, ISSUE_LABEL_ADDED, ...)."
                       type: string
                     endEventIdentifier:
-                      description: "End event identifier (a ValueStreamStageEvent: MERGE_REQUEST_MERGED, ISSUE_LABEL_REMOVED, ...)."
                       type: string
                     startEventLabelId:
-                      description: Label global ID (gid://gitlab/GroupLabel/<id>) associated with the start event identifier.
                       type: string
                     endEventLabelId:
-                      description: Label global ID (gid://gitlab/GroupLabel/<id>) associated with the end event identifier.
                       type: string
                   required:
                   - name

@@ -50,18 +50,13 @@ spec:
             properties:
               fullPath:
                 type: string
-                description: The project's full path (namespace/project).
               enabled:
-                description: Indicates whether the dependency proxy for packages is enabled for the project.
                 type: boolean
               mavenExternalRegistryUrl:
-                description: URL for the external Maven packages registry.
                 type: string
               mavenExternalRegistryUsername:
-                description: Username for the external Maven packages registry.
                 type: string
               mavenExternalRegistryPassword:
-                description: Password for the external Maven packages registry. Never read back; set it from a Secret (spec.secretRefs.mavenExternalRegistryPassword).
                 type: string
               connectionRef:
                 type: object

@@ -52,31 +52,24 @@ spec:
                 type: string
                 description: Fills {id} in /groups/{id}/integrations/microsoft-teams.
               webhook:
-                description: The Microsoft Teams webhook (for example, `https://outlook.office.com/webhook/...`).
                 nullable: true
                 type: string
               notify_only_broken_pipelines:
-                description: Send notifications for broken pipelines.
                 nullable: true
                 type: boolean
               notify_only_when_pipeline_status_changes:
-                description: Send notifications only when the pipeline status changes.
                 nullable: true
                 type: boolean
               branches_to_be_notified:
-                description: Branches to send notifications for. Valid options are `all`, `default`, `protected`, and `default_and_protected`. The default value is `default`.
                 nullable: true
                 type: string
               push_events:
-                description: Trigger event for pushes to the repository.
                 nullable: true
                 type: boolean
               issues_events:
-                description: Trigger event when a work item is created, updated, or closed.
                 nullable: true
                 type: boolean
               confidential_issues_events:
-                description: Trigger event when a confidential work item is created, updated, or closed.
                 nullable: true
                 type: boolean
               work_item_events:
@@ -86,31 +79,24 @@ spec:
                 nullable: true
                 type: boolean
               merge_requests_events:
-                description: Trigger event when a merge request is created, updated, or merged.
                 nullable: true
                 type: boolean
               note_events:
-                description: Trigger event for new comments.
                 nullable: true
                 type: boolean
               confidential_note_events:
-                description: Trigger event for new comments on confidential work items.
                 nullable: true
                 type: boolean
               tag_push_events:
-                description: Trigger event for new tags pushed to the repository.
                 nullable: true
                 type: boolean
               pipeline_events:
-                description: Trigger event when a pipeline status changes.
                 nullable: true
                 type: boolean
               wiki_page_events:
-                description: Trigger event when a wiki page is created or updated.
                 nullable: true
                 type: boolean
               use_inherited_settings:
-                description: Indicates whether to inherit the default settings. Defaults to `false`.
                 nullable: true
                 type: boolean
               connectionRef:

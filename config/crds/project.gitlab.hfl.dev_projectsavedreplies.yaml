@@ -50,15 +50,11 @@ spec:
             properties:
               projectId:
                 type: string
-                description: The project's numeric ID; the create names the project as gid://gitlab/Project/<projectId>.
               fullPath:
                 type: string
-                description: The project's full path (namespace/project), which the read names it by.
               name:
-                description: The name of the saved reply.
                 type: string
               content:
-                description: The content of the saved reply.
                 type: string
               connectionRef:
                 type: object

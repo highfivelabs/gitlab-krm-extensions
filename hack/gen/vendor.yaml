@@ -207,11 +207,9 @@ overrides:
     /projects/{id}/repository/files/{file_path}:
       branch:
         type: string
-        description: Name of the branch to commit into.
         required: true
       commit_message:
         type: string
-        description: Commit message.
         required: true
       content:
         type: string

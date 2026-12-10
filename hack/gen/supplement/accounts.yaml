@@ -6,8 +6,6 @@ paths:
   /api/v4/service_accounts:
     post:
       operationId: postApiV4ServiceAccounts
-      summary: Create an instance service account
-      description: Creates an instance service account.
       tags:
       - Service accounts
       responses:
@@ -18,11 +16,8 @@ paths:
               schema:
                 $ref: '#/components/schemas/APIEntitiesServiceAccount'
         '400':
-          description: 400 Bad request
         '401':
-          description: 401 Unauthorized
         '403':
-          description: 403 Forbidden
       requestBody:
         required: false
         content:
@@ -32,13 +27,11 @@ paths:
   /api/v4/users/{user_id}:
     get:
       operationId: getServiceAccountUser
-      summary: Get a service account (GET /users/:id, as an administrator)
       tags:
       - users
       parameters:
       - name: user_id
         required: true
-        description: ID of the user.
         schema:
           type: integer
         in: path
@@ -50,16 +43,13 @@ paths:
               schema:
                 $ref: '#/components/schemas/APIEntitiesUserWithAdmin'
         '404':
-          description: Not found
     put:
       operationId: putServiceAccountUser
-      summary: Modify a service account (PUT /users/:id)
       tags:
       - users
       parameters:
       - name: user_id
         required: true
-        description: ID of the user.
         schema:
           type: integer
         in: path
@@ -77,28 +67,22 @@ paths:
               schema:
                 $ref: '#/components/schemas/APIEntitiesUserWithAdmin'
         '404':
-          description: Not found
     delete:
       operationId: deleteServiceAccountUser
-      summary: Delete a service account (DELETE /users/:id)
       tags:
       - users
       parameters:
       - name: user_id
         required: true
-        description: ID of the user.
         schema:
           type: integer
         in: path
       responses:
         '204':
-          description: No Content
         '404':
-          description: Not found
   /api/v4/user/runners:
     post:
       operationId: postApiV4UserRunners
-      summary: Create a runner owned by currently authenticated user
       tags:
       - Users
       - Runners
@@ -110,7 +94,6 @@ paths:
               schema:
                 $ref: '#/components/schemas/APIEntitiesCiRunnerRegistrationDetails'
         '400':
-          description: Bad Request
         '403':
           description: Forbidden
       requestBody:
@@ -122,12 +105,6 @@ paths:
   /api/v4/runners/{runner_id}:
     get:
       operationId: getUserRunner
-      summary: Retrieve details on a runner
-      description: Retrieves details of a runner. Instance runner details are available to all authenticated users through
-        this endpoint. For groups and projects, you must have the Maintainer or Owner role for the associated project or group.
-        The Security Manager role in the associated project or group, or a custom role with the `admin_runners` permission
-        in the owner group or project, also grants access. Requires a token with the `api`, `read_api`, or `manage_runner`
-        scope.
       tags:
       - Runners
       responses:
@@ -138,21 +115,14 @@ paths:
               schema:
                 $ref: '#/components/schemas/APIEntitiesCiRunnerDetails'
         '404':
-          description: Not found
       parameters:
       - name: runner_id
         required: true
-        description: ID of the runner.
         schema:
           type: integer
         in: path
     put:
       operationId: putUserRunner
-      summary: Update a runner
-      description: Updates a specified runner. For instance runners, you must be an administrator. For group runners, you
-        must have the Owner role in the owner group. For project runners, you must have the Maintainer or Owner role in a
-        project assigned to the runner. A custom role with the `admin_runners` permission in the owner group or project also
-        grants access. Requires a token with the `api` or `manage_runner` scope.
       tags:
       - Runners
       responses:
@@ -163,17 +133,13 @@ paths:
               schema:
                 $ref: '#/components/schemas/APIEntitiesCiRunnerDetails'
         '400':
-          description: Bad Request
         '401':
           description: Unauthorized
         '403':
-          description: No access granted
         '404':
-          description: Runner not found
       parameters:
       - name: runner_id
         required: true
-        description: ID of the runner.
         schema:
           type: integer
         in: path
@@ -185,11 +151,6 @@ paths:
               $ref: '#/components/schemas/putApiV4RunnersIdRequest'
     delete:
       operationId: deleteUserRunner
-      summary: Delete a runner
-      description: Deletes a specified runner. For instance runners, you must be an administrator. For group runners, you
-        must have the Owner role in the owner group. For project runners, you must have the Maintainer or Owner role in the
-        project that owns the runner. A custom role with the `admin_runners` permission in the owner group or project also
-        grants access. Requires a token with the `api` or `manage_runner` scope.
       tags:
       - Runners
       responses:
@@ -202,17 +163,12 @@ paths:
         '401':
           description: Unauthorized
         '403':
-          description: Runner associated with more than one project
         '404':
-          description: Runner not found
         '412':
-          description: Precondition Failed
         '400':
-          description: Bad Request
       parameters:
       - name: runner_id
         required: true
-        description: ID of the runner.
         schema:
           type: integer
         in: path
@@ -223,11 +179,9 @@ components:
       properties:
         id:
           type: integer
-          description: ID of the group.
           format: int64
         web_url:
           type: string
-          description: URL to access the group in a browser.
           example: http://gitlab.example.com/groups/diaspora
         name:
           type: string
@@ -325,11 +279,9 @@ components:
           example: test-1-20150125
         ip_address:
           type: string
-          description: Always `null`. Deprecated. Use the runner manager fields in the GraphQL API instead.
           example: 127.0.0.1
         active:
           type: boolean
-          description: If `true`, the runner is allowed to receive jobs. Deprecated. Use `paused` instead.
           example: true
         paused:
           type: boolean
@@ -367,8 +319,6 @@ components:
           example: idle
         uuid:
           type: string
-          description: UUID of the runner. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/266813) in GitLab
-            19.6.
           example: 01966aa0-f383-7a6b-b694-cd4f2f96cca1
         tag_list:
           type: string
@@ -382,26 +332,16 @@ components:
           type: string
         token_expires_at:
           type: string
-          description: Expiry time of the runner authentication token. `null` if the token does not expire. Returned only
-            to users who can view sensitive runner data. For instance runners, only administrators.
           format: date-time
           example: '2025-01-01T00:00:00.000Z'
         version:
           type: string
-          description: Version of the runner, from its most recently contacted runner manager. Deprecated. Use the runner
-            manager fields in the GraphQL API instead.
         revision:
           type: string
-          description: Revision of the runner, from its most recently contacted runner manager. Deprecated. Use the runner
-            manager fields in the GraphQL API instead.
         platform:
           type: string
-          description: Platform of the runner, from its most recently contacted runner manager. Deprecated. Use the runner
-            manager fields in the GraphQL API instead.
         architecture:
           type: string
-          description: Architecture of the runner, from its most recently contacted runner manager. Deprecated. Use the runner
-            manager fields in the GraphQL API instead.
         contacted_at:
           type: string
         maintenance_note:
@@ -468,7 +408,6 @@ components:
       properties:
         id:
           type: integer
-          description: ID of the namespace.
           format: int64
           example: 2
         name:
@@ -479,24 +418,19 @@ components:
           example: my_project
         kind:
           type: string
-          description: 'Type of the namespace: `user`, `group`, or `project`.'
           example: project
         full_path:
           type: string
-          description: Full path of the namespace, including the paths of its parent groups.
           example: group/my_project
         parent_id:
           type: integer
-          description: ID of the parent namespace. `null` for top-level namespaces.
           format: int64
           example: 1
         avatar_url:
           type: string
-          description: URL of the namespace avatar. For a group, `null` if no avatar is set.
           example: https://example.com/avatar/12345
         web_url:
           type: string
-          description: Web URL of the namespace. For a user namespace, the URL of the user profile.
           example: https://example.com/group/my_project
     APIEntitiesScimIdentity:
       type: object
@@ -718,35 +652,27 @@ components:
       properties:
         email:
           type: string
-          description: Email address to add to the user account.
           nullable: true
         name:
           type: string
-          description: The name of the user
           nullable: true
         username:
           type: string
-          description: The username of the user
           nullable: true
     postApiV4ServiceAccountsRequest:
       type: object
       properties:
         name:
           type: string
-          description: Name of the user. If omitted, uses `Service account user`.
           nullable: true
         username:
           type: string
-          description: Username of the user account. If omitted, generates a name prefixed with `service_account_`.
           nullable: true
         email:
           type: string
-          description: Email address of the user account. If omitted, generates a no-reply email address. Custom email addresses
-            require confirmation, unless the email confirmation settings are [turned off](https://docs.gitlab.com/administration/settings/sign_up_restrictions/#confirm-user-email).
           nullable: true
         external:
           type: boolean
-          description: Flag indicating the user is an external user
           nullable: true
     postApiV4UserRunnersRequest:
       type: object
@@ -760,12 +686,10 @@ components:
           minLength: 1
         group_id:
           type: integer
-          description: ID of the group to create the runner in. Required if `runner_type` is `group_type`.
           example: 1
           nullable: true
         project_id:
           type: integer
-          description: ID of the project to create the runner in. Required if `runner_type` is `project_type`.
           example: 1
           nullable: true
         description:
@@ -773,50 +697,37 @@ components:
           nullable: true
         maintenance_note:
           type: string
-          description: Free-form maintenance notes for the runner. Limited to 1024 characters.
           nullable: true
         paused:
           type: boolean
-          description: If `true`, the runner ignores new jobs.
           nullable: true
         locked:
           type: boolean
-          description: Specifies if the runner should be locked for the current project.
           default: false
         access_level:
           type: string
           enum:
           - not_protected
           - ref_protected
-          description: Access level of the runner.
           nullable: true
         run_untagged:
           type: boolean
-          description: Specifies if the runner should handle untagged jobs.
           default: true
         tag_list:
           type: array
           items:
             type: string
-          description: Comma-separated list of runner tags.
           nullable: true
         maximum_timeout:
           type: integer
-          description: Maximum time, in seconds, that runners can spend running a job.
           nullable: true
         token_expires_at:
           type: string
           format: date-time
-          description: Expiration time for the runner authentication token in ISO 8601 format. Must be between 5 minutes and
-            21 days in the future and cannot exceed instance, group, or project-level limits. Only applies to the initial
-            token. Rotated tokens use the computed expiry from settings. Premium and Ultimate only.
           nullable: true
         token_rotation_deadline:
           type: string
           format: date-time
-          description: Deadline after which token rotation requests are rejected. Requires `token_expires_at` and must be
-            less than or equal to it. Setting both to the same value disables token rotation. Cleared on successful rotation.
-            Premium and Ultimate only.
           nullable: true
       required:
       - runner_type
@@ -825,55 +736,33 @@ components:
       properties:
         description:
           type: string
-          description: Description of the runner. At least one of `description`, `active`, `paused`, `tag_list`, `run_untagged`,
-            `locked`, `access_level`, `maximum_timeout`, `maintenance_note` must be provided.
           nullable: true
         active:
           type: boolean
-          description: If `true`, the runner is allowed to receive jobs. Deprecated. Use `paused` instead. Mutually exclusive
-            with `paused`. At least one of `description`, `active`, `paused`, `tag_list`, `run_untagged`, `locked`, `access_level`,
-            `maximum_timeout`, `maintenance_note` must be provided.
           nullable: true
         paused:
           type: boolean
-          description: If `true`, the runner ignores new jobs. Mutually exclusive with `active`. At least one of `description`,
-            `active`, `paused`, `tag_list`, `run_untagged`, `locked`, `access_level`, `maximum_timeout`, `maintenance_note`
-            must be provided.
           nullable: true
         tag_list:
           type: array
           items:
             type: string
-          description: List of tags for the runner. At least one of `description`, `active`, `paused`, `tag_list`, `run_untagged`,
-            `locked`, `access_level`, `maximum_timeout`, `maintenance_note` must be provided.
           nullable: true
         run_untagged:
           type: boolean
-          description: If `true`, the runner can execute untagged jobs. At least one of `description`, `active`, `paused`,
-            `tag_list`, `run_untagged`, `locked`, `access_level`, `maximum_timeout`, `maintenance_note` must be provided.
           nullable: true
         locked:
           type: boolean
-          description: If `true`, the runner is locked. At least one of `description`, `active`, `paused`, `tag_list`, `run_untagged`,
-            `locked`, `access_level`, `maximum_timeout`, `maintenance_note` must be provided.
           nullable: true
         access_level:
           type: string
           enum:
           - not_protected
           - ref_protected
-          description: Access level of the runner. At least one of `description`, `active`, `paused`, `tag_list`, `run_untagged`,
-            `locked`, `access_level`, `maximum_timeout`, `maintenance_note` must be provided.
           nullable: true
         maximum_timeout:
           type: integer
-          description: Maximum time, in seconds, that runners can spend running a job. At least one of `description`, `active`,
-            `paused`, `tag_list`, `run_untagged`, `locked`, `access_level`, `maximum_timeout`, `maintenance_note` must be
-            provided.
           nullable: true
         maintenance_note:
           type: string
-          description: Free-form maintenance notes for the runner. Limited to 1024 characters. At least one of `description`,
-            `active`, `paused`, `tag_list`, `run_untagged`, `locked`, `access_level`, `maximum_timeout`, `maintenance_note`
-            must be provided.
           nullable: true

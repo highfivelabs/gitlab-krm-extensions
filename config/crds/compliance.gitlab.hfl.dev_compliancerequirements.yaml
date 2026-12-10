@@ -50,15 +50,11 @@ spec:
             properties:
               namespacePath:
                 type: string
-                description: Full path of the namespace (the top-level group) the framework is in (Terraform's namespace_path).
               frameworkId:
                 type: string
-                description: The framework's global ID (gid://gitlab/ComplianceManagement::Framework/<id>; Terraform's framework_id).
               name:
-                description: Name of the compliance requirement.
                 type: string
               description:
-                description: Description of the compliance requirement.
                 type: string
               connectionRef:
                 type: object

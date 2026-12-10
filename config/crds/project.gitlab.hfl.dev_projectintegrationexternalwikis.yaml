@@ -52,11 +52,9 @@ spec:
                 type: string
                 description: Fills {id} in /projects/{id}/integrations/external-wiki.
               external_wiki_url:
-                description: URL of the external wiki.
                 nullable: true
                 type: string
               use_inherited_settings:
-                description: Indicates whether to inherit the default settings. Defaults to `false`.
                 nullable: true
                 type: boolean
               connectionRef:

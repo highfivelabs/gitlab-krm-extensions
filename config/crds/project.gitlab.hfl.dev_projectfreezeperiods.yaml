@@ -52,15 +52,12 @@ spec:
                 type: string
                 description: Fills {id} in /projects/{id}/freeze_periods/{freeze_period_id}.
               freeze_start:
-                description: Start of the freeze period in [cron](https://crontab.guru/) format.
                 nullable: true
                 type: string
               freeze_end:
-                description: End of the freeze period in [cron](https://crontab.guru/) format.
                 nullable: true
                 type: string
               cron_timezone:
-                description: Time zone for the cron fields.
                 nullable: true
                 type: string
               connectionRef:

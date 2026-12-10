@@ -52,68 +52,53 @@ spec:
                 type: string
                 description: Fills {id} in /projects/{id}/protected_environments/{name}.
               name:
-                description: Name of the environment.
                 nullable: true
                 type: string
               required_approval_count:
-                description: Number of approvals required to deploy to the environment. Values greater than `0` are rejected. Deprecated. Use `approval_rules` instead.
                 type: integer
               deploy_access_levels:
-                description: Array of access levels allowed to deploy to the environment, with each entry specifying a user, group, or access level.
                 nullable: true
                 type: array
                 items:
                   type: object
                   properties:
                     user_id:
-                      description: ID of the user to grant access to.
                       nullable: true
                       type: integer
                     group_id:
-                      description: ID of the group to grant access to.
                       nullable: true
                       type: integer
                     group_inheritance_type:
-                      description: Whether to include inherited group membership. Use `0` for direct group membership only, or `1` to include inherited groups. Defaults to `0`.
                       nullable: true
                       type: integer
                     access_level:
-                      description: Access level allowed to deploy to the environment.
                       nullable: true
                       type: integer
               approval_rules:
-                description: Array of access levels allowed to approve deployments to the environment, with each entry specifying a user, group, or access level. Use `required_approvals` to set the number of approvals required from each entry.
                 nullable: true
                 type: array
                 items:
                   type: object
                   properties:
                     user_id:
-                      description: ID of the user to grant access to.
                       nullable: true
                       type: integer
                     group_id:
-                      description: ID of the group to grant access to.
                       nullable: true
                       type: integer
                     group_inheritance_type:
-                      description: Whether to include inherited group membership. Use `0` for direct group membership only, or `1` to include inherited groups. Defaults to `0`.
                       nullable: true
                       type: integer
                     id:
-                      description: ID of an existing entry to update.
                       nullable: true
                       type: integer
                     _destroy:
-                      description: If `true`, deletes the object.
                       nullable: true
                       type: boolean
                     access_level:
-                      description: Access level allowed to approve deployments to the environment.
                       nullable: true
                       type: integer
                     required_approvals:
-                      description: Number of approvals required for this rule.
                       type: integer
               connectionRef:
                 type: object

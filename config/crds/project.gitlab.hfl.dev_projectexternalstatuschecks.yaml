@@ -52,19 +52,15 @@ spec:
                 type: string
                 description: Fills {id} in /projects/{id}/external_status_checks/{check_id}.
               name:
-                description: Display name of the external status check service.
                 nullable: true
                 type: string
               shared_secret:
-                description: HMAC secret for the external status check.
                 nullable: true
                 type: string
               external_url:
-                description: URL of the external status check service.
                 nullable: true
                 type: string
               protected_branch_ids:
-                description: IDs of protected branches to scope the rule by.
                 nullable: true
                 type: array
                 items:

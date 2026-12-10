@@ -52,11 +52,9 @@ spec:
                 type: string
                 description: Fills {id} in /projects/{id}/registry/protection/repository/rules/{protection_rule_id}.
               repository_path_pattern:
-                description: Container repository path pattern protected by the protection rule, for example `flight/flight-*`. Wildcard character `*` is allowed.
                 nullable: true
                 type: string
               minimum_access_level_for_push:
-                description: Minimum GitLab access level required to push container images to the container registry. Must be provided when `minimum_access_level_for_delete` is not set. At least one of `minimum_access_level_for_push`, `minimum_access_level_for_delete` must be provided.
                 nullable: true
                 type: string
                 enum:
@@ -64,7 +62,6 @@ spec:
                 - owner
                 - admin
               minimum_access_level_for_delete:
-                description: Minimum GitLab access level required to delete container images in the container registry. Must be provided when `minimum_access_level_for_push` is not set. At least one of `minimum_access_level_for_push`, `minimum_access_level_for_delete` must be provided.
                 nullable: true
                 type: string
                 enum:

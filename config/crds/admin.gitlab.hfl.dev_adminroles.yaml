@@ -49,30 +49,22 @@ spec:
             type: object
             properties:
               name:
-                description: Name for the role. Defaults to `Admin role - custom`.
                 nullable: true
                 type: string
               description:
-                description: Description for role.
                 nullable: true
                 type: string
               read_admin_cicd:
-                description: Read CI/CD details for runners and jobs in the Admin Area.
                 type: boolean
               read_admin_groups:
-                description: Read group details in the Admin Area.
                 type: boolean
               read_admin_projects:
-                description: Read project details in the Admin Area.
                 type: boolean
               read_admin_subscription:
-                description: Read subscription details in the Admin area.
                 type: boolean
               read_admin_monitoring:
-                description: Read system information such as background migrations, health checks, and Gitaly in the Admin Area.
                 type: boolean
               read_admin_users:
-                description: Read the user list and user details in the Admin area.
                 type: boolean
               connectionRef:
                 type: object

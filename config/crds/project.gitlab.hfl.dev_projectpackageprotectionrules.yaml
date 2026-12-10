@@ -52,11 +52,9 @@ spec:
                 type: string
                 description: Fills {id} in /projects/{id}/packages/protection/rules/{package_protection_rule_id}.
               package_name_pattern:
-                description: Package name protected by the protection rule, for example `@my-scope/my-package-*`. Wildcard character `*` is allowed.
                 nullable: true
                 type: string
               package_type:
-                description: Package type protected by the protection rule, for example `npm`.
                 type: string
                 enum:
                 - cargo
@@ -70,14 +68,12 @@ spec:
                 - rubygems
                 - terraform_module
               minimum_access_level_for_delete:
-                description: Minimum GitLab access level required to delete a package. If the value is `null`, the default minimum access level is `maintainer`. Must be provided when `minimum_access_level_for_push` is not set. Behind a feature flag named `packages_protected_packages_delete`. Disabled by default. At least one of `minimum_access_level_for_push`, `minimum_access_level_for_delete` must be provided.
                 nullable: true
                 type: string
                 enum:
                 - owner
                 - admin
               minimum_access_level_for_push:
-                description: Minimum GitLab access level required to push a package. If the value is `null`, the default minimum access level is `developer`. Must be provided when `minimum_access_level_for_delete` is not set. At least one of `minimum_access_level_for_push`, `minimum_access_level_for_delete` must be provided.
                 nullable: true
                 type: string
                 enum:

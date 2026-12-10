@@ -52,35 +52,27 @@ spec:
                 type: string
                 description: Fills {id} in /projects/{id}/integrations/pipelines-email.
               recipients:
-                description: Comma-separated list of recipient email addresses.
                 nullable: true
                 type: string
               notify_only_broken_pipelines:
-                description: Send notifications for broken pipelines.
                 nullable: true
                 type: boolean
               notify_only_when_pipeline_status_changes:
-                description: Send notifications only when the pipeline status changes.
                 nullable: true
                 type: boolean
               notify_only_default_branch:
-                description: Send notifications for the default branch.
                 nullable: true
                 type: boolean
               branches_to_be_notified:
-                description: Branches to send notifications for. Valid options are `all`, `default`, `protected`, and `default_and_protected`. The default value is `default`.
                 nullable: true
                 type: string
               notify_child_pipelines:
-                description: Send notifications for child pipelines.
                 nullable: true
                 type: boolean
               pipeline_events:
-                description: Trigger event when a pipeline status changes.
                 nullable: true
                 type: boolean
               use_inherited_settings:
-                description: Indicates whether to inherit the default settings. Defaults to `false`.
                 nullable: true
                 type: boolean
               connectionRef:

@@ -52,97 +52,74 @@ spec:
                 type: string
                 description: Fills {id} in /groups/{id}/integrations/jira.
               url:
-                description: The URL to the Jira project which is being linked to this GitLab project (for example, `https://jira.example.com`).
                 nullable: true
                 type: string
               api_url:
-                description: The base URL to the Jira instance API. Web URL value is used if not set (for example, `https://jira-api.example.com`).
                 nullable: true
                 type: string
               jira_auth_type:
-                description: The authentication method to use with Jira. Use `0` for basic authentication, `1` for Jira personal access token, and `2` for Jira Cloud service accounts. Defaults to `0`.
                 nullable: true
                 type: integer
               username:
-                description: The email or username to use with Jira. Use an email for Jira Cloud, and a username for Jira Data Center and Jira Server. Required when using basic authentication (`jira_auth_type` is `0`).
                 nullable: true
                 type: string
               password:
-                description: The Jira API token, password, or personal access token to use with Jira. When using Basic Authentication (`jira_auth_type` is `0`), use an API token for Jira Cloud, and a password for Jira Data Center or Jira Server. For a Jira personal access token (`jira_auth_type` is `1`), use the personal access token.
                 nullable: true
                 type: string
               jira_issue_regex:
-                description: Regular expression to match Jira issue keys.
                 nullable: true
                 type: string
               jira_issue_prefix:
-                description: Prefix to match Jira issue keys.
                 nullable: true
                 type: string
               jira_issue_transition_id:
-                description: The ID of one or more transitions for [custom issue transitions](../integration/jira/issues.md#custom-issue-transitions).Ignored when `jira_issue_transition_automatic` is enabled. Defaults to a blank string,which disables custom transitions.
                 nullable: true
                 type: string
               issues_enabled:
-                description: Enable viewing Jira issues in GitLab.
                 nullable: true
                 type: string
               project_keys:
-                description: Keys of Jira projects to display. When `issues_enabled` is `true`, this setting filters which Jira projects are shown in GitLab. It does not restrict the API token's access.
                 nullable: true
                 type: array
                 items:
                   type: string
               vulnerabilities_enabled:
-                description: Turn on Jira issue creation for GitLab vulnerabilities.
                 nullable: true
                 type: boolean
               vulnerabilities_issuetype:
-                description: Jira issue type to use when creating issues from vulnerabilities.
                 nullable: true
                 type: string
               project_key:
-                description: Key of the project to use when creating issues from vulnerabilities.This parameter is required if using the integration to create Jira issues from vulnerabilities.
                 nullable: true
                 type: string
               customize_jira_issue_enabled:
-                description: When set to `true`, opens a prefilled form on the Jira instancewhen creating a Jira issue from a vulnerability.
                 nullable: true
                 type: boolean
               jira_check_enabled:
-                description: Verify Jira issues referenced in commit messages exist before allowing the push.
                 nullable: true
                 type: boolean
               jira_exists_check_enabled:
-                description: Verify the Jira issues referenced in commit messages exist in Jira.
                 nullable: true
                 type: boolean
               jira_assignee_check_enabled:
-                description: Verify the committer is the assignee of the Jira issues referenced in commit messages.
                 nullable: true
                 type: boolean
               jira_status_check_enabled:
-                description: Verify the status of Jira issues referenced in commit messages.
                 nullable: true
                 type: boolean
               jira_allowed_statuses_as_string:
-                description: Comma-separated list of allowed Jira issue statuses.
                 nullable: true
                 type: string
               comment_on_event_enabled:
-                description: Enable comments inside Jira issues on each GitLab event (commit / merge request)
                 nullable: true
                 type: boolean
               commit_events:
-                description: Trigger event when a commit is created or updated.
                 nullable: true
                 type: boolean
               merge_requests_events:
-                description: Trigger event when a merge request is created, updated, or merged.
                 nullable: true
                 type: boolean
               use_inherited_settings:
-                description: Indicates whether to inherit the default settings. Defaults to `false`.
                 nullable: true
                 type: boolean
               connectionRef:

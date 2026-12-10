@@ -400,11 +400,11 @@ kinds:
     expires_at: '2020-09-03T07:24:44.627Z'
     fingerprint: 4a:9d:64:15:ed:3a:e6:07:6e:89:36:b3:3b:03:05:d9
     fingerprint_sha256: Jrs3LD1Ji30xNLtTVf9NDCj7kkBgPBb2pjvTZ3HfIgU
-    key: ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAAAgQDNJAkI3Wdf0r13c8a5pEExB2YowPWCSVzfZV22pNBc1CuEbyYLHpUyaD0GwpGvFdx2aP7lMEk35k6Rz3ccBF6jRaVJyhsn5VNnW92PMpBJ/P1UebhXwsFHdQf5rTt082cSxWuk61kGWRQtk4ozt/J2DF/dIUVaLvc+z4HomT41fQ==
+    key: example-key
     last_used_at: '2020-09-03T07:24:44.627Z'
     projects_with_readonly_access: []
     projects_with_write_access: []
-    title: Sample key 25
+    title: example-title
     usage_type: auth
   readiness: live
 - kind: GlobalLevelNotifications
@@ -571,7 +571,7 @@ kinds:
   - gitlab_group_access_token
   sample:
     groupID: example-id
-    name: My token
+    name: example-name
     scopes: []
   serverFields:
     active: true
@@ -852,7 +852,7 @@ kinds:
     job_events: true
     properties: {}
     slug: jenkins
-    title: Jenkins CI
+    title: example-title
     updated_at: '2019-11-20T12:24:37.498Z'
     vulnerability_events: true
     wiki_page_events: true
@@ -908,7 +908,7 @@ kinds:
     push_events: true
     slug: jenkins
     tag_push_events: true
-    title: Jenkins CI
+    title: example-title
     updated_at: '2019-11-20T12:24:37.498Z'
     vulnerability_events: true
     wiki_page_events: true
@@ -974,7 +974,7 @@ kinds:
     push_events: true
     slug: jenkins
     tag_push_events: true
-    title: Jenkins CI
+    title: example-title
     updated_at: '2019-11-20T12:24:37.498Z'
     vulnerability_events: true
     wiki_page_events: true
@@ -1036,7 +1036,7 @@ kinds:
     job_events: true
     properties: {}
     slug: jenkins
-    title: Jenkins CI
+    title: example-title
     updated_at: '2019-11-20T12:24:37.498Z'
   readiness: live
 - kind: GroupIntegrationMicrosoftTeams
@@ -1081,7 +1081,7 @@ kinds:
     job_events: true
     properties: {}
     slug: jenkins
-    title: Jenkins CI
+    title: example-title
     updated_at: '2019-11-20T12:24:37.498Z'
     vulnerability_events: true
   readiness: live
@@ -1155,7 +1155,7 @@ kinds:
     color: example-color
   serverFields:
     closed_issues_count: 0
-    description_html: <p>Bug reported by user</p>
+    description_html: example-description-html
     id: 1
     open_issues_count: 1
     open_merge_requests_count: 1
@@ -1392,7 +1392,7 @@ kinds:
   sample:
     groupID: example-id
     userID: example-user-id
-    name: My token
+    name: example-name
     scopes: []
   serverFields:
     active: true
@@ -1675,7 +1675,7 @@ kinds:
     job_events: true
     properties: {}
     slug: jenkins
-    title: Jenkins CI
+    title: example-title
     updated_at: '2019-11-20T12:24:37.498Z'
   readiness: live
 - kind: MemberRole
@@ -1770,7 +1770,7 @@ kinds:
   - gitlab_personal_access_token
   sample:
     userID: example-user-id
-    name: My token
+    name: example-name
   serverFields:
     active: true
     created_at: '2000-01-01T00:00:00Z'
@@ -1807,9 +1807,9 @@ kinds:
   - gitlab_pipeline_schedule
   sample:
     projectID: example-id
-    description: Test schedule pipeline
+    description: example-description
     ref: develop
-    cron: "* * * * *"
+    cron: example-cron
   serverFields:
     created_at: '2017-05-19T13:31:08.849Z'
     last_pipeline: {}
@@ -1849,9 +1849,9 @@ kinds:
     projectID: example-id
     pipelineScheduleID: example-pipeline-schedule-id
     key: NEW_VARIABLE
-    value: new value
+    value: example-value
   serverFields:
-    description: This variable is being used for ...
+    description: example-description
     environment_scope: "*"
     hidden: true
     masked: true
@@ -1885,7 +1885,7 @@ kinds:
   - gitlab_pipeline_trigger
   sample:
     projectID: example-id
-    description: my trigger token description
+    description: example-description
   serverFields:
     created_at: '2015-12-24T15:51:21.880Z'
     last_used: '2015-12-24T17:54:31.198Z'
@@ -1962,7 +1962,7 @@ kinds:
     forked_from_project: {}
     forks_count: 1
     http_url_to_repo: https://gitlab.example.com/gitlab/gitlab.git
-    import_error: Import error
+    import_error: example-import-error
     import_status: none
     import_type: git
     issues_template: example-issues-template
@@ -1981,7 +1981,7 @@ kinds:
     merge_trains_skip_train_allowed: example-merge-trains-skip-train-allowed
     mirror_overwrites_diverged_branches: example-mirror-overwrites-diverged-branches
     mirror_user_id: example-mirror-user-id
-    name_with_namespace: John Doe / project1
+    name_with_namespace: example-name-with-namespace
     namespace: {}
     only_mirror_protected_branches: example-only-mirror-protected-branches
     open_issues_count: 1
@@ -2034,7 +2034,7 @@ kinds:
   - gitlab_project_access_token
   sample:
     projectID: example-id
-    name: My token
+    name: example-name
     scopes: []
   serverFields:
     active: true
@@ -2396,7 +2396,7 @@ kinds:
     active: true
   serverFields:
     api_url: https://sentry.io/api/0/projects/myawesomeproject/project
-    project_name: sample sentry project
+    project_name: example-project-name
     sentry_external_url: https://sentry.io/myawesomeproject/project
   readiness: live
 - kind: ProjectExternalStatusCheck
@@ -2634,7 +2634,7 @@ kinds:
     properties: {}
     slug: jenkins
     tag_push_events: true
-    title: Jenkins CI
+    title: example-title
     updated_at: '2019-11-20T12:24:37.498Z'
     vulnerability_events: true
     wiki_page_events: true
@@ -2689,7 +2689,7 @@ kinds:
     job_events: true
     properties: {}
     slug: jenkins
-    title: Jenkins CI
+    title: example-title
     updated_at: '2019-11-20T12:24:37.498Z'
     vulnerability_events: true
     wiki_page_events: true
@@ -2740,7 +2740,7 @@ kinds:
     pipeline_events: true
     properties: {}
     slug: jenkins
-    title: Jenkins CI
+    title: example-title
     updated_at: '2019-11-20T12:24:37.498Z'
     vulnerability_events: true
     wiki_page_events: true
@@ -2790,7 +2790,7 @@ kinds:
     push_events: true
     slug: jenkins
     tag_push_events: true
-    title: Jenkins CI
+    title: example-title
     updated_at: '2019-11-20T12:24:37.498Z'
     vulnerability_events: true
     wiki_page_events: true
@@ -2842,7 +2842,7 @@ kinds:
     push_events: true
     slug: jenkins
     tag_push_events: true
-    title: Jenkins CI
+    title: example-title
     updated_at: '2019-11-20T12:24:37.498Z'
     vulnerability_events: true
     wiki_page_events: true
@@ -2889,7 +2889,7 @@ kinds:
     job_events: true
     properties: {}
     slug: jenkins
-    title: Jenkins CI
+    title: example-title
     updated_at: '2019-11-20T12:24:37.498Z'
     vulnerability_events: true
   readiness: live
@@ -2944,7 +2944,7 @@ kinds:
     push_events: true
     slug: jenkins
     tag_push_events: true
-    title: Jenkins CI
+    title: example-title
     updated_at: '2019-11-20T12:24:37.498Z'
     vulnerability_events: true
     wiki_page_events: true
@@ -2996,7 +2996,7 @@ kinds:
     pipeline_events: true
     properties: {}
     slug: jenkins
-    title: Jenkins CI
+    title: example-title
     updated_at: '2019-11-20T12:24:37.498Z'
     vulnerability_events: true
     wiki_page_events: true
@@ -3062,7 +3062,7 @@ kinds:
     push_events: true
     slug: jenkins
     tag_push_events: true
-    title: Jenkins CI
+    title: example-title
     updated_at: '2019-11-20T12:24:37.498Z'
     vulnerability_events: true
     wiki_page_events: true
@@ -3111,7 +3111,7 @@ kinds:
     job_events: true
     properties: {}
     slug: jenkins
-    title: Jenkins CI
+    title: example-title
     updated_at: '2019-11-20T12:24:37.498Z'
   readiness: live
 - kind: ProjectIntegrationMattermost
@@ -3171,7 +3171,7 @@ kinds:
     job_events: true
     properties: {}
     slug: jenkins
-    title: Jenkins CI
+    title: example-title
     updated_at: '2019-11-20T12:24:37.498Z'
   readiness: live
 - kind: ProjectIntegrationMicrosoftTeams
@@ -3216,7 +3216,7 @@ kinds:
     job_events: true
     properties: {}
     slug: jenkins
-    title: Jenkins CI
+    title: example-title
     updated_at: '2019-11-20T12:24:37.498Z'
     vulnerability_events: true
   readiness: live
@@ -3269,7 +3269,7 @@ kinds:
     push_events: true
     slug: jenkins
     tag_push_events: true
-    title: Jenkins CI
+    title: example-title
     updated_at: '2019-11-20T12:24:37.498Z'
     vulnerability_events: true
     wiki_page_events: true
@@ -3322,7 +3322,7 @@ kinds:
     properties: {}
     slug: jenkins
     tag_push_events: true
-    title: Jenkins CI
+    title: example-title
     updated_at: '2019-11-20T12:24:37.498Z'
     vulnerability_events: true
     wiki_page_events: true
@@ -3372,7 +3372,7 @@ kinds:
     job_events: true
     properties: {}
     slug: jenkins
-    title: Jenkins CI
+    title: example-title
     updated_at: '2019-11-20T12:24:37.498Z'
   readiness: live
 - kind: ProjectIntegrationYoutrack
@@ -3421,7 +3421,7 @@ kinds:
     properties: {}
     slug: jenkins
     tag_push_events: true
-    title: Jenkins CI
+    title: example-title
     updated_at: '2019-11-20T12:24:37.498Z'
     vulnerability_events: true
     wiki_page_events: true
@@ -3487,7 +3487,7 @@ kinds:
     state: closed
     subscribed: false
     task_completion_status: {}
-    task_status: 2 of 4 tasks completed
+    task_status: example-task-status
     time_stats: {}
     type: ISSUE
     updated_at: '2022-11-14T17:22:01.470Z'
@@ -3627,7 +3627,7 @@ kinds:
     color: example-color
   serverFields:
     closed_issues_count: 0
-    description_html: <p>Bug reported by user</p>
+    description_html: example-description-html
     id: 1
     is_project_label: true
     open_issues_count: 1
@@ -4005,7 +4005,7 @@ kinds:
     projectID: example-id
     url: https://*****:*****@example.com/gitlab/example.git
   serverFields:
-    last_error: The remote mirror URL is invalid.
+    last_error: example-last-error
     last_successful_update_at: '2020-01-06T17:31:55.864Z'
     last_update_at: '2020-01-06T17:32:02.823Z'
     last_update_started_at: '2020-01-06T17:32:02.823Z'
@@ -4211,7 +4211,7 @@ kinds:
   sample:
     projectID: example-id
     userID: example-user-id
-    name: My token
+    name: example-name
     scopes: []
   serverFields:
     active: true
@@ -4689,7 +4689,7 @@ kinds:
   serverFields:
     avatar_path: /user/avatar/28/The-Big-Lebowski-400-400.png
     avatar_url: https://gravatar.com/avatar/1
-    bio_html: My <em>bio</em>.
+    bio_html: example-bio-html
     bot: true
     created_at: example-created-at
     custom_attributes: []

@@ -6,9 +6,6 @@ paths:
   /api/v4/projects/{id}/deploy_keys/{key_id}/enable:
     post:
       operationId: postEnableDeployKey
-      summary: Enable a deploy key
-      description: Enables a deploy key for a project so this can be used. Returns the enabled key, with
-        a status code 201 when successful.
       tags:
       - Deploy resources
       responses:
@@ -21,13 +18,10 @@ paths:
         '401':
           description: Unauthorized
         '404':
-          description: Not found
         '400':
-          description: Bad Request
       parameters:
       - name: id
         required: true
-        description: ID or URL-encoded path of the project.
         schema:
           oneOf:
           - type: string
@@ -35,15 +29,12 @@ paths:
         in: path
       - name: key_id
         required: true
-        description: ID of the deploy key.
         schema:
           type: integer
         in: path
   /api/v4/projects/{id}/deploy_keys/{enabled_key_id}:
     get:
       operationId: getApiV4ProjectsIdDeployKeysEnabledKeyId
-      summary: Retrieve a deploy key
-      description: Retrieves a specified deploy key.
       tags:
       - Deploy resources
       responses:
@@ -56,13 +47,10 @@ paths:
         '401':
           description: Unauthorized
         '404':
-          description: Not found
         '400':
-          description: Bad Request
       parameters:
       - name: id
         required: true
-        description: ID or URL-encoded path of the project.
         schema:
           oneOf:
           - type: string
@@ -75,8 +63,6 @@ paths:
         in: path
     put:
       operationId: putApiV4ProjectsIdDeployKeysEnabledKeyId
-      summary: Update a deploy key
-      description: Updates a deploy key for a project.
       tags:
       - Deploy resources
       responses:
@@ -87,17 +73,14 @@ paths:
               schema:
                 $ref: '#/components/schemas/APIEntitiesDeployKey'
         '400':
-          description: Bad request
         '401':
           description: Unauthorized
         '403':
           description: Forbidden
         '404':
-          description: Not found
       parameters:
       - name: id
         required: true
-        description: ID or URL-encoded path of the project.
         schema:
           oneOf:
           - type: string
@@ -116,24 +99,17 @@ paths:
               $ref: '#/components/schemas/putApiV4ProjectsIdDeployKeysKeyIdRequest'
     delete:
       operationId: deleteApiV4ProjectsIdDeployKeysEnabledKeyId
-      summary: Delete a deploy key
-      description: Deletes a deploy key from the project. If the deploy key is used only for this project,
-        it is deleted from the system.
       tags:
       - Deploy resources
       responses:
         '204':
-          description: Resource deleted
         '401':
           description: Unauthorized
         '404':
-          description: Not found
         '400':
-          description: Bad Request
       parameters:
       - name: id
         required: true
-        description: ID or URL-encoded path of the project.
         schema:
           oneOf:
           - type: string
@@ -263,10 +239,7 @@ components:
       properties:
         title:
           type: string
-          description: Title of the deploy key. At least one of `title`, `can_push` must be provided.
           nullable: true
         can_push:
           type: boolean
-          description: If `true`, the deploy key can push to the project's repository. At least one of
-            `title`, `can_push` must be provided.
           nullable: true

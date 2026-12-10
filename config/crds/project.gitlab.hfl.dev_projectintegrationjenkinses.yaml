@@ -52,39 +52,30 @@ spec:
                 type: string
                 description: Fills {id} in /projects/{id}/integrations/jenkins.
               enable_ssl_verification:
-                description: Enable SSL verification. Defaults to `true` (enabled).
                 nullable: true
                 type: boolean
               jenkins_url:
-                description: URL of the Jenkins server.
                 nullable: true
                 type: string
               project_name:
-                description: Name of the Jenkins project.
                 nullable: true
                 type: string
               username:
-                description: Username of the Jenkins server.
                 nullable: true
                 type: string
               password:
-                description: Password of the Jenkins server.
                 nullable: true
                 type: string
               push_events:
-                description: Trigger event for pushes to the repository.
                 nullable: true
                 type: boolean
               merge_requests_events:
-                description: Trigger event when a merge request is created, updated, or merged.
                 nullable: true
                 type: boolean
               tag_push_events:
-                description: Trigger event for new tags pushed to the repository.
                 nullable: true
                 type: boolean
               use_inherited_settings:
-                description: Indicates whether to inherit the default settings. Defaults to `false`.
                 nullable: true
                 type: boolean
               connectionRef:

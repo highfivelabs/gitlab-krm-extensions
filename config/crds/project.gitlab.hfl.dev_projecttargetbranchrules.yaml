@@ -50,15 +50,11 @@ spec:
             properties:
               projectId:
                 type: string
-                description: The project's numeric ID; the create names the project as gid://gitlab/Project/<projectId>.
               fullPath:
                 type: string
-                description: The project's full path (namespace/project), which the read names it by.
               name:
-                description: A pattern matching the branch name for which the merge request should have a default target branch configured (Terraform's source_branch_pattern).
                 type: string
               targetBranch:
-                description: The name of the branch to which the merge request should be addressed (Terraform's target_branch_name).
                 type: string
               connectionRef:
                 type: object

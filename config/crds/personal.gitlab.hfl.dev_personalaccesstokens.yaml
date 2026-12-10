@@ -52,19 +52,15 @@ spec:
                 type: string
                 description: Fills {user_id} in /personal_access_tokens/{id}.
               name:
-                description: Name of the access token.
                 nullable: true
                 type: string
               description:
-                description: Description of the access token. Limited to 255 characters.
                 nullable: true
                 type: string
               expires_at:
-                description: Expiration date of the access token in ISO format (YYYY-MM-DD). If undefined, the date is set to the maximum allowable lifetime limit.
                 nullable: true
                 type: string
               scopes:
-                description: Array of approved scopes. For a list of possible values, see [access token scopes](https://docs.gitlab.com/security/tokens/access_token_scopes/). Exactly one of `scopes`, `granular_scopes` must be provided.
                 nullable: true
                 type: array
                 items:
@@ -93,14 +89,12 @@ spec:
                   - admin_mode
                   - read_service_ping
               granular_scopes:
-                description: List of granular scopes to assign. Exactly one of `scopes`, `granular_scopes` must be provided.
                 nullable: true
                 type: array
                 items:
                   type: object
                   properties:
                     access:
-                      description: Access to configure for the granular scope.
                       type: string
                       enum:
                       - personal_projects
@@ -109,19 +103,16 @@ spec:
                       - user
                       - instance
                     permissions:
-                      description: List of permissions for the granular scope.
                       nullable: true
                       type: array
                       items:
                         type: string
                     project_ids:
-                      description: IDs of projects to associate with the granular scope, when access is `selected_memberships`.
                       nullable: true
                       type: array
                       items:
                         type: integer
                     group_ids:
-                      description: IDs of groups to associate with the granular scope, when access is `selected_memberships`.
                       nullable: true
                       type: array
                       items:

@@ -52,7 +52,6 @@ spec:
                 type: string
                 description: Fills {id} in /projects/{id}/cluster_agents/{agent_id}.
               name:
-                description: Name of the agent.
                 nullable: true
                 type: string
               connectionRef:

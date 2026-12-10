@@ -52,30 +52,24 @@ spec:
                 type: string
                 description: Fills {id} in /projects/{id}/integrations/emails-on-push.
               send_from_committer_email:
-                description: Send from committer
                 nullable: true
                 type: boolean
               disable_diffs:
-                description: Disable code diffs
                 nullable: true
                 type: boolean
               branches_to_be_notified:
-                description: Branches to send notifications for. Valid options are `all`, `default`, `protected`, and `default_and_protected`. The default value is `default`.
                 nullable: true
                 type: string
               recipients:
                 nullable: true
                 type: string
               push_events:
-                description: Trigger event for pushes to the repository.
                 nullable: true
                 type: boolean
               tag_push_events:
-                description: Trigger event for new tags pushed to the repository.
                 nullable: true
                 type: boolean
               use_inherited_settings:
-                description: Indicates whether to inherit the default settings. Defaults to `false`.
                 nullable: true
                 type: boolean
               connectionRef:

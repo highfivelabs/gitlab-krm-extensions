@@ -50,15 +50,11 @@ spec:
             properties:
               groupPath:
                 type: string
-                description: The group's full path (Terraform's group, as a path), which the create names it by and the read finds it at.
               name:
-                description: The name of the board.
                 type: string
               hide_backlog_list:
-                description: Whether the backlog list is hidden.
                 type: boolean
               hide_closed_list:
-                description: Whether the closed list is hidden.
                 type: boolean
               connectionRef:
                 type: object

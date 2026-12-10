@@ -52,18 +52,15 @@ spec:
                 type: string
                 description: Fills {id} in /projects/{id}/registry/protection/tag/rules/{protection_rule_id}.
               tag_name_pattern:
-                description: Container tag name pattern protected by the protection rule, for example `v*-release`. Wildcard character `*` is allowed.
                 nullable: true
                 type: string
               minimum_access_level_for_push:
-                description: Minimum GitLab access level required to push container tags.
                 type: string
                 enum:
                 - maintainer
                 - owner
                 - admin
               minimum_access_level_for_delete:
-                description: Minimum GitLab access level required to delete container tags.
                 type: string
                 enum:
                 - maintainer

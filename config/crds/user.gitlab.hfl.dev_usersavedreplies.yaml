@@ -49,10 +49,8 @@ spec:
             type: object
             properties:
               name:
-                description: The name of the saved reply.
                 type: string
               content:
-                description: The content of the saved reply.
                 type: string
               connectionRef:
                 type: object
