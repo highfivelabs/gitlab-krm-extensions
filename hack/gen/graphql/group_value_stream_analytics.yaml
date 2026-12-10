@@ -13,7 +13,7 @@ fields:
       required: [name]
       properties:
         name: {type: string}
-        custom: {type: boolean, it assigns a built-in default stage by name.}
+        custom: {type: boolean}
         hidden: {type: boolean}
         startEventIdentifier: {type: string}
         endEventIdentifier: {type: string}
