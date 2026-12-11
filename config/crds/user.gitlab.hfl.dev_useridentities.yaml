@@ -50,7 +50,6 @@ spec:
             properties:
               user_id:
                 type: integer
-                description: The ID of the user.
               provider:
                 type: string
               extern_uid:

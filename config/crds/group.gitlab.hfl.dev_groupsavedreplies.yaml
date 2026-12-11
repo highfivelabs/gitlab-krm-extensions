@@ -50,15 +50,11 @@ spec:
             properties:
               groupId:
                 type: string
-                description: The group's numeric ID; the create names the group as gid://gitlab/Group/<groupId>.
               fullPath:
                 type: string
-                description: The group's full path, which the read names it by.
               name:
-                description: The name of the saved reply.
                 type: string
               content:
-                description: The content of the saved reply.
                 type: string
               connectionRef:
                 type: object

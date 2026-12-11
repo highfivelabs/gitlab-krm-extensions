@@ -55,10 +55,8 @@ spec:
                 type: string
                 description: Fills {file_path} in /projects/{id}/repository/files/{file_path}.
               branch:
-                description: Name of the branch to commit into.
                 type: string
               commit_message:
-                description: Commit message.
                 type: string
               content:
                 type: string

@@ -52,23 +52,18 @@ spec:
                 type: string
                 description: Fills {id} in /projects/{id}/labels/{name}.
               name:
-                description: The name of the label to be created
                 nullable: true
                 type: string
               color:
-                description: Color of the label in 6-digit hex notation with a leading `#` sign, for example `#FFAABB`, or one of the [CSS color names](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value#Color_keywords).
                 nullable: true
                 type: string
               description:
-                description: Description of the label.
                 nullable: true
                 type: string
               archived:
-                description: Whether the label is archived
                 nullable: true
                 type: boolean
               priority:
-                description: The priority of the label
                 nullable: true
                 type: integer
               connectionRef:

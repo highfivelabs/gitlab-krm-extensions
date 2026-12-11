@@ -4,13 +4,12 @@ params:
   user_id:
     type: integer
     placeholder: id
-    description: The ID of the user.
 fields:
   avatar:
     type: object
     properties:
       name: {type: string}
-      content: {type: string, description: UTF-8 file content.}
+      content: {type: string}
       contentBase64: {type: string}
       contentType: {type: string}
 required: [avatar]

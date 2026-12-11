@@ -49,51 +49,39 @@ spec:
             type: object
             properties:
               url:
-                description: Webhook URL.
                 nullable: true
                 type: string
               name:
-                description: Name of the hook. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/460887) in GitLab 17.1.
                 nullable: true
                 type: string
               description:
-                description: Description of the hook. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/460887) in GitLab 17.1.
                 nullable: true
                 type: string
               token:
-                description: Secret token used to validate received payloads. Not returned in the response, and changing the hook URL resets it.
                 nullable: true
                 type: string
               signing_token:
-                description: HMAC signing token used to compute the `webhook-signature` header. Must be in `whsec_<base64>` format encoding a 32-byte key, and is not returned in the response. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/231325) in GitLab 19.0.
                 nullable: true
                 type: string
               push_events:
-                description: If `true`, triggers the system hook on push events.
                 nullable: true
                 type: boolean
               tag_push_events:
-                description: If `true`, triggers the system hook on tag push events.
                 nullable: true
                 type: boolean
               merge_requests_events:
-                description: If `true`, triggers the system hook on merge request events.
                 nullable: true
                 type: boolean
               repository_update_events:
-                description: If `true`, triggers the system hook on repository update events.
                 nullable: true
                 type: boolean
               enable_ssl_verification:
-                description: If `true`, verifies the SSL certificate when the hook is triggered.
                 nullable: true
                 type: boolean
               push_events_branch_filter:
-                description: Filter push events by branch name.
                 nullable: true
                 type: string
               branch_filter_strategy:
-                description: Filter push events by branch. Defaults to `wildcard`.
                 nullable: true
                 type: string
                 enum:
@@ -101,40 +89,33 @@ spec:
                 - regex
                 - all_branches
               custom_webhook_template:
-                description: Custom template for the system hook request payload.
                 nullable: true
                 type: string
               url_variables:
-                description: URL variables for interpolation.
                 nullable: true
                 type: array
                 items:
                   type: object
                   properties:
                     key:
-                      description: Name of the variable.
                       nullable: true
                       type: string
                     value:
-                      description: Value of the variable.
                       nullable: true
                       type: string
                   required:
                   - key
                   - value
               custom_headers:
-                description: Custom headers for the hook.
                 nullable: true
                 type: array
                 items:
                   type: object
                   properties:
                     key:
-                      description: Name of the header.
                       nullable: true
                       type: string
                     value:
-                      description: Value of the header.
                       nullable: true
                       type: string
                   required:

@@ -50,7 +50,6 @@ spec:
             properties:
               fullPath:
                 type: string
-                description: The project's full path (namespace/project).
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.

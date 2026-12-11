@@ -49,59 +49,45 @@ spec:
             type: object
             properties:
               title:
-                description: Instance title on the sign in / sign up page
                 nullable: true
                 type: string
               description:
-                description: Markdown text shown on the sign in / sign up page
                 nullable: true
                 type: string
               pwa_name:
-                description: Name of the Progressive Web App
                 nullable: true
                 type: string
               pwa_short_name:
-                description: Optional, short name for Progressive Web App
                 nullable: true
                 type: string
               pwa_description:
-                description: An explanation of what the Progressive Web App does
                 nullable: true
                 type: string
               member_guidelines:
-                description: Markdown text shown on the members page of a group or project
                 nullable: true
                 type: string
               new_project_guidelines:
-                description: Markdown text shown on the new project page
                 nullable: true
                 type: string
               profile_image_guidelines:
-                description: Markdown text shown on the profile page below Public Avatar
                 nullable: true
                 type: string
               header_message:
-                description: Message within the system header bar
                 nullable: true
                 type: string
               footer_message:
-                description: Message within the system footer bar
                 nullable: true
                 type: string
               message_background_color:
-                description: Background color for the system header / footer bar
                 nullable: true
                 type: string
               message_font_color:
-                description: Font color for the system header / footer bar
                 nullable: true
                 type: string
               email_header_and_footer_enabled:
-                description: Add header and footer to all outgoing emails if enabled
                 nullable: true
                 type: boolean
               site_name:
-                description: Last part of the webpage title. Defaults to empty.
                 nullable: true
                 type: string
               connectionRef:

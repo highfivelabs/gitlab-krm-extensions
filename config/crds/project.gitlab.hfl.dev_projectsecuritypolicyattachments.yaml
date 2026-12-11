@@ -50,9 +50,7 @@ spec:
             properties:
               fullPath:
                 type: string
-                description: The full path of the project the security policy project is assigned to.
               securityPolicyProjectId:
-                description: The global ID of the security policy project (gid://gitlab/Project/<id>).
                 type: string
               connectionRef:
                 type: object

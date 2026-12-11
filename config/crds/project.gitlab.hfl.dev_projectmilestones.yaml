@@ -52,19 +52,15 @@ spec:
                 type: string
                 description: Fills {id} in /projects/{id}/milestones/{milestone_id}.
               title:
-                description: The title of the milestone
                 nullable: true
                 type: string
               description:
-                description: The description of the milestone
                 nullable: true
                 type: string
               due_date:
-                description: Due date of the milestone, in ISO 8601 format (`YYYY-MM-DD`).
                 nullable: true
                 type: string
               start_date:
-                description: Start date of the milestone, in ISO 8601 format (`YYYY-MM-DD`).
                 nullable: true
                 type: string
               connectionRef:

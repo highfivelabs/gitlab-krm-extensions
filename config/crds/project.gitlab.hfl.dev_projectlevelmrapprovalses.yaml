@@ -52,31 +52,24 @@ spec:
                 type: string
                 description: Fills {id} in /projects/{id}/merge_request_approval_setting.
               allow_author_approval:
-                description: If `true`, authors can self-approve merge requests. At least one of `allow_author_approval`, `allow_committer_approval`, `allow_overrides_to_approver_list_per_merge_request`, `retain_approvals_on_push`, `selective_code_owner_removals`, `require_password_to_approve`, `require_reauthentication_to_approve` must be provided.
                 nullable: true
                 type: boolean
               allow_committer_approval:
-                description: If `true`, committers can self-approve merge requests. At least one of `allow_author_approval`, `allow_committer_approval`, `allow_overrides_to_approver_list_per_merge_request`, `retain_approvals_on_push`, `selective_code_owner_removals`, `require_password_to_approve`, `require_reauthentication_to_approve` must be provided.
                 nullable: true
                 type: boolean
               allow_overrides_to_approver_list_per_merge_request:
-                description: If `true`, allows overriding approvers per merge request. At least one of `allow_author_approval`, `allow_committer_approval`, `allow_overrides_to_approver_list_per_merge_request`, `retain_approvals_on_push`, `selective_code_owner_removals`, `require_password_to_approve`, `require_reauthentication_to_approve` must be provided.
                 nullable: true
                 type: boolean
               retain_approvals_on_push:
-                description: If `true`, retains the approval count on a new push. At least one of `allow_author_approval`, `allow_committer_approval`, `allow_overrides_to_approver_list_per_merge_request`, `retain_approvals_on_push`, `selective_code_owner_removals`, `require_password_to_approve`, `require_reauthentication_to_approve` must be provided.
                 nullable: true
                 type: boolean
               selective_code_owner_removals:
-                description: If `true`, resets approvals from Code Owners if their files change. To use this field, `retain_approvals_on_push` must be `true`. At least one of `allow_author_approval`, `allow_committer_approval`, `allow_overrides_to_approver_list_per_merge_request`, `retain_approvals_on_push`, `selective_code_owner_removals`, `require_password_to_approve`, `require_reauthentication_to_approve` must be provided.
                 nullable: true
                 type: boolean
               require_password_to_approve:
-                description: If `true`, requires approvers to authenticate before approving. Deprecated in GitLab 16.9. Use `require_reauthentication_to_approve` instead, which takes precedence if both are provided. At least one of `allow_author_approval`, `allow_committer_approval`, `allow_overrides_to_approver_list_per_merge_request`, `retain_approvals_on_push`, `selective_code_owner_removals`, `require_password_to_approve`
                 nullable: true
                 type: boolean
               require_reauthentication_to_approve:
-                description: 'If `true`, requires approvers to authenticate before approving. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/431346) in GitLab 17.1. At least one of `allow_author_approval`, `allow_committer_approval`, `allow_overrides_to_approver_list_per_merge_request`, `retain_approvals_on_push`, `selective_code_owner_removals`, `require_password_to_approve`, `require_reauthentication_to_approve` '
                 nullable: true
                 type: boolean
               connectionRef:

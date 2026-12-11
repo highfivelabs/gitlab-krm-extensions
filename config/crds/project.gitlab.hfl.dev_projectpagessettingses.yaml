@@ -52,15 +52,12 @@ spec:
                 type: string
                 description: Fills {id} in /projects/{id}/pages.
               pages_unique_domain_enabled:
-                description: If `true`, uses a unique domain.
                 nullable: true
                 type: boolean
               pages_https_only:
-                description: If `true`, forces HTTPS.
                 nullable: true
                 type: boolean
               pages_primary_domain:
-                description: Primary domain, from the existing assigned domains, to redirect all Pages requests to. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/481334) in GitLab 17.8.
                 nullable: true
                 type: string
               connectionRef:

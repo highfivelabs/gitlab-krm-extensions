@@ -4,7 +4,6 @@ params:
   user_id:
     type: integer
     placeholder: id
-    description: The ID of the user.
   provider:
     inBody: true
 fields:

@@ -50,14 +50,12 @@ spec:
             properties:
               user_id:
                 type: integer
-                description: The ID of the user.
               avatar:
                 type: object
                 properties:
                   name:
                     type: string
                   content:
-                    description: UTF-8 file content.
                     type: string
                   contentBase64:
                     type: string

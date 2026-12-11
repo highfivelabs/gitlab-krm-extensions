@@ -50,12 +50,9 @@ spec:
             properties:
               fullPath:
                 type: string
-                description: The group's full path.
               enabled:
-                description: Indicates whether the policy is enabled or disabled.
                 type: boolean
               ttl:
-                description: Number of days to retain a cached image file.
                 type: integer
               connectionRef:
                 type: object

@@ -52,23 +52,18 @@ spec:
                 type: string
                 description: Fills {id} in /projects/{id}/integrations/custom-issue-tracker.
               project_url:
-                description: URL of the project.
                 nullable: true
                 type: string
               issues_url:
-                description: URL of the issue.
                 nullable: true
                 type: string
               new_issue_url:
-                description: URL of the new issue.
                 nullable: true
                 type: string
               push_events:
-                description: Trigger event for pushes to the repository.
                 nullable: true
                 type: boolean
               use_inherited_settings:
-                description: Indicates whether to inherit the default settings. Defaults to `false`.
                 nullable: true
                 type: boolean
               connectionRef:

@@ -55,7 +55,6 @@ spec:
                 type: string
                 description: Fills {key} in /projects/{id}/custom_attributes/{key}.
               value:
-                description: Value of the custom attribute.
                 nullable: true
                 type: string
               connectionRef:

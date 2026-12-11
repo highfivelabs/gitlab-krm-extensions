@@ -52,18 +52,14 @@ spec:
                 type: string
                 description: Fills {id} in /projects/{id}/share/{group_id}.
               group_id:
-                description: ID of the group to share the project with.
                 nullable: true
                 type: integer
               group_access:
-                description: Access level to grant to the invited group. For a list of values, see [roles](https://docs.gitlab.com/user/permissions/#default-roles).
                 type: integer
               expires_at:
-                description: Date when the share expires.
                 nullable: true
                 type: string
               member_role_id:
-                description: ID of the member role to assign to the group.
                 nullable: true
                 type: integer
               connectionRef:

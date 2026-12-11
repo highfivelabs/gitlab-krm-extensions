@@ -52,19 +52,15 @@ spec:
                 type: string
                 description: Fills {id} in /projects/{id}/access_tokens/{token_id}.
               name:
-                description: Name of the access token.
                 nullable: true
                 type: string
               description:
-                description: Description of the access token. Limited to 255 characters.
                 nullable: true
                 type: string
               expires_at:
-                description: Date when the access token expires. If omitted, the token does not expire, which is accepted only when [token expiry is not enforced](https://docs.gitlab.com/user/profile/personal_access_tokens/#access-token-expiration).
                 nullable: true
                 type: string
               scopes:
-                description: List of [scopes](https://docs.gitlab.com/security/tokens/access_token_scopes/) available to the token.
                 type: array
                 items:
                   type: string
@@ -88,7 +84,6 @@ spec:
                   - write_observability
                   - ai_features
               access_level:
-                description: The access level of the token in the project
                 type: integer
               connectionRef:
                 type: object

@@ -52,19 +52,15 @@ spec:
                 type: string
                 description: Fills {id} in /projects/{id}/deploy_keys/{key_id}.
               key:
-                description: Public key value of the deploy key.
                 nullable: true
                 type: string
               title:
-                description: Title of the deploy key.
                 nullable: true
                 type: string
               can_push:
-                description: If `true`, the deploy key can push to the project's repository.
                 nullable: true
                 type: boolean
               expires_at:
-                description: Date when the deploy key expires. If omitted, the deploy key does not expire.
                 nullable: true
                 type: string
               connectionRef:

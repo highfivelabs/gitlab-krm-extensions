@@ -52,15 +52,12 @@ spec:
                 type: string
                 description: Fills {id} in /projects/{id}/environments/{environment_id}.
               name:
-                description: Name of the environment.
                 nullable: true
                 type: string
               external_url:
-                description: URL to link to for the environment.
                 nullable: true
                 type: string
               tier:
-                description: Tier of the environment.
                 nullable: true
                 type: string
                 enum:
@@ -70,23 +67,18 @@ spec:
                 - development
                 - other
               cluster_agent_id:
-                description: ID of the cluster agent to associate with the environment. When updating an environment, set to `null` to remove it.
                 nullable: true
                 type: integer
               kubernetes_namespace:
-                description: Kubernetes namespace to associate with the environment. When updating an environment, set to `null` to remove it.
                 nullable: true
                 type: string
               flux_resource_path:
-                description: Flux resource path to associate with the environment, for example `helm.toolkit.fluxcd.io/v2/namespaces/gitlab-agent/helmreleases/gitlab-agent`. When updating an environment, set to `null` to remove it.
                 nullable: true
                 type: string
               description:
-                description: Description of the environment.
                 nullable: true
                 type: string
               auto_stop_setting:
-                description: Auto stop setting for the environment.
                 nullable: true
                 type: string
                 enum:

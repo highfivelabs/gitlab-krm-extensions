@@ -50,9 +50,7 @@ spec:
             properties:
               fullPath:
                 type: string
-                description: The project's full path (namespace/project).
               enable:
-                description: Whether container scanning for registry is enabled for the project.
                 type: boolean
               connectionRef:
                 type: object

@@ -52,7 +52,6 @@ spec:
                 type: string
                 description: Fills {id} in /projects/{id}/job_token_scope.
               enabled:
-                description: Indicates CI/CD job tokens generated in other projects have restricted access to this project. Set to `false` to allow access from all projects. The **Enforce job token allowlist** instance setting can override this parameter.
                 nullable: true
                 type: boolean
               connectionRef:

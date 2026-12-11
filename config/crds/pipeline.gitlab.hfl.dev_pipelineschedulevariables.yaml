@@ -55,15 +55,12 @@ spec:
                 type: string
                 description: Fills {pipeline_schedule_id} in /projects/{id}/pipeline_schedules/{pipeline_schedule_id}/variables/{key}.
               key:
-                description: Key of the pipeline schedule variable. Must be 255 characters or fewer and contain only `A-Z`, `a-z`, `0-9`, and `_`.
                 nullable: true
                 type: string
               value:
-                description: Value of the variable.
                 nullable: true
                 type: string
               variable_type:
-                description: Type of the variable. Defaults to `env_var`.
                 nullable: true
                 type: string
                 enum:

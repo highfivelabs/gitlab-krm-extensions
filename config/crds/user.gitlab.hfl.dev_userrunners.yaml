@@ -55,53 +55,42 @@ spec:
                 - group_type
                 - project_type
               group_id:
-                description: ID of the group to create the runner in. Required if `runner_type` is `group_type`.
                 nullable: true
                 type: integer
               project_id:
-                description: ID of the project to create the runner in. Required if `runner_type` is `project_type`.
                 nullable: true
                 type: integer
               description:
                 nullable: true
                 type: string
               maintenance_note:
-                description: Free-form maintenance notes for the runner. Limited to 1024 characters.
                 nullable: true
                 type: string
               paused:
-                description: If `true`, the runner ignores new jobs.
                 nullable: true
                 type: boolean
               locked:
-                description: Specifies if the runner should be locked for the current project.
                 type: boolean
               access_level:
-                description: Access level of the runner.
                 nullable: true
                 type: string
                 enum:
                 - not_protected
                 - ref_protected
               run_untagged:
-                description: Specifies if the runner should handle untagged jobs.
                 type: boolean
               tag_list:
-                description: Comma-separated list of runner tags.
                 nullable: true
                 type: array
                 items:
                   type: string
               maximum_timeout:
-                description: Maximum time, in seconds, that runners can spend running a job.
                 nullable: true
                 type: integer
               token_expires_at:
-                description: Expiration time for the runner authentication token in ISO 8601 format. Must be between 5 minutes and 21 days in the future and cannot exceed instance, group, or project-level limits. Only applies to the initial token. Rotated tokens use the computed expiry from settings. Premium and Ultimate only.
                 nullable: true
                 type: string
               token_rotation_deadline:
-                description: Deadline after which token rotation requests are rejected. Requires `token_expires_at` and must be less than or equal to it. Setting both to the same value disables token rotation. Cleared on successful rotation. Premium and Ultimate only.
                 nullable: true
                 type: string
               connectionRef:

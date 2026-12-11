@@ -52,84 +52,68 @@ spec:
                 type: string
                 description: Fills {id} in /projects/{id}/approval_rules/{approval_rule_id}.
               name:
-                description: Name of the approval rule. Limited to 1024 characters.
                 nullable: true
                 type: string
               approvals_required:
-                description: Number of required approvals for the rule.
                 nullable: true
                 type: integer
               rule_type:
-                description: Type of the approval rule. Possible values are `regular`, `report_approver`, and `any_approver`.
                 nullable: true
                 type: string
               users:
-                description: IDs of users to add as approvers. Deprecated. Use `user_ids` instead.
                 nullable: true
                 type: array
                 items:
                   type: integer
               user_ids:
-                description: IDs of users to add as approvers. When used with `usernames`, both lists of users are added.
                 nullable: true
                 type: array
                 items:
                   type: integer
               groups:
-                description: IDs of groups to add as approvers. Deprecated. Use `group_ids` instead.
                 nullable: true
                 type: array
                 items:
                   type: integer
               group_ids:
-                description: IDs of groups to add as approvers.
                 nullable: true
                 type: array
                 items:
                   type: integer
               usernames:
-                description: Usernames of approvers. If used with `user_ids`, adds both lists of users.
                 nullable: true
                 type: array
                 items:
                   type: string
               protected_branch_ids:
-                description: IDs of protected branches to scope the rule by.
                 nullable: true
                 type: array
                 items:
                   type: integer
               applies_to_all_protected_branches:
-                description: If `true`, applies the rule to all protected branches and ignores the `protected_branch_ids` attribute.
                 type: boolean
               report_type:
-                description: Type of the report required when `rule_type` is set to `report_approver`.
                 nullable: true
                 type: string
                 enum:
                 - code_coverage
               coverage_minimum_threshold:
-                description: Minimum code coverage percentage for the rule, from 0 to 100. If coverage falls below this threshold, approval is required.
                 nullable: true
                 type: number
               vulnerabilities_allowed:
-                description: Number of vulnerabilities allowed for the rule.
                 nullable: true
                 type: integer
               scanners:
-                description: Security scanners to be considered by the approval rule.
                 nullable: true
                 type: array
                 items:
                   type: string
               severity_levels:
-                description: Security levels to be considered by the approval rule.
                 nullable: true
                 type: array
                 items:
                   type: string
               vulnerability_states:
-                description: Vulnerability states to be considered by the approval rule.
                 nullable: true
                 type: array
                 items:

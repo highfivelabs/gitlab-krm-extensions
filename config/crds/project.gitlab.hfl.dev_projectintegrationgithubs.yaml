@@ -52,23 +52,18 @@ spec:
                 type: string
                 description: Fills {id} in /projects/{id}/integrations/github.
               token:
-                description: GitHub API token with `repo:status` OAuth scope.
                 nullable: true
                 type: string
               repository_url:
-                description: GitHub repository URL.
                 nullable: true
                 type: string
               static_context:
-                description: Append the hostname of your GitLab instance to the status check name.
                 nullable: true
                 type: boolean
               pipeline_events:
-                description: Trigger event when a pipeline status changes.
                 nullable: true
                 type: boolean
               use_inherited_settings:
-                description: Indicates whether to inherit the default settings. Defaults to `false`.
                 nullable: true
                 type: boolean
               connectionRef:
