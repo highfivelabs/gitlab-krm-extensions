@@ -1,0 +1,57 @@
+{
+  "summary": "Add GitLab kinds for group OAuth applications and project Packagist integrations.",
+  "primer": {
+    "question": "How can teams manage existing GitLab OAuth and Packagist configuration from Kubernetes?",
+    "use_cases": [
+      {
+        "name": "Register an OAuth client for a GitLab group",
+        "teams": ["Application maintainers"],
+        "resources": ["GroupApplication/release-client"],
+        "decided": ["GitLab's numeric application ID identifies the object. The client credential can be written to a Kubernetes Secret."],
+        "open_rows": []
+      },
+      {
+        "name": "Connect a PHP project to Packagist",
+        "teams": ["Package maintainers"],
+        "resources": ["ProjectIntegrationPackagist/package-updates"],
+        "decided": ["The resource reads, configures and disables the Packagist integration for one GitLab project."],
+        "open_rows": []
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "title": "Store the group application's issued secret in a Kubernetes Secret",
+      "rationale": "GitLab only returns the OAuth client secret on creation. The controller uses its existing Secret output path and keeps the value out of resource status.",
+      "example": "An application maintainer sets writeSecretRef.name to release-client. The controller writes the returned secret to the matching Secret in the same namespace.",
+      "eli5": "GitLab gives the app a password once. The controller can put it in the team's Secret so the app can use it later.",
+      "artifacts": [
+        {
+          "kind": "code",
+          "language": "yaml",
+          "code": "apiVersion: group.gitlab.hfl.dev/v1alpha1\nkind: GroupApplication\nmetadata:\n  name: release-client\nspec:\n  groupID: '42'\n  name: Release client\n  redirect_uri: https://app.example.com/oauth/callback\n  scopes: read_user\n  writeSecretRef:\n    name: release-client"
+        }
+      ]
+    },
+    {
+      "title": "Supply the Packagist token from a Kubernetes Secret",
+      "rationale": "GitLab accepts the token on update and omits it on read. The controller sends Secret-backed values when it writes the integration.",
+      "example": "A package maintainer sets secretRefs.token and turns on push_events. The controller enables the integration, and deleting the manifest disables it in GitLab.",
+      "eli5": "GitLab needs a password to tell Packagist about changes. The team points to its stored password from the configuration.",
+      "artifacts": [
+        {
+          "kind": "code",
+          "language": "yaml",
+          "code": "apiVersion: project.gitlab.hfl.dev/v1alpha1\nkind: ProjectIntegrationPackagist\nmetadata:\n  name: package-updates\nspec:\n  projectID: '42'\n  username: example-user\n  push_events: true\n  secretRefs:\n    token:\n      name: packagist\n      key: token"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    "The GitLab Connection must have permission to manage the chosen group or project. Both kinds use the existing controller permissions.",
+    "Set writeSecretRef before creating a confidential group application. GitLab only returns the client secret during creation.",
+    "Review callback URLs and OAuth scopes before applying. Deleting or recreating a group application can revoke existing grants.",
+    "Deleting a Packagist object disables the project integration and resets its configuration."
+  ],
+  "questions": []
+}

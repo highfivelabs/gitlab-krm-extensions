@@ -1,0 +1,103 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "group": 280000001,
+    "project": 280000002
+  },
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/projects/280000002/integrations/packagist",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"active\":false}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/projects/280000002/integrations/packagist",
+      "body": "{\"push_events\":false,\"server\":\"https://packagist.example.com\",\"token\":\"{{cred:packagistToken}}\",\"username\":\"example-user\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"active\":true,\"alert_events\":true,\"comment_on_event_enabled\":true,\"commit_events\":true,\"confidential_issues_events\":true,\"confidential_note_events\":true,\"created_at\":\"2019-11-20T11:20:25.297Z\",\"deployment_events\":true,\"incident_events\":true,\"inherited\":true,\"issues_events\":true,\"job_events\":true,\"note_events\":true,\"pipeline_events\":true,\"properties\":{},\"push_events\":false,\"slug\":\"jenkins\",\"title\":\"Jenkins CI\",\"updated_at\":\"2019-11-20T12:24:37.498Z\",\"vulnerability_events\":true,\"wiki_page_events\":true}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/projects/280000002/integrations/packagist",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"active\":true,\"alert_events\":true,\"comment_on_event_enabled\":true,\"commit_events\":true,\"confidential_issues_events\":true,\"confidential_note_events\":true,\"created_at\":\"2019-11-20T11:20:25.297Z\",\"deployment_events\":true,\"incident_events\":true,\"inherited\":true,\"issues_events\":true,\"job_events\":true,\"note_events\":true,\"pipeline_events\":true,\"properties\":{},\"push_events\":false,\"slug\":\"jenkins\",\"title\":\"Jenkins CI\",\"updated_at\":\"2019-11-20T12:24:37.498Z\",\"vulnerability_events\":true,\"wiki_page_events\":true}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/projects/280000002/integrations/packagist",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"active\":true,\"alert_events\":true,\"comment_on_event_enabled\":true,\"commit_events\":true,\"confidential_issues_events\":true,\"confidential_note_events\":true,\"created_at\":\"2019-11-20T11:20:25.297Z\",\"deployment_events\":true,\"incident_events\":true,\"inherited\":true,\"issues_events\":true,\"job_events\":true,\"note_events\":true,\"pipeline_events\":true,\"properties\":{},\"push_events\":false,\"slug\":\"jenkins\",\"title\":\"Jenkins CI\",\"updated_at\":\"2019-11-20T12:24:37.498Z\",\"vulnerability_events\":true,\"wiki_page_events\":true}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/projects/280000002/integrations/packagist",
+      "body": "{\"push_events\":true,\"server\":\"https://packagist.example.com\",\"token\":\"{{cred:packagistToken}}\",\"username\":\"example-user\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"active\":true,\"alert_events\":true,\"comment_on_event_enabled\":true,\"commit_events\":true,\"confidential_issues_events\":true,\"confidential_note_events\":true,\"created_at\":\"2019-11-20T11:20:25.297Z\",\"deployment_events\":true,\"incident_events\":true,\"inherited\":true,\"issues_events\":true,\"job_events\":true,\"note_events\":true,\"pipeline_events\":true,\"properties\":{},\"push_events\":true,\"slug\":\"jenkins\",\"title\":\"Jenkins CI\",\"updated_at\":\"2019-11-20T12:24:37.498Z\",\"vulnerability_events\":true,\"wiki_page_events\":true}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/projects/280000002/integrations/packagist",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"active\":true,\"alert_events\":true,\"comment_on_event_enabled\":true,\"commit_events\":true,\"confidential_issues_events\":true,\"confidential_note_events\":true,\"created_at\":\"2019-11-20T11:20:25.297Z\",\"deployment_events\":true,\"incident_events\":true,\"inherited\":true,\"issues_events\":true,\"job_events\":true,\"note_events\":true,\"pipeline_events\":true,\"properties\":{},\"push_events\":true,\"slug\":\"jenkins\",\"title\":\"Jenkins CI\",\"updated_at\":\"2019-11-20T12:24:37.498Z\",\"vulnerability_events\":true,\"wiki_page_events\":true}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/projects/280000002/integrations/packagist",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"active\":true,\"alert_events\":true,\"comment_on_event_enabled\":true,\"commit_events\":true,\"confidential_issues_events\":true,\"confidential_note_events\":true,\"created_at\":\"2019-11-20T11:20:25.297Z\",\"deployment_events\":true,\"incident_events\":true,\"inherited\":true,\"issues_events\":true,\"job_events\":true,\"note_events\":true,\"pipeline_events\":true,\"properties\":{},\"push_events\":true,\"slug\":\"jenkins\",\"title\":\"Jenkins CI\",\"updated_at\":\"2019-11-20T12:24:37.498Z\",\"vulnerability_events\":true,\"wiki_page_events\":true}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/projects/280000002/integrations/packagist",
+      "body": "{\"active\":true,\"alert_events\":true,\"comment_on_event_enabled\":true,\"commit_events\":true,\"confidential_issues_events\":true,\"confidential_note_events\":true,\"created_at\":\"2019-11-20T11:20:25.297Z\",\"deployment_events\":true,\"incident_events\":true,\"inherited\":true,\"issues_events\":true,\"job_events\":true,\"note_events\":true,\"pipeline_events\":true,\"properties\":{},\"push_events\":false,\"server\":\"https://packagist.example.com\",\"slug\":\"jenkins\",\"title\":\"Jenkins CI\",\"token\":\"{{cred:packagistToken}}\",\"updated_at\":\"2019-11-20T12:24:37.498Z\",\"username\":\"example-user\",\"vulnerability_events\":true,\"wiki_page_events\":true}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"active\":true,\"alert_events\":true,\"comment_on_event_enabled\":true,\"commit_events\":true,\"confidential_issues_events\":true,\"confidential_note_events\":true,\"created_at\":\"2019-11-20T11:20:25.297Z\",\"deployment_events\":true,\"incident_events\":true,\"inherited\":true,\"issues_events\":true,\"job_events\":true,\"note_events\":true,\"pipeline_events\":true,\"properties\":{},\"push_events\":false,\"slug\":\"jenkins\",\"title\":\"Jenkins CI\",\"updated_at\":\"2019-11-20T12:24:37.498Z\",\"vulnerability_events\":true,\"wiki_page_events\":true}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/projects/280000002/integrations/packagist",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"active\":true,\"alert_events\":true,\"comment_on_event_enabled\":true,\"commit_events\":true,\"confidential_issues_events\":true,\"confidential_note_events\":true,\"created_at\":\"2019-11-20T11:20:25.297Z\",\"deployment_events\":true,\"incident_events\":true,\"inherited\":true,\"issues_events\":true,\"job_events\":true,\"note_events\":true,\"pipeline_events\":true,\"properties\":{},\"push_events\":false,\"slug\":\"jenkins\",\"title\":\"Jenkins CI\",\"updated_at\":\"2019-11-20T12:24:37.498Z\",\"vulnerability_events\":true,\"wiki_page_events\":true}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/projects/280000002/integrations/packagist",
+      "body": "{\"push_events\":true,\"server\":\"https://packagist.example.com\",\"token\":\"{{cred:packagistToken}}\",\"username\":\"example-user\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"active\":true,\"alert_events\":true,\"comment_on_event_enabled\":true,\"commit_events\":true,\"confidential_issues_events\":true,\"confidential_note_events\":true,\"created_at\":\"2019-11-20T11:20:25.297Z\",\"deployment_events\":true,\"incident_events\":true,\"inherited\":true,\"issues_events\":true,\"job_events\":true,\"note_events\":true,\"pipeline_events\":true,\"properties\":{},\"push_events\":true,\"slug\":\"jenkins\",\"title\":\"Jenkins CI\",\"updated_at\":\"2019-11-20T12:24:37.498Z\",\"vulnerability_events\":true,\"wiki_page_events\":true}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/projects/280000002/integrations/packagist",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"active\":true,\"alert_events\":true,\"comment_on_event_enabled\":true,\"commit_events\":true,\"confidential_issues_events\":true,\"confidential_note_events\":true,\"created_at\":\"2019-11-20T11:20:25.297Z\",\"deployment_events\":true,\"incident_events\":true,\"inherited\":true,\"issues_events\":true,\"job_events\":true,\"note_events\":true,\"pipeline_events\":true,\"properties\":{},\"push_events\":true,\"slug\":\"jenkins\",\"title\":\"Jenkins CI\",\"updated_at\":\"2019-11-20T12:24:37.498Z\",\"vulnerability_events\":true,\"wiki_page_events\":true}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/projects/280000002/integrations/packagist",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/projects/280000002/integrations/packagist",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"active\":false}\n"
+    }
+  ]
+}

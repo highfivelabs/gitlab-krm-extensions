@@ -58,6 +58,7 @@ overrides:
     gitlab_project_push_mirror: /projects/{id}/remote_mirrors/{mirror_id}
     gitlab_project_push_rules: /projects/{id}/push_rule
     gitlab_group_issue_board: /groups/{id}/boards/{board_id}
+    gitlab_group_application: /groups/{id}/applications/{application_id}
     gitlab_project_issue_board: /projects/{id}/boards/{board_id}
     gitlab_global_level_notifications: /notification_settings
     gitlab_project_level_notifications: /projects/{id}/notification_settings
@@ -75,6 +76,7 @@ overrides:
     gitlab_admin_role: /admin_member_roles/{member_role_id}
     # Google Chat's slug is its old name, Hangouts Chat.
     gitlab_project_integration_google_chat: /projects/{id}/integrations/hangouts-chat
+    gitlab_project_integration_packagist: /projects/{id}/integrations/packagist
     gitlab_integration_slack: /projects/{id}/integrations/slack
     gitlab_project_pages_settings: /projects/{id}/pages
     gitlab_project_pull_mirror: /projects/{id}/mirror/pull
@@ -95,6 +97,8 @@ overrides:
   kindNames:
     /projects/{id}/deploy_keys/{enabled_key_id}: DeployKeyEnable
   idFrom:
+    # The path takes GitLab's numeric row ID, not the OAuth client ID.
+    /groups/{id}/applications/{application_id}: id
     /projects/{id}/feature_flags/{feature_flag_name}: name
     # A share is named by the group it is shared with: the spec's group_id.
     /groups/{id}/share/{group_id}: "{group_id}"
@@ -108,6 +112,11 @@ overrides:
   compare:
     /user/applications/{id}:
       scopes: splitSpace
+    /groups/{id}/applications/{application_id}:
+      scopes: splitSpace
+  # GitLab returns this credential only on creation.
+  secretOutputs:
+    /groups/{id}/applications/{application_id}: [secret]
   # GitLab reads each approval setting back as {value, locked,
   # inherited_from} (the spec says a boolean): written, not compared.
   writeOnly:
@@ -123,6 +132,9 @@ overrides:
   # PUT /runners/{id} takes none of these.
   createOnly:
     /runners/{runner_id}: [runner_type, group_id, project_id, token_expires_at, token_rotation_deadline]
+    /groups/{id}/applications/{application_id}: [redirect_uri, confidential]
+  absent:
+    /projects/{id}/integrations/packagist: {active: false}
   multipart:
   - /projects/{id}/secure_files/{secure_file_id}
   creates:
