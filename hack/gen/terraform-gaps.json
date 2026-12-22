@@ -4,7 +4,7 @@
   "additional_types_from": "19.7.0",
   "downloads": 206030762,
   "rank": 29,
-  "total": 144,
+  "total": 146,
   "covered_by_operators": [],
   "gaps": [
    "gitlab_admin_role",
@@ -138,6 +138,8 @@
    "gitlab_runner_controller_instance_scope",
    "gitlab_runner_controller_runner_scope",
    "gitlab_runner_controller_token",
+   "gitlab_subscription_budget_cap",
+   "gitlab_subscription_budget_cap_user_override",
    "gitlab_system_hook",
    "gitlab_tag_protection",
    "gitlab_topic",

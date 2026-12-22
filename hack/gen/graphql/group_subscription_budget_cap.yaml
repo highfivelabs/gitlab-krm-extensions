@@ -1,0 +1,38 @@
+# GitLab GraphQL subscriptionUsage and upsertFlatUserCap:
+# https://docs.gitlab.com/api/graphql/reference/queries/#subscriptionusage
+# https://docs.gitlab.com/api/graphql/reference/mutations/#upsertflatusercap
+terraform: [gitlab_subscription_budget_cap]
+kind: GroupSubscriptionBudgetCap
+group: group
+shape: settings
+params:
+  namespacePath:
+    pattern: '^[^/]+$'
+fields:
+  flatUserCap:
+    type: number
+  flatUserCapEnabled:
+    type: boolean
+required: [flatUserCap, flatUserCapEnabled]
+sample: {namespacePath: example-group, flatUserCap: 25, flatUserCapEnabled: true}
+read:
+  query: |
+    query GroupSubscriptionBudgetCap($namespacePath: ID!) {
+      subscriptionUsage(namespacePath: $namespacePath) {
+        budgetCaps { flatUserCap flatUserCapEnabled }
+      }
+    }
+  variables: {namespacePath: "{namespacePath}"}
+  result: subscriptionUsage/budgetCaps
+update:
+  query: |
+    mutation UpsertGroupSubscriptionBudgetCap($input: UpsertFlatUserCapInput!) {
+      upsertFlatUserCap(input: $input) {
+        flatUserCap
+        flatUserCapEnabled
+        errors
+      }
+    }
+  variables:
+    input: {namespacePath: "{namespacePath}", flatUserCap: "{flatUserCap}", flatUserCapEnabled: "{flatUserCapEnabled}"}
+  result: upsertFlatUserCap

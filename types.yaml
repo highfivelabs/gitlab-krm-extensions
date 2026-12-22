@@ -5419,6 +5419,87 @@ kinds:
     fullPath: example-group
     securityPolicyProjectId: gid://gitlab/Project/9
   readiness: fake
+- kind: GroupSubscriptionBudgetCap
+  group: group.gitlab.hfl.dev
+  version: v1alpha1
+  plural: groupsubscriptionbudgetcaps
+  shape: settings
+  read:
+    method: POST
+    path: /api/graphql
+    graphql:
+      operation: GroupSubscriptionBudgetCap
+      query: "query GroupSubscriptionBudgetCap($namespacePath: ID!) { subscriptionUsage(namespacePath: $namespacePath) { budgetCaps { flatUserCap flatUserCapEnabled } } }"
+      variables:
+        namespacePath: "{namespacePath}"
+      result: subscriptionUsage/budgetCaps
+  update:
+    method: POST
+    path: /api/graphql
+    graphql:
+      operation: UpsertGroupSubscriptionBudgetCap
+      query: "mutation UpsertGroupSubscriptionBudgetCap($input: UpsertFlatUserCapInput!) { upsertFlatUserCap(input: $input) { flatUserCap flatUserCapEnabled errors } }"
+      variables:
+        input:
+          namespacePath: "{namespacePath}"
+          flatUserCap: "{flatUserCap}"
+          flatUserCapEnabled: "{flatUserCapEnabled}"
+      result: upsertFlatUserCap
+      errors: upsertFlatUserCap/errors
+  params:
+  - name: namespacePath
+    field: namespacePath
+  terraform:
+  - gitlab_subscription_budget_cap
+  sample:
+    namespacePath: example-group
+    flatUserCap: 25
+    flatUserCapEnabled: true
+  readiness: fake
+- kind: GroupSubscriptionBudgetCapUserOverride
+  group: group.gitlab.hfl.dev
+  version: v1alpha1
+  plural: groupsubscriptionbudgetcapuseroverrides
+  shape: settings
+  read:
+    method: POST
+    path: /api/graphql
+    graphql:
+      operation: GroupSubscriptionBudgetCapUserOverride
+      query: "query GroupSubscriptionBudgetCapUserOverride($namespacePath: ID!, $userIds: [UserID!]!) { subscriptionUsage(namespacePath: $namespacePath) { budgetCaps { userOverrides(userIds: $userIds) { nodes { cap enabled: capEnabled } } } } }"
+      variables:
+        namespacePath: "{namespacePath}"
+        userIds:
+        - "{userId}"
+      result: subscriptionUsage/budgetCaps/userOverrides/nodes/0
+  update:
+    method: POST
+    path: /api/graphql
+    graphql:
+      operation: UpsertGroupSubscriptionBudgetCapUserOverride
+      query: "mutation UpsertGroupSubscriptionBudgetCapUserOverride($input: UpsertUserBudgetCapOverridesInput!) { upsertUserBudgetCapOverrides(input: $input) { userOverrides { cap enabled: capEnabled } errors } }"
+      variables:
+        input:
+          namespacePath: "{namespacePath}"
+          overrides:
+          - userId: "{userId}"
+            cap: "{cap}"
+            enabled: "{enabled}"
+      result: upsertUserBudgetCapOverrides/userOverrides/0
+      errors: upsertUserBudgetCapOverrides/errors
+  params:
+  - name: namespacePath
+    field: namespacePath
+  - name: userId
+    field: userId
+  terraform:
+  - gitlab_subscription_budget_cap_user_override
+  sample:
+    namespacePath: example-group
+    userId: gid://gitlab/User/42
+    cap: 40
+    enabled: true
+  readiness: fake
 - kind: GroupValueStreamAnalytics
   group: value.gitlab.hfl.dev
   version: v1alpha1
@@ -5480,6 +5561,76 @@ kinds:
       startEventIdentifier: ISSUE_LABEL_ADDED
       startEventLabelId: gid://gitlab/GroupLabel/1
       endEventIdentifier: MERGE_REQUEST_MERGED
+  readiness: fake
+- kind: InstanceSubscriptionBudgetCap
+  group: instance.gitlab.hfl.dev
+  version: v1alpha1
+  plural: instancesubscriptionbudgetcaps
+  shape: settings
+  read:
+    method: POST
+    path: /api/graphql
+    graphql:
+      operation: InstanceSubscriptionBudgetCap
+      query: query InstanceSubscriptionBudgetCap { subscriptionUsage { budgetCaps { flatUserCap flatUserCapEnabled } } }
+      variables: {}
+      result: subscriptionUsage/budgetCaps
+  update:
+    method: POST
+    path: /api/graphql
+    graphql:
+      operation: UpsertInstanceSubscriptionBudgetCap
+      query: "mutation UpsertInstanceSubscriptionBudgetCap($input: UpsertFlatUserCapInput!) { upsertFlatUserCap(input: $input) { flatUserCap flatUserCapEnabled errors } }"
+      variables:
+        input:
+          flatUserCap: "{flatUserCap}"
+          flatUserCapEnabled: "{flatUserCapEnabled}"
+      result: upsertFlatUserCap
+      errors: upsertFlatUserCap/errors
+  terraform:
+  - gitlab_subscription_budget_cap
+  sample:
+    flatUserCap: 25
+    flatUserCapEnabled: true
+  readiness: fake
+- kind: InstanceSubscriptionBudgetCapUserOverride
+  group: instance.gitlab.hfl.dev
+  version: v1alpha1
+  plural: instancesubscriptionbudgetcapuseroverrides
+  shape: settings
+  read:
+    method: POST
+    path: /api/graphql
+    graphql:
+      operation: InstanceSubscriptionBudgetCapUserOverride
+      query: "query InstanceSubscriptionBudgetCapUserOverride($userIds: [UserID!]!) { subscriptionUsage { budgetCaps { userOverrides(userIds: $userIds) { nodes { cap enabled: capEnabled } } } } }"
+      variables:
+        userIds:
+        - "{userId}"
+      result: subscriptionUsage/budgetCaps/userOverrides/nodes/0
+  update:
+    method: POST
+    path: /api/graphql
+    graphql:
+      operation: UpsertInstanceSubscriptionBudgetCapUserOverride
+      query: "mutation UpsertInstanceSubscriptionBudgetCapUserOverride($input: UpsertUserBudgetCapOverridesInput!) { upsertUserBudgetCapOverrides(input: $input) { userOverrides { cap enabled: capEnabled } errors } }"
+      variables:
+        input:
+          overrides:
+          - userId: "{userId}"
+            cap: "{cap}"
+            enabled: "{enabled}"
+      result: upsertUserBudgetCapOverrides/userOverrides/0
+      errors: upsertUserBudgetCapOverrides/errors
+  params:
+  - name: userId
+    field: userId
+  terraform:
+  - gitlab_subscription_budget_cap_user_override
+  sample:
+    userId: gid://gitlab/User/42
+    cap: 40
+    enabled: true
   readiness: fake
 - kind: ProjectCicdCatalog
   group: project.gitlab.hfl.dev

@@ -963,3 +963,27 @@ kinds:
   change: {push_events: true}
   drift: false
   driftFull: true
+
+- kind: GroupSubscriptionBudgetCap
+  skip: "requires a GitLab Credits subscription with budget caps"
+  change: {flatUserCap: 30}
+  drift: 35
+  driftFull: true
+
+- kind: GroupSubscriptionBudgetCapUserOverride
+  skip: "requires a GitLab Credits subscription with budget caps"
+  change: {cap: 45}
+  drift: 50
+  driftFull: true
+
+- kind: InstanceSubscriptionBudgetCap
+  skip: "requires a self-managed GitLab Credits subscription with budget caps"
+  change: {flatUserCap: 30}
+  drift: 35
+  driftFull: true
+
+- kind: InstanceSubscriptionBudgetCapUserOverride
+  skip: "requires a self-managed GitLab Credits subscription with budget caps"
+  change: {cap: 45}
+  drift: 50
+  driftFull: true

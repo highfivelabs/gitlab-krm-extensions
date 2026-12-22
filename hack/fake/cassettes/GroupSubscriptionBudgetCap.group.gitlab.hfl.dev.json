@@ -1,0 +1,114 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "group": 280000001,
+    "project": 280000002
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/api/graphql",
+      "body": "{\"operationName\":\"GroupSubscriptionBudgetCap\",\"query\":\"query GroupSubscriptionBudgetCap($namespacePath: ID!) { subscriptionUsage(namespacePath: $namespacePath) { budgetCaps { flatUserCap flatUserCapEnabled } } }\",\"variables\":{\"namespacePath\":\"example-group\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"subscriptionUsage\":{\"budgetCaps\":{}}}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/api/graphql",
+      "body": "{\"operationName\":\"GroupSubscriptionBudgetCap\",\"query\":\"query GroupSubscriptionBudgetCap($namespacePath: ID!) { subscriptionUsage(namespacePath: $namespacePath) { budgetCaps { flatUserCap flatUserCapEnabled } } }\",\"variables\":{\"namespacePath\":\"example-group\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"subscriptionUsage\":{\"budgetCaps\":{}}}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/api/graphql",
+      "body": "{\"operationName\":\"UpsertGroupSubscriptionBudgetCap\",\"query\":\"mutation UpsertGroupSubscriptionBudgetCap($input: UpsertFlatUserCapInput!) { upsertFlatUserCap(input: $input) { flatUserCap flatUserCapEnabled errors } }\",\"variables\":{\"input\":{\"flatUserCap\":25,\"flatUserCapEnabled\":true,\"namespacePath\":\"example-group\"}}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"upsertFlatUserCap\":{\"errors\":[],\"flatUserCap\":25,\"flatUserCapEnabled\":true}}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/api/graphql",
+      "body": "{\"operationName\":\"GroupSubscriptionBudgetCap\",\"query\":\"query GroupSubscriptionBudgetCap($namespacePath: ID!) { subscriptionUsage(namespacePath: $namespacePath) { budgetCaps { flatUserCap flatUserCapEnabled } } }\",\"variables\":{\"namespacePath\":\"example-group\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"subscriptionUsage\":{\"budgetCaps\":{\"flatUserCap\":25,\"flatUserCapEnabled\":true}}}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/api/graphql",
+      "body": "{\"operationName\":\"GroupSubscriptionBudgetCap\",\"query\":\"query GroupSubscriptionBudgetCap($namespacePath: ID!) { subscriptionUsage(namespacePath: $namespacePath) { budgetCaps { flatUserCap flatUserCapEnabled } } }\",\"variables\":{\"namespacePath\":\"example-group\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"subscriptionUsage\":{\"budgetCaps\":{\"flatUserCap\":25,\"flatUserCapEnabled\":true}}}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/api/graphql",
+      "body": "{\"operationName\":\"UpsertGroupSubscriptionBudgetCap\",\"query\":\"mutation UpsertGroupSubscriptionBudgetCap($input: UpsertFlatUserCapInput!) { upsertFlatUserCap(input: $input) { flatUserCap flatUserCapEnabled errors } }\",\"variables\":{\"input\":{\"flatUserCap\":30,\"flatUserCapEnabled\":true,\"namespacePath\":\"example-group\"}}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"upsertFlatUserCap\":{\"errors\":[],\"flatUserCap\":30,\"flatUserCapEnabled\":true}}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/api/graphql",
+      "body": "{\"operationName\":\"GroupSubscriptionBudgetCap\",\"query\":\"query GroupSubscriptionBudgetCap($namespacePath: ID!) { subscriptionUsage(namespacePath: $namespacePath) { budgetCaps { flatUserCap flatUserCapEnabled } } }\",\"variables\":{\"namespacePath\":\"example-group\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"subscriptionUsage\":{\"budgetCaps\":{\"flatUserCap\":30,\"flatUserCapEnabled\":true}}}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/api/graphql",
+      "body": "{\"operationName\":\"GroupSubscriptionBudgetCap\",\"query\":\"query GroupSubscriptionBudgetCap($namespacePath: ID!) { subscriptionUsage(namespacePath: $namespacePath) { budgetCaps { flatUserCap flatUserCapEnabled } } }\",\"variables\":{\"namespacePath\":\"example-group\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"subscriptionUsage\":{\"budgetCaps\":{\"flatUserCap\":30,\"flatUserCapEnabled\":true}}}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/api/graphql",
+      "body": "{\"operationName\":\"UpsertGroupSubscriptionBudgetCap\",\"query\":\"mutation UpsertGroupSubscriptionBudgetCap($input: UpsertFlatUserCapInput!) { upsertFlatUserCap(input: $input) { flatUserCap flatUserCapEnabled errors } }\",\"variables\":{\"input\":{\"flatUserCap\":35,\"flatUserCapEnabled\":true,\"namespacePath\":\"example-group\"}}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"upsertFlatUserCap\":{\"errors\":[],\"flatUserCap\":35,\"flatUserCapEnabled\":true}}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/api/graphql",
+      "body": "{\"operationName\":\"GroupSubscriptionBudgetCap\",\"query\":\"query GroupSubscriptionBudgetCap($namespacePath: ID!) { subscriptionUsage(namespacePath: $namespacePath) { budgetCaps { flatUserCap flatUserCapEnabled } } }\",\"variables\":{\"namespacePath\":\"example-group\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"subscriptionUsage\":{\"budgetCaps\":{\"flatUserCap\":35,\"flatUserCapEnabled\":true}}}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/api/graphql",
+      "body": "{\"operationName\":\"UpsertGroupSubscriptionBudgetCap\",\"query\":\"mutation UpsertGroupSubscriptionBudgetCap($input: UpsertFlatUserCapInput!) { upsertFlatUserCap(input: $input) { flatUserCap flatUserCapEnabled errors } }\",\"variables\":{\"input\":{\"flatUserCap\":30,\"flatUserCapEnabled\":true,\"namespacePath\":\"example-group\"}}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"upsertFlatUserCap\":{\"errors\":[],\"flatUserCap\":30,\"flatUserCapEnabled\":true}}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/api/graphql",
+      "body": "{\"operationName\":\"GroupSubscriptionBudgetCap\",\"query\":\"query GroupSubscriptionBudgetCap($namespacePath: ID!) { subscriptionUsage(namespacePath: $namespacePath) { budgetCaps { flatUserCap flatUserCapEnabled } } }\",\"variables\":{\"namespacePath\":\"example-group\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"subscriptionUsage\":{\"budgetCaps\":{\"flatUserCap\":30,\"flatUserCapEnabled\":true}}}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/api/graphql",
+      "body": "{\"operationName\":\"UpsertGroupSubscriptionBudgetCap\",\"query\":\"mutation UpsertGroupSubscriptionBudgetCap($input: UpsertFlatUserCapInput!) { upsertFlatUserCap(input: $input) { flatUserCap flatUserCapEnabled errors } }\",\"variables\":{\"input\":{\"namespacePath\":\"example-group\"}}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"upsertFlatUserCap\":{\"errors\":[],\"flatUserCap\":30,\"flatUserCapEnabled\":true}}}\n"
+    }
+  ]
+}

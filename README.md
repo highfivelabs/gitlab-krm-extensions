@@ -293,11 +293,17 @@ and pass `--groups` to the manager.
 ## Not covered
 
 <!-- BEGIN generated: not covered (krmgen.py, from vendor.yaml hardBlocks and draftNotes) -->
-Every one of the 144 Terraform gap types has a kind.
+Every one of the 146 Terraform gap types has a kind.
 <!-- END generated: not covered -->
 
 Limits of kinds that cover a Terraform type:
 
+- `GroupSubscriptionBudgetCap` and `GroupSubscriptionBudgetCapUserOverride`
+  configure GitLab Credits limits for a top-level group. The
+  `InstanceSubscriptionBudgetCap` and `InstanceSubscriptionBudgetCapUserOverride`
+  kinds manage the corresponding self-managed instance settings. Each
+  override takes one GitLab user global ID. These are settings kinds.
+  Deleting the Kubernetes object leaves the cap in GitLab.
 - `GroupApplication` needs GitLab 19.6 or later. Set `writeSecretRef`
   before creation to capture the OAuth client secret. `status.id` is
   GitLab's numeric application ID, and `status.atProvider.application_id`
