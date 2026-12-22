@@ -948,3 +948,18 @@ kinds:
   spec: {user_id: "{{var:user}}", provider: google_oauth2, extern_uid: "{{name}}"}
   change: {extern_uid: "{{name}}-changed"}
   drift: "{{name}}-drift"
+
+- kind: GroupApplication
+  skip: "the group applications API starts in GitLab 19.6 and the sandbox uses 19.5"
+  replaceSample: true
+  spec: {groupID: "{{var:group}}", name: "{{name}}", redirect_uri: "https://app.example.com/callback", scopes: read_user, confidential: true}
+  change: {scopes: "read_user email"}
+  drift: read_user
+
+- kind: ProjectIntegrationPackagist
+  skip: "the sandbox has no Packagist service"
+  replaceSample: true
+  spec: {projectID: "{{var:project}}", username: example-user, token: "{{cred:packagistToken}}", server: "https://packagist.example.com", push_events: false}
+  change: {push_events: true}
+  drift: false
+  driftFull: true

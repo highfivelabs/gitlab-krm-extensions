@@ -585,6 +585,52 @@ kinds:
     revoked: true
     user_id: 3
   readiness: live
+- kind: GroupApplication
+  group: group.gitlab.hfl.dev
+  version: v1alpha1
+  plural: groupapplications
+  shape: crud
+  create:
+    method: POST
+    path: /groups/{id}/applications
+  read:
+    method: GET
+    path: /groups/{id}/applications/{application_id}
+  update:
+    method: PUT
+    path: /groups/{id}/applications/{application_id}
+  delete:
+    method: DELETE
+    path: /groups/{id}/applications/{application_id}
+  params:
+  - name: id
+    field: groupID
+  id:
+    param: application_id
+    from: id
+  writeOnly:
+  - name
+  - redirect_uri
+  createOnly:
+  - confidential
+  - redirect_uri
+  compare:
+    scopes: splitSpace
+  terraform:
+  - gitlab_group_application
+  sample:
+    groupID: example-id
+    name: MyApplication
+    redirect_uri: https://redirect.uri
+    scopes: example-scopes
+  serverFields:
+    application_id: 5832fc6e14300a0d962240a8144466eef4ee93ef0d218477e55f11cf12fc3737
+    application_name: MyApplication
+    callback_url: https://redirect.uri
+    granular_scopes: []
+  secretOutputs:
+  - secret
+  readiness: fake
 - kind: GroupBadge
   group: group.gitlab.hfl.dev
   version: v1alpha1
@@ -3220,6 +3266,58 @@ kinds:
     updated_at: '2019-11-20T12:24:37.498Z'
     vulnerability_events: true
   readiness: live
+- kind: ProjectIntegrationPackagist
+  group: project.gitlab.hfl.dev
+  version: v1alpha1
+  plural: projectintegrationpackagists
+  shape: upsert
+  read:
+    method: GET
+    path: /projects/{id}/integrations/packagist
+    absent:
+      active: false
+  update:
+    method: PUT
+    path: /projects/{id}/integrations/packagist
+  delete:
+    method: DELETE
+    path: /projects/{id}/integrations/packagist
+  params:
+  - name: id
+    field: projectID
+  writeOnly:
+  - server
+  - token
+  - use_inherited_settings
+  - username
+  terraform:
+  - gitlab_project_integration_packagist
+  sample:
+    projectID: example-id
+    username: example-username
+    token: example-token
+  serverFields:
+    active: true
+    alert_events: true
+    comment_on_event_enabled: true
+    commit_events: true
+    confidential_issues_events: true
+    confidential_note_events: true
+    created_at: '2019-11-20T11:20:25.297Z'
+    deployment_events: true
+    incident_events: true
+    inherited: true
+    issues_events: true
+    job_events: true
+    note_events: true
+    pipeline_events: true
+    properties: {}
+    slug: jenkins
+    title: Jenkins CI
+    updated_at: '2019-11-20T12:24:37.498Z'
+    vulnerability_events: true
+    wiki_page_events: true
+  readiness: fake
 - kind: ProjectIntegrationPipelinesEmail
   group: project.gitlab.hfl.dev
   version: v1alpha1

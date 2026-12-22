@@ -13,7 +13,7 @@ geo_sites,/geo_sites/{id},crud,,,
 groups,/groups/{id},crud,gitlab_group,,Group;GroupProjectFileTemplate;GroupShareGroup
 groups,/groups/{id}/-/debian_distributions/{codename},crud,,,
 groups,/groups/{id}/access_tokens/{token_id},crud,gitlab_group_access_token,,GroupAccessToken
-groups,/groups/{id}/applications/{application_id},crud,,,
+groups,/groups/{id}/applications/{application_id},crud,gitlab_group_application,,GroupApplication
 groups,/groups/{id}/badges/{badge_id},crud,gitlab_group_badge,,GroupBadge
 groups,/groups/{id}/boards/{board_id},crud,gitlab_group_issue_board,,GroupIssueBoard
 groups,/groups/{id}/boards/{board_id}/lists/{list_id},crud,,,
@@ -92,6 +92,7 @@ projects,/projects/{id}/integrations/jira,upsert,gitlab_project_integration_jira
 projects,/projects/{id}/integrations/matrix,upsert,gitlab_project_integration_matrix,,ProjectIntegrationMatrix
 projects,/projects/{id}/integrations/mattermost,upsert,gitlab_project_integration_mattermost,,ProjectIntegrationMattermost
 projects,/projects/{id}/integrations/microsoft-teams,upsert,gitlab_project_integration_microsoft_teams,,ProjectIntegrationMicrosoftTeams
+projects,/projects/{id}/integrations/packagist,upsert,gitlab_project_integration_packagist,,ProjectIntegrationPackagist
 projects,/projects/{id}/integrations/pipelines-email,upsert,gitlab_project_integration_pipelines_email,,ProjectIntegrationPipelinesEmail
 projects,/projects/{id}/integrations/redmine,upsert,gitlab_project_integration_redmine,,ProjectIntegrationRedmine
 projects,/projects/{id}/integrations/slack,upsert,gitlab_integration_slack,,IntegrationSlack

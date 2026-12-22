@@ -18,6 +18,7 @@ resources:
 - deploy.gitlab.hfl.dev_deploykeys.yaml
 - global.gitlab.hfl.dev_globallevelnotificationses.yaml
 - group.gitlab.hfl.dev_groupaccesstokens.yaml
+- group.gitlab.hfl.dev_groupapplications.yaml
 - group.gitlab.hfl.dev_groupbadges.yaml
 - group.gitlab.hfl.dev_groupbranchprotections.yaml
 - group.gitlab.hfl.dev_groupclusters.yaml
@@ -88,6 +89,7 @@ resources:
 - project.gitlab.hfl.dev_projectintegrationmatrixes.yaml
 - project.gitlab.hfl.dev_projectintegrationmattermosts.yaml
 - project.gitlab.hfl.dev_projectintegrationmicrosoftteamses.yaml
+- project.gitlab.hfl.dev_projectintegrationpackagists.yaml
 - project.gitlab.hfl.dev_projectintegrationpipelinesemails.yaml
 - project.gitlab.hfl.dev_projectintegrationredmines.yaml
 - project.gitlab.hfl.dev_projectintegrationtelegrams.yaml

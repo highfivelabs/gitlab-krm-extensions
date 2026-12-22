@@ -230,6 +230,24 @@ rules:
   - users/finalizers
   verbs:
   - update
+- apiGroups: [group.gitlab.hfl.dev]
+  resources: [groupapplications]
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [group.gitlab.hfl.dev]
+  resources: [groupapplications/status]
+  verbs: [get, update, patch]
+- apiGroups: [group.gitlab.hfl.dev]
+  resources: [groupapplications/finalizers]
+  verbs: [update]
+- apiGroups: [project.gitlab.hfl.dev]
+  resources: [projectintegrationpackagists]
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [project.gitlab.hfl.dev]
+  resources: [projectintegrationpackagists/status]
+  verbs: [get, update, patch]
+- apiGroups: [project.gitlab.hfl.dev]
+  resources: [projectintegrationpackagists/finalizers]
+  verbs: [update]
 - apiGroups:
   - core.gitlab.hfl.dev
   resources:
