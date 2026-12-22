@@ -5420,7 +5420,7 @@ kinds:
     securityPolicyProjectId: gid://gitlab/Project/9
   readiness: fake
 - kind: GroupSubscriptionBudgetCap
-  group: group.gitlab.hfl.dev
+  group: subscription.gitlab.hfl.dev
   version: v1alpha1
   plural: groupsubscriptionbudgetcaps
   shape: settings
@@ -5457,7 +5457,7 @@ kinds:
     flatUserCapEnabled: true
   readiness: fake
 - kind: GroupSubscriptionBudgetCapUserOverride
-  group: group.gitlab.hfl.dev
+  group: subscription.gitlab.hfl.dev
   version: v1alpha1
   plural: groupsubscriptionbudgetcapuseroverrides
   shape: settings
@@ -5563,7 +5563,7 @@ kinds:
       endEventIdentifier: MERGE_REQUEST_MERGED
   readiness: fake
 - kind: InstanceSubscriptionBudgetCap
-  group: instance.gitlab.hfl.dev
+  group: subscription.gitlab.hfl.dev
   version: v1alpha1
   plural: instancesubscriptionbudgetcaps
   shape: settings
@@ -5594,7 +5594,7 @@ kinds:
     flatUserCapEnabled: true
   readiness: fake
 - kind: InstanceSubscriptionBudgetCapUserOverride
-  group: instance.gitlab.hfl.dev
+  group: subscription.gitlab.hfl.dev
   version: v1alpha1
   plural: instancesubscriptionbudgetcapuseroverrides
   shape: settings
@@ -6148,7 +6148,7 @@ kinds:
     sort: CREATED_DESC
   readiness: fake
 - kind: SecurityAttributeCategory
-  group: group.gitlab.hfl.dev
+  group: security.gitlab.hfl.dev
   version: v1alpha1
   plural: securityattributecategories
   shape: crud
@@ -6209,7 +6209,6 @@ kinds:
   id:
     param: id
     from: id
-  protect: Deleting a security category also deletes its attributes.
   createOnly:
   - multipleSelection
   terraform:
