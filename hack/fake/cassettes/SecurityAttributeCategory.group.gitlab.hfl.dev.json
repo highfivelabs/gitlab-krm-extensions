@@ -1,0 +1,98 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "group": 280000001,
+    "project": 280000002
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/api/graphql",
+      "body": "{\"operationName\":\"CreateSecurityAttributeCategory\",\"query\":\"mutation CreateSecurityAttributeCategory($input: SecurityCategoryCreateInput!) { securityCategoryCreate(input: $input) { securityCategory { id name description multipleSelection } errors } }\",\"variables\":{\"input\":{\"multipleSelection\":false,\"name\":\"Data sensitivity\",\"namespaceId\":\"gid://gitlab/Group/42\"}}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"securityCategoryCreate\":{\"errors\":[],\"securityCategory\":{\"id\":\"gid://fake/SecurityAttributeCategory/270000001\",\"multipleSelection\":false,\"name\":\"Data sensitivity\"}}}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/api/graphql",
+      "body": "{\"operationName\":\"SecurityAttributeCategory\",\"query\":\"query SecurityAttributeCategory($groupIds: [ID!]!) { groups(ids: $groupIds, first: 1) { nodes { securityCategories { id name description multipleSelection } } } }\",\"variables\":{\"groupIds\":[\"gid://gitlab/Group/42\"]}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"groups\":{\"nodes\":[{\"securityCategories\":[{\"id\":\"gid://fake/SecurityAttributeCategory/270000001\",\"multipleSelection\":false,\"name\":\"Data sensitivity\"}]}]}}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/api/graphql",
+      "body": "{\"operationName\":\"SecurityAttributeCategory\",\"query\":\"query SecurityAttributeCategory($groupIds: [ID!]!) { groups(ids: $groupIds, first: 1) { nodes { securityCategories { id name description multipleSelection } } } }\",\"variables\":{\"groupIds\":[\"gid://gitlab/Group/42\"]}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"groups\":{\"nodes\":[{\"securityCategories\":[{\"id\":\"gid://fake/SecurityAttributeCategory/270000001\",\"multipleSelection\":false,\"name\":\"Data sensitivity\"}]}]}}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/api/graphql",
+      "body": "{\"operationName\":\"UpdateSecurityAttributeCategory\",\"query\":\"mutation UpdateSecurityAttributeCategory($input: SecurityCategoryUpdateInput!) { securityCategoryUpdate(input: $input) { securityCategory { id name description multipleSelection } errors } }\",\"variables\":{\"input\":{\"id\":\"gid://fake/SecurityAttributeCategory/270000001\",\"name\":\"Restricted data\",\"namespaceId\":\"gid://gitlab/Group/42\"}}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"securityCategoryUpdate\":{\"errors\":[],\"securityCategory\":{\"id\":\"gid://fake/SecurityAttributeCategory/270000001\",\"multipleSelection\":false,\"name\":\"Restricted data\"}}}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/api/graphql",
+      "body": "{\"operationName\":\"SecurityAttributeCategory\",\"query\":\"query SecurityAttributeCategory($groupIds: [ID!]!) { groups(ids: $groupIds, first: 1) { nodes { securityCategories { id name description multipleSelection } } } }\",\"variables\":{\"groupIds\":[\"gid://gitlab/Group/42\"]}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"groups\":{\"nodes\":[{\"securityCategories\":[{\"id\":\"gid://fake/SecurityAttributeCategory/270000001\",\"multipleSelection\":false,\"name\":\"Restricted data\"}]}]}}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/api/graphql",
+      "body": "{\"operationName\":\"UpdateSecurityAttributeCategory\",\"query\":\"mutation UpdateSecurityAttributeCategory($input: SecurityCategoryUpdateInput!) { securityCategoryUpdate(input: $input) { securityCategory { id name description multipleSelection } errors } }\",\"variables\":{\"input\":{\"id\":\"gid://fake/SecurityAttributeCategory/270000001\",\"name\":\"Sensitive data\",\"namespaceId\":\"gid://gitlab/Group/42\"}}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"securityCategoryUpdate\":{\"errors\":[],\"securityCategory\":{\"id\":\"gid://fake/SecurityAttributeCategory/270000001\",\"multipleSelection\":false,\"name\":\"Sensitive data\"}}}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/api/graphql",
+      "body": "{\"operationName\":\"SecurityAttributeCategory\",\"query\":\"query SecurityAttributeCategory($groupIds: [ID!]!) { groups(ids: $groupIds, first: 1) { nodes { securityCategories { id name description multipleSelection } } } }\",\"variables\":{\"groupIds\":[\"gid://gitlab/Group/42\"]}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"groups\":{\"nodes\":[{\"securityCategories\":[{\"id\":\"gid://fake/SecurityAttributeCategory/270000001\",\"multipleSelection\":false,\"name\":\"Sensitive data\"}]}]}}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/api/graphql",
+      "body": "{\"operationName\":\"UpdateSecurityAttributeCategory\",\"query\":\"mutation UpdateSecurityAttributeCategory($input: SecurityCategoryUpdateInput!) { securityCategoryUpdate(input: $input) { securityCategory { id name description multipleSelection } errors } }\",\"variables\":{\"input\":{\"id\":\"gid://fake/SecurityAttributeCategory/270000001\",\"name\":\"Restricted data\",\"namespaceId\":\"gid://gitlab/Group/42\"}}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"securityCategoryUpdate\":{\"errors\":[],\"securityCategory\":{\"id\":\"gid://fake/SecurityAttributeCategory/270000001\",\"multipleSelection\":false,\"name\":\"Restricted data\"}}}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/api/graphql",
+      "body": "{\"operationName\":\"SecurityAttributeCategory\",\"query\":\"query SecurityAttributeCategory($groupIds: [ID!]!) { groups(ids: $groupIds, first: 1) { nodes { securityCategories { id name description multipleSelection } } } }\",\"variables\":{\"groupIds\":[\"gid://gitlab/Group/42\"]}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"groups\":{\"nodes\":[{\"securityCategories\":[{\"id\":\"gid://fake/SecurityAttributeCategory/270000001\",\"multipleSelection\":false,\"name\":\"Restricted data\"}]}]}}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/api/graphql",
+      "body": "{\"operationName\":\"DeleteSecurityAttributeCategory\",\"query\":\"mutation DeleteSecurityAttributeCategory($input: SecurityCategoryDestroyInput!) { securityCategoryDestroy(input: $input) { errors } }\",\"variables\":{\"input\":{\"id\":\"gid://fake/SecurityAttributeCategory/270000001\"}}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"securityCategoryDestroy\":{\"errors\":[]}}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/api/graphql",
+      "body": "{\"operationName\":\"SecurityAttributeCategory\",\"query\":\"query SecurityAttributeCategory($groupIds: [ID!]!) { groups(ids: $groupIds, first: 1) { nodes { securityCategories { id name description multipleSelection } } } }\",\"variables\":{\"groupIds\":[\"gid://gitlab/Group/42\"]}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"groups\":{\"nodes\":[{\"securityCategories\":[]}]}}}\n"
+    }
+  ]
+}

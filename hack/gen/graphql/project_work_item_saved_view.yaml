@@ -1,0 +1,87 @@
+# GitLab GraphQL namespace.savedViews and workItemSavedView mutations:
+# https://docs.gitlab.com/api/graphql/reference/objects/#namespace
+# https://docs.gitlab.com/api/graphql/reference/mutations/#workitemsavedviewcreate
+terraform: [gitlab_project_work_item_saved_view]
+kind: ProjectWorkItemSavedView
+group: project
+shape: crud
+params:
+  projectPath:
+fields:
+  name:
+    type: string
+  description:
+    type: string
+  isPrivate:
+    type: boolean
+  filters:
+    type: object
+  displaySettings:
+    type: object
+  sort:
+    type: string
+required: [name, filters, displaySettings, sort]
+# GitLab normalizes filters and adds display defaults. Reapply these objects
+# on spec changes, including when a config removes keys.
+writeOnly: [filters, displaySettings]
+sample:
+  projectPath: example-group/example-project
+  name: Open work items
+  isPrivate: true
+  filters: {state: opened}
+  displaySettings: {viewMode: list}
+  sort: CREATED_DESC
+create:
+  query: |
+    mutation CreateProjectWorkItemSavedView($input: WorkItemSavedViewCreateInput!) {
+      workItemSavedViewCreate(input: $input) {
+        savedView { id name description isPrivate sort }
+        errors
+      }
+    }
+  variables:
+    input:
+      namespacePath: "{projectPath}"
+      name: "{name}"
+      description: "{description}"
+      isPrivate: "{isPrivate}"
+      filters: "{filters}"
+      displaySettings: "{displaySettings}"
+      sort: "{sort}"
+  result: workItemSavedViewCreate/savedView
+read:
+  query: |
+    query ProjectWorkItemSavedView($projectPath: ID!, $id: WorkItemsSavedViewsSavedViewID!) {
+      namespace(fullPath: $projectPath) {
+        savedViews(id: $id, first: 1) {
+          nodes { id name description isPrivate sort subscribed }
+        }
+      }
+    }
+  variables: {projectPath: "{projectPath}", id: "{id}"}
+  result: namespace/savedViews/nodes/0
+update:
+  query: |
+    mutation UpdateProjectWorkItemSavedView($input: WorkItemSavedViewUpdateInput!) {
+      workItemSavedViewUpdate(input: $input) {
+        savedView { id name description isPrivate sort }
+        errors
+      }
+    }
+  variables:
+    input:
+      id: "{id}"
+      name: "{name}"
+      description: "{description}"
+      isPrivate: "{isPrivate}"
+      filters: "{filters}"
+      displaySettings: "{displaySettings}"
+      sort: "{sort}"
+  result: workItemSavedViewUpdate/savedView
+delete:
+  query: |
+    mutation DeleteProjectWorkItemSavedView($input: WorkItemSavedViewDeleteInput!) {
+      workItemSavedViewDelete(input: $input) { errors }
+    }
+  variables:
+    input: {id: "{id}"}

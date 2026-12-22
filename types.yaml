@@ -6067,6 +6067,158 @@ kinds:
       startEventLabelId: gid://gitlab/GroupLabel/1
       endEventIdentifier: MERGE_REQUEST_MERGED
   readiness: fake
+- kind: ProjectWorkItemSavedView
+  group: project.gitlab.hfl.dev
+  version: v1alpha1
+  plural: projectworkitemsavedviews
+  shape: crud
+  create:
+    method: POST
+    path: /api/graphql
+    graphql:
+      operation: CreateProjectWorkItemSavedView
+      query: "mutation CreateProjectWorkItemSavedView($input: WorkItemSavedViewCreateInput!) { workItemSavedViewCreate(input: $input) { savedView { id name description isPrivate sort } errors } }"
+      variables:
+        input:
+          namespacePath: "{projectPath}"
+          name: "{name}"
+          description: "{description}"
+          isPrivate: "{isPrivate}"
+          filters: "{filters}"
+          displaySettings: "{displaySettings}"
+          sort: "{sort}"
+      result: workItemSavedViewCreate/savedView
+      errors: workItemSavedViewCreate/errors
+  read:
+    method: POST
+    path: /api/graphql
+    graphql:
+      operation: ProjectWorkItemSavedView
+      query: "query ProjectWorkItemSavedView($projectPath: ID!, $id: WorkItemsSavedViewsSavedViewID!) { namespace(fullPath: $projectPath) { savedViews(id: $id, first: 1) { nodes { id name description isPrivate sort subscribed } } } }"
+      variables:
+        projectPath: "{projectPath}"
+        id: "{id}"
+      result: namespace/savedViews/nodes/0
+  update:
+    method: POST
+    path: /api/graphql
+    graphql:
+      operation: UpdateProjectWorkItemSavedView
+      query: "mutation UpdateProjectWorkItemSavedView($input: WorkItemSavedViewUpdateInput!) { workItemSavedViewUpdate(input: $input) { savedView { id name description isPrivate sort } errors } }"
+      variables:
+        input:
+          id: "{id}"
+          name: "{name}"
+          description: "{description}"
+          isPrivate: "{isPrivate}"
+          filters: "{filters}"
+          displaySettings: "{displaySettings}"
+          sort: "{sort}"
+      result: workItemSavedViewUpdate/savedView
+      errors: workItemSavedViewUpdate/errors
+  delete:
+    method: POST
+    path: /api/graphql
+    graphql:
+      operation: DeleteProjectWorkItemSavedView
+      query: "mutation DeleteProjectWorkItemSavedView($input: WorkItemSavedViewDeleteInput!) { workItemSavedViewDelete(input: $input) { errors } }"
+      variables:
+        input:
+          id: "{id}"
+      errors: workItemSavedViewDelete/errors
+  params:
+  - name: projectPath
+    field: projectPath
+  id:
+    param: id
+    from: id
+  writeOnly:
+  - displaySettings
+  - filters
+  terraform:
+  - gitlab_project_work_item_saved_view
+  sample:
+    projectPath: example-group/example-project
+    name: Open work items
+    isPrivate: true
+    filters:
+      state: opened
+    displaySettings:
+      viewMode: list
+    sort: CREATED_DESC
+  readiness: fake
+- kind: SecurityAttributeCategory
+  group: group.gitlab.hfl.dev
+  version: v1alpha1
+  plural: securityattributecategories
+  shape: crud
+  create:
+    method: POST
+    path: /api/graphql
+    graphql:
+      operation: CreateSecurityAttributeCategory
+      query: "mutation CreateSecurityAttributeCategory($input: SecurityCategoryCreateInput!) { securityCategoryCreate(input: $input) { securityCategory { id name description multipleSelection } errors } }"
+      variables:
+        input:
+          namespaceId: "{groupId}"
+          name: "{name}"
+          description: "{description}"
+          multipleSelection: "{multipleSelection}"
+      result: securityCategoryCreate/securityCategory
+      errors: securityCategoryCreate/errors
+  read:
+    method: POST
+    path: /api/graphql
+    graphql:
+      operation: SecurityAttributeCategory
+      query: "query SecurityAttributeCategory($groupIds: [ID!]!) { groups(ids: $groupIds, first: 1) { nodes { securityCategories { id name description multipleSelection } } } }"
+      variables:
+        groupIds:
+        - "{groupId}"
+      result: groups/nodes/0/securityCategories
+    find:
+      field: id
+      param: id
+  update:
+    method: POST
+    path: /api/graphql
+    graphql:
+      operation: UpdateSecurityAttributeCategory
+      query: "mutation UpdateSecurityAttributeCategory($input: SecurityCategoryUpdateInput!) { securityCategoryUpdate(input: $input) { securityCategory { id name description multipleSelection } errors } }"
+      variables:
+        input:
+          id: "{id}"
+          namespaceId: "{groupId}"
+          name: "{name}"
+          description: "{description}"
+      result: securityCategoryUpdate/securityCategory
+      errors: securityCategoryUpdate/errors
+  delete:
+    method: POST
+    path: /api/graphql
+    graphql:
+      operation: DeleteSecurityAttributeCategory
+      query: "mutation DeleteSecurityAttributeCategory($input: SecurityCategoryDestroyInput!) { securityCategoryDestroy(input: $input) { errors } }"
+      variables:
+        input:
+          id: "{id}"
+      errors: securityCategoryDestroy/errors
+  params:
+  - name: groupId
+    field: groupId
+  id:
+    param: id
+    from: id
+  protect: Deleting a security category also deletes its attributes.
+  createOnly:
+  - multipleSelection
+  terraform:
+  - gitlab_security_attribute_category
+  sample:
+    groupId: gid://gitlab/Group/42
+    name: Data sensitivity
+    multipleSelection: false
+  readiness: fake
 - kind: UserSavedReply
   group: user.gitlab.hfl.dev
   version: v1alpha1

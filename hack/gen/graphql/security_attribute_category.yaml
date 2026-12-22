@@ -1,0 +1,66 @@
+# GitLab GraphQL groups and securityCategory create, update and destroy:
+# https://docs.gitlab.com/api/graphql/reference/queries/#groups
+# https://docs.gitlab.com/api/graphql/reference/mutations/#securitycategorycreate
+terraform: [gitlab_security_attribute_category]
+kind: SecurityAttributeCategory
+group: group
+shape: crud
+params:
+  groupId:
+    pattern: '^gid://gitlab/Group/[0-9]+$'
+fields:
+  name:
+    type: string
+  description:
+    type: string
+  multipleSelection:
+    type: boolean
+required: [name]
+createOnly: [multipleSelection]
+protect: Deleting a security category also deletes its attributes.
+sample: {groupId: "gid://gitlab/Group/42", name: Data sensitivity, multipleSelection: false}
+create:
+  query: |
+    mutation CreateSecurityAttributeCategory($input: SecurityCategoryCreateInput!) {
+      securityCategoryCreate(input: $input) {
+        securityCategory { id name description multipleSelection }
+        errors
+      }
+    }
+  variables:
+    input:
+      namespaceId: "{groupId}"
+      name: "{name}"
+      description: "{description}"
+      multipleSelection: "{multipleSelection}"
+  result: securityCategoryCreate/securityCategory
+read:
+  query: |
+    query SecurityAttributeCategory($groupIds: [ID!]!) {
+      groups(ids: $groupIds, first: 1) {
+        nodes {
+          securityCategories { id name description multipleSelection }
+        }
+      }
+    }
+  variables: {groupIds: ["{groupId}"]}
+  result: groups/nodes/0/securityCategories
+  find: {field: id}
+update:
+  query: |
+    mutation UpdateSecurityAttributeCategory($input: SecurityCategoryUpdateInput!) {
+      securityCategoryUpdate(input: $input) {
+        securityCategory { id name description multipleSelection }
+        errors
+      }
+    }
+  variables:
+    input: {id: "{id}", namespaceId: "{groupId}", name: "{name}", description: "{description}"}
+  result: securityCategoryUpdate/securityCategory
+delete:
+  query: |
+    mutation DeleteSecurityAttributeCategory($input: SecurityCategoryDestroyInput!) {
+      securityCategoryDestroy(input: $input) { errors }
+    }
+  variables:
+    input: {id: "{id}"}

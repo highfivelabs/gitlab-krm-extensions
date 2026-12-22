@@ -987,3 +987,13 @@ kinds:
   change: {cap: 45}
   drift: 50
   driftFull: true
+
+- kind: SecurityAttributeCategory
+  skip: "the GitLab CE sandbox does not have security attributes"
+  change: {name: Restricted data}
+  drift: Sensitive data
+
+- kind: ProjectWorkItemSavedView
+  skip: "the sandbox has no verified fixture for saved views"
+  change: {name: Open delivery work items}
+  drift: Open platform work items
