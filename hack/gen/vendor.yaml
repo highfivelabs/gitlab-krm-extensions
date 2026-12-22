@@ -16,6 +16,7 @@ specs:
 - file: specs/gitlab.yaml
   strip: /api/v4
   url: https://gitlab.com/gitlab-org/gitlab/-/raw/35ad75ae9e9a16a5bebda796afdf0679ba6ace40/doc/api/openapi/openapi_v3.yaml
+  sha256: cfa30a3370750e94ad4162cb53895d5d7572840ced6903535ab8d0b59e6bda76
 # Hand-made supplements (sources at the top of each).
 - file: supplement/integrations.yaml
   strip: /api/v4
