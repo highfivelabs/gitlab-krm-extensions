@@ -1,0 +1,54 @@
+{
+  "summary": "Reconcile GitLab Credits budget caps and per-user overrides with Kubernetes.",
+  "primer": {
+    "question": "How does a maintainer keep GitLab Credits limits in declarative configuration?",
+    "use_cases": [
+      {
+        "name": "Limit credits for each user in a top-level GitLab.com group",
+        "teams": ["GitLab group administrators"],
+        "resources": ["GroupSubscriptionBudgetCap/credits", "GroupSubscriptionBudgetCapUserOverride/credits-exception"],
+        "decided": ["One kind owns the default per-user cap for the group. An override kind owns the cap for one GitLab user."],
+        "open_rows": []
+      },
+      {
+        "name": "Manage an instance-wide GitLab Credits cap",
+        "teams": ["GitLab instance administrators"],
+        "resources": ["InstanceSubscriptionBudgetCap/credits"],
+        "decided": ["The instance kinds omit the group namespace from GitLab queries and mutations."],
+        "open_rows": []
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "title": "Represent the group and instance as distinct scopes",
+      "rationale": "The group mutation names a top-level group and the instance mutation omits that argument. Every manifest declares its intended scope through its kind.",
+      "example": "A group administrator sets a group-wide default of 25 credits and gives one user a separate cap of 40 credits through the override kind.",
+      "eli5": "A team can set one limit for everyone and give a specific person a different limit. The kind tells GitLab where that limit applies.",
+      "artifacts": [
+        {
+          "kind": "code",
+          "language": "yaml",
+          "code": "apiVersion: group.gitlab.hfl.dev/v1alpha1\nkind: GroupSubscriptionBudgetCapUserOverride\nmetadata:\n  name: credits-exception\nspec:\n  namespacePath: example-group\n  userId: gid://gitlab/User/42\n  cap: 40\n  enabled: true"
+        },
+        {
+          "kind": "code",
+          "language": "yaml",
+          "code": "apiVersion: instance.gitlab.hfl.dev/v1alpha1\nkind: InstanceSubscriptionBudgetCap\nmetadata:\n  name: credits\nspec:\n  flatUserCap: 25\n  flatUserCapEnabled: true"
+        }
+      ]
+    },
+    {
+      "title": "Keep the GitLab cap when the Kubernetes object is deleted",
+      "rationale": "The API updates an existing cap configuration. A separate explicit disabled setting prevents deletion of a manifest from turning off a spending control.",
+      "example": "Deleting a cap manifest during a move to a different controller leaves the last cap in effect until that controller adopts it.",
+      "eli5": "Taking the rule out of Kubernetes stops the controller checking it. GitLab keeps using the limit it already has."
+    }
+  ],
+  "risks": [
+    "The manager receives Kubernetes access to the four new kinds. It uses the existing Connection and Secret permission model.",
+    "GitLab requires authorization for the chosen scope and a subscription that supports GitLab Credits budget caps.",
+    "Two objects targeting the same cap or user override can continually overwrite each other's values. Give each setting one owner."
+  ],
+  "questions": []
+}

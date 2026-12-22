@@ -47,9 +47,13 @@ resources:
 - group.gitlab.hfl.dev_groupserviceaccountaccesstokens.yaml
 - group.gitlab.hfl.dev_groupserviceaccounts.yaml
 - group.gitlab.hfl.dev_groupsharegroups.yaml
+- group.gitlab.hfl.dev_groupsubscriptionbudgetcaps.yaml
+- group.gitlab.hfl.dev_groupsubscriptionbudgetcapuseroverrides.yaml
 - group.gitlab.hfl.dev_groupvariables.yaml
 - instance.gitlab.hfl.dev_instanceclusters.yaml
 - instance.gitlab.hfl.dev_instanceserviceaccounts.yaml
+- instance.gitlab.hfl.dev_instancesubscriptionbudgetcaps.yaml
+- instance.gitlab.hfl.dev_instancesubscriptionbudgetcapuseroverrides.yaml
 - instance.gitlab.hfl.dev_instancevariables.yaml
 - integration.gitlab.hfl.dev_integrationslacks.yaml
 - member.gitlab.hfl.dev_memberroles.yaml
