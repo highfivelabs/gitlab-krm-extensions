@@ -1,0 +1,56 @@
+{
+  "summary": "Add Kubernetes kinds for GitLab security attribute categories and saved work item views.",
+  "primer": {
+    "question": "How can teams preserve these GitLab settings when moving from Terraform?",
+    "use_cases": [
+      {
+        "name": "Set up a security attribute category for data sensitivity",
+        "teams": ["Group security maintainers"],
+        "resources": ["SecurityAttributeCategory/data-sensitivity"],
+        "decided": ["A category belongs to a top-level group. Removing the category in GitLab also removes its attributes."],
+        "open_rows": []
+      },
+      {
+        "name": "Share a view of open project work items",
+        "teams": ["Project maintainers"],
+        "resources": ["ProjectWorkItemSavedView/open-items"],
+        "decided": ["A saved view owns its title, visibility, filters, display and sort order. User subscription changes are separate."],
+        "open_rows": []
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "title": "Require explicit category deletion",
+      "rationale": "GitLab deletes the attributes with their category. The existing controller deletion policy requires an explicit delete annotation for this kind.",
+      "example": "A maintainer removing a retired category adds the delete policy only after checking that the category's attributes can be removed.",
+      "eli5": "Removing a category removes its labels too. The controller waits for the maintainer to authorise that removal.",
+      "artifacts": [
+        {
+          "kind": "code",
+          "language": "yaml",
+          "code": "apiVersion: group.gitlab.hfl.dev/v1alpha1\nkind: SecurityAttributeCategory\nmetadata:\n  name: data-sensitivity\nspec:\n  groupId: gid://gitlab/Group/42\n  name: Data sensitivity\n  multipleSelection: false"
+        }
+      ]
+    },
+    {
+      "title": "Write saved-view filters and display settings as GraphQL objects",
+      "rationale": "GitLab normalizes filter input and can add its own defaults. The controller writes the complete desired objects when the spec changes.",
+      "example": "A project maintainer replaces the view's labels filter with an empty object. The change triggers a write even if the last response contained additional filter keys.",
+      "eli5": "A view remembers which work items to show. Editing the manifest tells GitLab the whole set of filters to remember.",
+      "artifacts": [
+        {
+          "kind": "code",
+          "language": "yaml",
+          "code": "apiVersion: project.gitlab.hfl.dev/v1alpha1\nkind: ProjectWorkItemSavedView\nmetadata:\n  name: open-items\nspec:\n  projectPath: example-group/example-project\n  name: Open work items\n  isPrivate: false\n  filters:\n    state: opened\n  displaySettings:\n    viewMode: list\n  sort: CREATED_DESC"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    "The manager receives Kubernetes access to the two new object types and uses existing Connection and Secret access.",
+    "The GitLab Connection must have access to the chosen group and project. A private view belongs to the GitLab account that created it.",
+    "External changes to view filters and display settings are overwritten on the next spec change. Scalar configuration is checked on each read."
+  ],
+  "questions": []
+}

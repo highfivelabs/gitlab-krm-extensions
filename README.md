@@ -293,11 +293,19 @@ and pass `--groups` to the manager.
 ## Not covered
 
 <!-- BEGIN generated: not covered (krmgen.py, from vendor.yaml hardBlocks and draftNotes) -->
-Every one of the 146 Terraform gap types has a kind.
+Every one of the 148 Terraform gap types has a kind.
 <!-- END generated: not covered -->
 
 Limits of kinds that cover a Terraform type:
 
+- `SecurityAttributeCategory` manages a GitLab security category in a
+  top-level group. `multipleSelection` is set on creation. GitLab deletes
+  the category's attributes when it deletes the category, so the
+  controller requires `krm.hfl.dev/deletion-policy: delete` for deletion.
+- `ProjectWorkItemSavedView` writes filters and display settings as
+  GraphQL objects. The controller reapplies both on spec changes and
+  compares the scalar settings on every read. GitLab subscribes the
+  creating user. Later subscription changes are managed in GitLab.
 - `GroupSubscriptionBudgetCap` and `GroupSubscriptionBudgetCapUserOverride`
   configure GitLab Credits limits for a top-level group. The
   `InstanceSubscriptionBudgetCap` and `InstanceSubscriptionBudgetCapUserOverride`

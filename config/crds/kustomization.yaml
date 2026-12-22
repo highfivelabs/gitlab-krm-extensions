@@ -50,6 +50,7 @@ resources:
 - group.gitlab.hfl.dev_groupsubscriptionbudgetcaps.yaml
 - group.gitlab.hfl.dev_groupsubscriptionbudgetcapuseroverrides.yaml
 - group.gitlab.hfl.dev_groupvariables.yaml
+- group.gitlab.hfl.dev_securityattributecategories.yaml
 - instance.gitlab.hfl.dev_instanceclusters.yaml
 - instance.gitlab.hfl.dev_instanceserviceaccounts.yaml
 - instance.gitlab.hfl.dev_instancesubscriptionbudgetcaps.yaml
@@ -129,6 +130,7 @@ resources:
 - project.gitlab.hfl.dev_projecttargetbranchrules.yaml
 - project.gitlab.hfl.dev_projectvariables.yaml
 - project.gitlab.hfl.dev_projectwikipages.yaml
+- project.gitlab.hfl.dev_projectworkitemsavedviews.yaml
 - release.gitlab.hfl.dev_releaselinks.yaml
 - release.gitlab.hfl.dev_releases.yaml
 - repository.gitlab.hfl.dev_repositoryfiles.yaml
