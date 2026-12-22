@@ -48,7 +48,7 @@
     }
   ],
   "risks": [
-    "The GitLab Connection must have permission to manage the chosen group or project. Both kinds use the existing controller permissions.",
+    "The GitLab Connection must have permission to manage the chosen group or project. The manager receives Kubernetes access to the two new resource types and uses its existing Secret permissions.",
     "Set writeSecretRef before creating a confidential group application. GitLab only returns the client secret during creation.",
     "Review callback URLs and OAuth scopes before applying. Deleting or recreating a group application can revoke existing grants.",
     "Deleting a Packagist object disables the project integration and resets its configuration."
