@@ -15,275 +15,662 @@ kind: ClusterRole
 metadata:
   name: gitlab-krm-extensions-manager
 rules:
-- apiGroups: &id001
-  - application.gitlab.hfl.dev
-  - branch.gitlab.hfl.dev
-  - cluster.gitlab.hfl.dev
-  - deploy.gitlab.hfl.dev
-  - group.gitlab.hfl.dev
-  - pages.gitlab.hfl.dev
-  - pipeline.gitlab.hfl.dev
-  - project.gitlab.hfl.dev
-  - release.gitlab.hfl.dev
-  - repository.gitlab.hfl.dev
-  - runner.gitlab.hfl.dev
-  - tag.gitlab.hfl.dev
-  - topic.gitlab.hfl.dev
-  - user.gitlab.hfl.dev
+# BEGIN generated: kinds (hack/gen/rbac.py, from config/crds)
+- apiGroups: [admin.gitlab.hfl.dev]
+  resources:
+  - adminroles
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [admin.gitlab.hfl.dev]
+  resources:
+  - adminroles/status
+  verbs: [get, update, patch]
+- apiGroups: [admin.gitlab.hfl.dev]
+  resources:
+  - adminroles/finalizers
+  verbs: [update]
+- apiGroups: [application.gitlab.hfl.dev]
   resources:
   - applicationappearances
   - applications
   - applicationsettingses
-  - branches
-  - branchprotections
-  - clusteragents
-  - clusteragenttokens
-  - deploykeys
-  - groupaccesstokens
-  - groupbadges
-  - groupbranchprotections
-  - groupcustomattributes
-  - groupdeploytokens
-  - grouphooks
-  - grouplabels
-  - groupmemberships
-  - groupprotectedenvironments
-  - groups
-  - groupsamllinks
-  - groupserviceaccounts
-  - groupvariables
-  - pagesdomains
-  - pipelineschedules
-  - pipelineschedulevariables
-  - pipelinetriggers
-  - projectaccesstokens
-  - projectapprovalrules
-  - projectbadges
-  - projectcustomattributes
-  - projectdeploytokens
-  - projectenvironments
-  - projecterrortrackingsettingses
-  - projectfeatureflags
-  - projectfeatureflaguserlists
-  - projectfreezeperiods
-  - projecthooks
-  - projectissuelinks
-  - projectissues
-  - projectjobtokenscopes
-  - projectlabels
-  - projectmemberships
-  - projectmergerequestnotes
-  - projectmilestones
-  - projectprotectedenvironments
-  - projects
-  - projectsecurefiles
-  - projectsecuritysettingses
-  - projectserviceaccounts
-  - projecttags
-  - projectvariables
-  - projectwikipages
-  - releaselinks
-  - releases
-  - repositoryfiles
-  - runnercontrollers
-  - runnercontrollertokens
-  - tagprotections
-  - topics
-  - usercustomattributes
-  - userimpersonationtokens
-  - users
-  verbs:
-  - get
-  - list
-  - watch
-  - update
-  - patch
-- apiGroups: *id001
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [application.gitlab.hfl.dev]
   resources:
   - applicationappearances/status
   - applications/status
   - applicationsettingses/status
-  - branches/status
-  - branchprotections/status
-  - clusteragents/status
-  - clusteragenttokens/status
-  - deploykeys/status
-  - groupaccesstokens/status
-  - groupbadges/status
-  - groupbranchprotections/status
-  - groupcustomattributes/status
-  - groupdeploytokens/status
-  - grouphooks/status
-  - grouplabels/status
-  - groupmemberships/status
-  - groupprotectedenvironments/status
-  - groups/status
-  - groupsamllinks/status
-  - groupserviceaccounts/status
-  - groupvariables/status
-  - pagesdomains/status
-  - pipelineschedules/status
-  - pipelineschedulevariables/status
-  - pipelinetriggers/status
-  - projectaccesstokens/status
-  - projectapprovalrules/status
-  - projectbadges/status
-  - projectcustomattributes/status
-  - projectdeploytokens/status
-  - projectenvironments/status
-  - projecterrortrackingsettingses/status
-  - projectfeatureflags/status
-  - projectfeatureflaguserlists/status
-  - projectfreezeperiods/status
-  - projecthooks/status
-  - projectissuelinks/status
-  - projectissues/status
-  - projectjobtokenscopes/status
-  - projectlabels/status
-  - projectmemberships/status
-  - projectmergerequestnotes/status
-  - projectmilestones/status
-  - projectprotectedenvironments/status
-  - projects/status
-  - projectsecurefiles/status
-  - projectsecuritysettingses/status
-  - projectserviceaccounts/status
-  - projecttags/status
-  - projectvariables/status
-  - projectwikipages/status
-  - releaselinks/status
-  - releases/status
-  - repositoryfiles/status
-  - runnercontrollers/status
-  - runnercontrollertokens/status
-  - tagprotections/status
-  - topics/status
-  - usercustomattributes/status
-  - userimpersonationtokens/status
-  - users/status
-  verbs:
-  - get
-  - update
-  - patch
-- apiGroups: *id001
+  verbs: [get, update, patch]
+- apiGroups: [application.gitlab.hfl.dev]
   resources:
   - applicationappearances/finalizers
   - applications/finalizers
   - applicationsettingses/finalizers
+  verbs: [update]
+- apiGroups: [branch.gitlab.hfl.dev]
+  resources:
+  - branches
+  - branchprotections
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [branch.gitlab.hfl.dev]
+  resources:
+  - branches/status
+  - branchprotections/status
+  verbs: [get, update, patch]
+- apiGroups: [branch.gitlab.hfl.dev]
+  resources:
   - branches/finalizers
   - branchprotections/finalizers
+  verbs: [update]
+- apiGroups: [cluster.gitlab.hfl.dev]
+  resources:
+  - clusteragents
+  - clusteragenttokens
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [cluster.gitlab.hfl.dev]
+  resources:
+  - clusteragents/status
+  - clusteragenttokens/status
+  verbs: [get, update, patch]
+- apiGroups: [cluster.gitlab.hfl.dev]
+  resources:
   - clusteragents/finalizers
   - clusteragenttokens/finalizers
+  verbs: [update]
+- apiGroups: [compliance.gitlab.hfl.dev]
+  resources:
+  - complianceframeworkfromtemplates
+  - complianceframeworks
+  - compliancerequirements
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [compliance.gitlab.hfl.dev]
+  resources:
+  - complianceframeworkfromtemplates/status
+  - complianceframeworks/status
+  - compliancerequirements/status
+  verbs: [get, update, patch]
+- apiGroups: [compliance.gitlab.hfl.dev]
+  resources:
+  - complianceframeworkfromtemplates/finalizers
+  - complianceframeworks/finalizers
+  - compliancerequirements/finalizers
+  verbs: [update]
+- apiGroups: [deploy.gitlab.hfl.dev]
+  resources:
+  - deploykeyenables
+  - deploykeys
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [deploy.gitlab.hfl.dev]
+  resources:
+  - deploykeyenables/status
+  - deploykeys/status
+  verbs: [get, update, patch]
+- apiGroups: [deploy.gitlab.hfl.dev]
+  resources:
+  - deploykeyenables/finalizers
   - deploykeys/finalizers
+  verbs: [update]
+- apiGroups: [global.gitlab.hfl.dev]
+  resources:
+  - globallevelnotificationses
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [global.gitlab.hfl.dev]
+  resources:
+  - globallevelnotificationses/status
+  verbs: [get, update, patch]
+- apiGroups: [global.gitlab.hfl.dev]
+  resources:
+  - globallevelnotificationses/finalizers
+  verbs: [update]
+- apiGroups: [group.gitlab.hfl.dev]
+  resources:
+  - groupaccesstokens
+  - groupapplications
+  - groupbadges
+  - groupbranchprotections
+  - groupclusters
+  - groupcustomattributes
+  - groupdependencyproxies
+  - groupdependencyproxyimagettlpolicies
+  - groupdeploytokens
+  - groupepicboards
+  - grouphooks
+  - groupintegrationdatadogs
+  - groupintegrationharbors
+  - groupintegrationjiras
+  - groupintegrationmattermosts
+  - groupintegrationmicrosoftteamses
+  - groupissueboards
+  - grouplabels
+  - groupldaplinks
+  - grouplevelmrapprovalses
+  - groupmemberships
+  - groupprojectfiletemplates
+  - groupprotectedenvironments
+  - groups
+  - groupsamllinks
+  - groupsavedreplies
+  - groupsecuritypolicyattachments
+  - groupserviceaccountaccesstokens
+  - groupserviceaccounts
+  - groupsharegroups
+  - groupsubscriptionbudgetcaps
+  - groupsubscriptionbudgetcapuseroverrides
+  - groupvariables
+  - securityattributecategories
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [group.gitlab.hfl.dev]
+  resources:
+  - groupaccesstokens/status
+  - groupapplications/status
+  - groupbadges/status
+  - groupbranchprotections/status
+  - groupclusters/status
+  - groupcustomattributes/status
+  - groupdependencyproxies/status
+  - groupdependencyproxyimagettlpolicies/status
+  - groupdeploytokens/status
+  - groupepicboards/status
+  - grouphooks/status
+  - groupintegrationdatadogs/status
+  - groupintegrationharbors/status
+  - groupintegrationjiras/status
+  - groupintegrationmattermosts/status
+  - groupintegrationmicrosoftteamses/status
+  - groupissueboards/status
+  - grouplabels/status
+  - groupldaplinks/status
+  - grouplevelmrapprovalses/status
+  - groupmemberships/status
+  - groupprojectfiletemplates/status
+  - groupprotectedenvironments/status
+  - groups/status
+  - groupsamllinks/status
+  - groupsavedreplies/status
+  - groupsecuritypolicyattachments/status
+  - groupserviceaccountaccesstokens/status
+  - groupserviceaccounts/status
+  - groupsharegroups/status
+  - groupsubscriptionbudgetcaps/status
+  - groupsubscriptionbudgetcapuseroverrides/status
+  - groupvariables/status
+  - securityattributecategories/status
+  verbs: [get, update, patch]
+- apiGroups: [group.gitlab.hfl.dev]
+  resources:
   - groupaccesstokens/finalizers
+  - groupapplications/finalizers
   - groupbadges/finalizers
   - groupbranchprotections/finalizers
+  - groupclusters/finalizers
   - groupcustomattributes/finalizers
+  - groupdependencyproxies/finalizers
+  - groupdependencyproxyimagettlpolicies/finalizers
   - groupdeploytokens/finalizers
+  - groupepicboards/finalizers
   - grouphooks/finalizers
+  - groupintegrationdatadogs/finalizers
+  - groupintegrationharbors/finalizers
+  - groupintegrationjiras/finalizers
+  - groupintegrationmattermosts/finalizers
+  - groupintegrationmicrosoftteamses/finalizers
+  - groupissueboards/finalizers
   - grouplabels/finalizers
+  - groupldaplinks/finalizers
+  - grouplevelmrapprovalses/finalizers
   - groupmemberships/finalizers
+  - groupprojectfiletemplates/finalizers
   - groupprotectedenvironments/finalizers
   - groups/finalizers
   - groupsamllinks/finalizers
+  - groupsavedreplies/finalizers
+  - groupsecuritypolicyattachments/finalizers
+  - groupserviceaccountaccesstokens/finalizers
   - groupserviceaccounts/finalizers
+  - groupsharegroups/finalizers
+  - groupsubscriptionbudgetcaps/finalizers
+  - groupsubscriptionbudgetcapuseroverrides/finalizers
   - groupvariables/finalizers
+  - securityattributecategories/finalizers
+  verbs: [update]
+- apiGroups: [instance.gitlab.hfl.dev]
+  resources:
+  - instanceclusters
+  - instanceserviceaccounts
+  - instancesubscriptionbudgetcaps
+  - instancesubscriptionbudgetcapuseroverrides
+  - instancevariables
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [instance.gitlab.hfl.dev]
+  resources:
+  - instanceclusters/status
+  - instanceserviceaccounts/status
+  - instancesubscriptionbudgetcaps/status
+  - instancesubscriptionbudgetcapuseroverrides/status
+  - instancevariables/status
+  verbs: [get, update, patch]
+- apiGroups: [instance.gitlab.hfl.dev]
+  resources:
+  - instanceclusters/finalizers
+  - instanceserviceaccounts/finalizers
+  - instancesubscriptionbudgetcaps/finalizers
+  - instancesubscriptionbudgetcapuseroverrides/finalizers
+  - instancevariables/finalizers
+  verbs: [update]
+- apiGroups: [integration.gitlab.hfl.dev]
+  resources:
+  - integrationslacks
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [integration.gitlab.hfl.dev]
+  resources:
+  - integrationslacks/status
+  verbs: [get, update, patch]
+- apiGroups: [integration.gitlab.hfl.dev]
+  resources:
+  - integrationslacks/finalizers
+  verbs: [update]
+- apiGroups: [member.gitlab.hfl.dev]
+  resources:
+  - memberroles
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [member.gitlab.hfl.dev]
+  resources:
+  - memberroles/status
+  verbs: [get, update, patch]
+- apiGroups: [member.gitlab.hfl.dev]
+  resources:
+  - memberroles/finalizers
+  verbs: [update]
+- apiGroups: [pages.gitlab.hfl.dev]
+  resources:
+  - pagesdomains
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [pages.gitlab.hfl.dev]
+  resources:
+  - pagesdomains/status
+  verbs: [get, update, patch]
+- apiGroups: [pages.gitlab.hfl.dev]
+  resources:
   - pagesdomains/finalizers
+  verbs: [update]
+- apiGroups: [personal.gitlab.hfl.dev]
+  resources:
+  - personalaccesstokens
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [personal.gitlab.hfl.dev]
+  resources:
+  - personalaccesstokens/status
+  verbs: [get, update, patch]
+- apiGroups: [personal.gitlab.hfl.dev]
+  resources:
+  - personalaccesstokens/finalizers
+  verbs: [update]
+- apiGroups: [pipeline.gitlab.hfl.dev]
+  resources:
+  - pipelineschedules
+  - pipelineschedulevariables
+  - pipelinetriggers
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [pipeline.gitlab.hfl.dev]
+  resources:
+  - pipelineschedules/status
+  - pipelineschedulevariables/status
+  - pipelinetriggers/status
+  verbs: [get, update, patch]
+- apiGroups: [pipeline.gitlab.hfl.dev]
+  resources:
   - pipelineschedules/finalizers
   - pipelineschedulevariables/finalizers
   - pipelinetriggers/finalizers
+  verbs: [update]
+- apiGroups: [project.gitlab.hfl.dev]
+  resources:
+  - projectaccesstokens
+  - projectapprovalrules
+  - projectbadges
+  - projectcicdcatalogs
+  - projectclusters
+  - projectcomplianceframeworkses
+  - projectcontainerrepositoryprotections
+  - projectcontainerscannings
+  - projectcontainertagprotections
+  - projectcustomattributes
+  - projectdeploytokens
+  - projectenvironments
+  - projecterrortrackingclientkeys
+  - projecterrortrackingsettingses
+  - projectexternalstatuschecks
+  - projectfeatureflags
+  - projectfeatureflaguserlists
+  - projectfreezeperiods
+  - projecthooks
+  - projectintegrationcustomissuetrackers
+  - projectintegrationdatadogs
+  - projectintegrationemailsonpushes
+  - projectintegrationexternalwikis
+  - projectintegrationgithubs
+  - projectintegrationgooglechats
+  - projectintegrationharbors
+  - projectintegrationjenkinses
+  - projectintegrationjiras
+  - projectintegrationmatrixes
+  - projectintegrationmattermosts
+  - projectintegrationmicrosoftteamses
+  - projectintegrationpackagists
+  - projectintegrationpipelinesemails
+  - projectintegrationredmines
+  - projectintegrationtelegrams
+  - projectintegrationyoutracks
+  - projectissueboards
+  - projectissuelinks
+  - projectissues
+  - projectjobtokenscopes
+  - projectlabels
+  - projectlevelmrapprovalses
+  - projectlevelnotificationses
+  - projectmemberships
+  - projectmergerequestnotes
+  - projectmilestones
+  - projectpackagedependencyproxies
+  - projectpackageprotectionrules
+  - projectpagessettingses
+  - projectprotectedenvironments
+  - projectpullmirrors
+  - projectpushmirrors
+  - projectpushruleses
+  - projectrunnerenablements
+  - projects
+  - projectsavedreplies
+  - projectsecretdetectionvaliditycheckses
+  - projectsecurefiles
+  - projectsecuritypolicyattachments
+  - projectsecuritysettingses
+  - projectserviceaccountaccesstokens
+  - projectserviceaccounts
+  - projectsharegroups
+  - projecttags
+  - projecttargetbranchrules
+  - projectvariables
+  - projectwikipages
+  - projectworkitemsavedviews
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [project.gitlab.hfl.dev]
+  resources:
+  - projectaccesstokens/status
+  - projectapprovalrules/status
+  - projectbadges/status
+  - projectcicdcatalogs/status
+  - projectclusters/status
+  - projectcomplianceframeworkses/status
+  - projectcontainerrepositoryprotections/status
+  - projectcontainerscannings/status
+  - projectcontainertagprotections/status
+  - projectcustomattributes/status
+  - projectdeploytokens/status
+  - projectenvironments/status
+  - projecterrortrackingclientkeys/status
+  - projecterrortrackingsettingses/status
+  - projectexternalstatuschecks/status
+  - projectfeatureflags/status
+  - projectfeatureflaguserlists/status
+  - projectfreezeperiods/status
+  - projecthooks/status
+  - projectintegrationcustomissuetrackers/status
+  - projectintegrationdatadogs/status
+  - projectintegrationemailsonpushes/status
+  - projectintegrationexternalwikis/status
+  - projectintegrationgithubs/status
+  - projectintegrationgooglechats/status
+  - projectintegrationharbors/status
+  - projectintegrationjenkinses/status
+  - projectintegrationjiras/status
+  - projectintegrationmatrixes/status
+  - projectintegrationmattermosts/status
+  - projectintegrationmicrosoftteamses/status
+  - projectintegrationpackagists/status
+  - projectintegrationpipelinesemails/status
+  - projectintegrationredmines/status
+  - projectintegrationtelegrams/status
+  - projectintegrationyoutracks/status
+  - projectissueboards/status
+  - projectissuelinks/status
+  - projectissues/status
+  - projectjobtokenscopes/status
+  - projectlabels/status
+  - projectlevelmrapprovalses/status
+  - projectlevelnotificationses/status
+  - projectmemberships/status
+  - projectmergerequestnotes/status
+  - projectmilestones/status
+  - projectpackagedependencyproxies/status
+  - projectpackageprotectionrules/status
+  - projectpagessettingses/status
+  - projectprotectedenvironments/status
+  - projectpullmirrors/status
+  - projectpushmirrors/status
+  - projectpushruleses/status
+  - projectrunnerenablements/status
+  - projects/status
+  - projectsavedreplies/status
+  - projectsecretdetectionvaliditycheckses/status
+  - projectsecurefiles/status
+  - projectsecuritypolicyattachments/status
+  - projectsecuritysettingses/status
+  - projectserviceaccountaccesstokens/status
+  - projectserviceaccounts/status
+  - projectsharegroups/status
+  - projecttags/status
+  - projecttargetbranchrules/status
+  - projectvariables/status
+  - projectwikipages/status
+  - projectworkitemsavedviews/status
+  verbs: [get, update, patch]
+- apiGroups: [project.gitlab.hfl.dev]
+  resources:
   - projectaccesstokens/finalizers
   - projectapprovalrules/finalizers
   - projectbadges/finalizers
+  - projectcicdcatalogs/finalizers
+  - projectclusters/finalizers
+  - projectcomplianceframeworkses/finalizers
+  - projectcontainerrepositoryprotections/finalizers
+  - projectcontainerscannings/finalizers
+  - projectcontainertagprotections/finalizers
   - projectcustomattributes/finalizers
   - projectdeploytokens/finalizers
   - projectenvironments/finalizers
+  - projecterrortrackingclientkeys/finalizers
   - projecterrortrackingsettingses/finalizers
+  - projectexternalstatuschecks/finalizers
   - projectfeatureflags/finalizers
   - projectfeatureflaguserlists/finalizers
   - projectfreezeperiods/finalizers
   - projecthooks/finalizers
+  - projectintegrationcustomissuetrackers/finalizers
+  - projectintegrationdatadogs/finalizers
+  - projectintegrationemailsonpushes/finalizers
+  - projectintegrationexternalwikis/finalizers
+  - projectintegrationgithubs/finalizers
+  - projectintegrationgooglechats/finalizers
+  - projectintegrationharbors/finalizers
+  - projectintegrationjenkinses/finalizers
+  - projectintegrationjiras/finalizers
+  - projectintegrationmatrixes/finalizers
+  - projectintegrationmattermosts/finalizers
+  - projectintegrationmicrosoftteamses/finalizers
+  - projectintegrationpackagists/finalizers
+  - projectintegrationpipelinesemails/finalizers
+  - projectintegrationredmines/finalizers
+  - projectintegrationtelegrams/finalizers
+  - projectintegrationyoutracks/finalizers
+  - projectissueboards/finalizers
   - projectissuelinks/finalizers
   - projectissues/finalizers
   - projectjobtokenscopes/finalizers
   - projectlabels/finalizers
+  - projectlevelmrapprovalses/finalizers
+  - projectlevelnotificationses/finalizers
   - projectmemberships/finalizers
   - projectmergerequestnotes/finalizers
   - projectmilestones/finalizers
+  - projectpackagedependencyproxies/finalizers
+  - projectpackageprotectionrules/finalizers
+  - projectpagessettingses/finalizers
   - projectprotectedenvironments/finalizers
+  - projectpullmirrors/finalizers
+  - projectpushmirrors/finalizers
+  - projectpushruleses/finalizers
+  - projectrunnerenablements/finalizers
   - projects/finalizers
+  - projectsavedreplies/finalizers
+  - projectsecretdetectionvaliditycheckses/finalizers
   - projectsecurefiles/finalizers
+  - projectsecuritypolicyattachments/finalizers
   - projectsecuritysettingses/finalizers
+  - projectserviceaccountaccesstokens/finalizers
   - projectserviceaccounts/finalizers
+  - projectsharegroups/finalizers
   - projecttags/finalizers
+  - projecttargetbranchrules/finalizers
   - projectvariables/finalizers
   - projectwikipages/finalizers
+  - projectworkitemsavedviews/finalizers
+  verbs: [update]
+- apiGroups: [release.gitlab.hfl.dev]
+  resources:
+  - releaselinks
+  - releases
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [release.gitlab.hfl.dev]
+  resources:
+  - releaselinks/status
+  - releases/status
+  verbs: [get, update, patch]
+- apiGroups: [release.gitlab.hfl.dev]
+  resources:
   - releaselinks/finalizers
   - releases/finalizers
+  verbs: [update]
+- apiGroups: [repository.gitlab.hfl.dev]
+  resources:
+  - repositoryfiles
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [repository.gitlab.hfl.dev]
+  resources:
+  - repositoryfiles/status
+  verbs: [get, update, patch]
+- apiGroups: [repository.gitlab.hfl.dev]
+  resources:
   - repositoryfiles/finalizers
+  verbs: [update]
+- apiGroups: [runner.gitlab.hfl.dev]
+  resources:
+  - runnercontrollerinstancescopes
+  - runnercontrollerrunnerscopes
+  - runnercontrollers
+  - runnercontrollertokens
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [runner.gitlab.hfl.dev]
+  resources:
+  - runnercontrollerinstancescopes/status
+  - runnercontrollerrunnerscopes/status
+  - runnercontrollers/status
+  - runnercontrollertokens/status
+  verbs: [get, update, patch]
+- apiGroups: [runner.gitlab.hfl.dev]
+  resources:
+  - runnercontrollerinstancescopes/finalizers
+  - runnercontrollerrunnerscopes/finalizers
   - runnercontrollers/finalizers
   - runnercontrollertokens/finalizers
+  verbs: [update]
+- apiGroups: [system.gitlab.hfl.dev]
+  resources:
+  - systemhooks
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [system.gitlab.hfl.dev]
+  resources:
+  - systemhooks/status
+  verbs: [get, update, patch]
+- apiGroups: [system.gitlab.hfl.dev]
+  resources:
+  - systemhooks/finalizers
+  verbs: [update]
+- apiGroups: [tag.gitlab.hfl.dev]
+  resources:
+  - tagprotections
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [tag.gitlab.hfl.dev]
+  resources:
+  - tagprotections/status
+  verbs: [get, update, patch]
+- apiGroups: [tag.gitlab.hfl.dev]
+  resources:
   - tagprotections/finalizers
+  verbs: [update]
+- apiGroups: [topic.gitlab.hfl.dev]
+  resources:
+  - topics
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [topic.gitlab.hfl.dev]
+  resources:
+  - topics/status
+  verbs: [get, update, patch]
+- apiGroups: [topic.gitlab.hfl.dev]
+  resources:
   - topics/finalizers
+  verbs: [update]
+- apiGroups: [user.gitlab.hfl.dev]
+  resources:
+  - useravatars
+  - usercustomattributes
+  - usergpgkeys
+  - useridentities
+  - userimpersonationtokens
+  - userrunners
+  - users
+  - usersavedreplies
+  - usersshkeys
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [user.gitlab.hfl.dev]
+  resources:
+  - useravatars/status
+  - usercustomattributes/status
+  - usergpgkeys/status
+  - useridentities/status
+  - userimpersonationtokens/status
+  - userrunners/status
+  - users/status
+  - usersavedreplies/status
+  - usersshkeys/status
+  verbs: [get, update, patch]
+- apiGroups: [user.gitlab.hfl.dev]
+  resources:
+  - useravatars/finalizers
   - usercustomattributes/finalizers
+  - usergpgkeys/finalizers
+  - useridentities/finalizers
   - userimpersonationtokens/finalizers
+  - userrunners/finalizers
   - users/finalizers
-  verbs:
-  - update
-- apiGroups: [group.gitlab.hfl.dev]
-  resources: [groupapplications]
-  verbs: [get, list, watch, update, patch]
-- apiGroups: [group.gitlab.hfl.dev]
-  resources: [groupapplications/status]
-  verbs: [get, update, patch]
-- apiGroups: [group.gitlab.hfl.dev]
-  resources: [groupapplications/finalizers]
+  - usersavedreplies/finalizers
+  - usersshkeys/finalizers
   verbs: [update]
-- apiGroups: [project.gitlab.hfl.dev]
-  resources: [projectintegrationpackagists]
+- apiGroups: [value.gitlab.hfl.dev]
+  resources:
+  - groupvaluestreamanalyticses
+  - projectvaluestreamanalyticses
   verbs: [get, list, watch, update, patch]
-- apiGroups: [project.gitlab.hfl.dev]
-  resources: [projectintegrationpackagists/status]
+- apiGroups: [value.gitlab.hfl.dev]
+  resources:
+  - groupvaluestreamanalyticses/status
+  - projectvaluestreamanalyticses/status
   verbs: [get, update, patch]
-- apiGroups: [project.gitlab.hfl.dev]
-  resources: [projectintegrationpackagists/finalizers]
+- apiGroups: [value.gitlab.hfl.dev]
+  resources:
+  - groupvaluestreamanalyticses/finalizers
+  - projectvaluestreamanalyticses/finalizers
   verbs: [update]
-- apiGroups: [group.gitlab.hfl.dev]
-  resources: [groupsubscriptionbudgetcaps, groupsubscriptionbudgetcapuseroverrides]
-  verbs: [get, list, watch, update, patch]
-- apiGroups: [group.gitlab.hfl.dev]
-  resources: [groupsubscriptionbudgetcaps/status, groupsubscriptionbudgetcapuseroverrides/status]
-  verbs: [get, update, patch]
-- apiGroups: [group.gitlab.hfl.dev]
-  resources: [groupsubscriptionbudgetcaps/finalizers, groupsubscriptionbudgetcapuseroverrides/finalizers]
-  verbs: [update]
-- apiGroups: [instance.gitlab.hfl.dev]
-  resources: [instancesubscriptionbudgetcaps, instancesubscriptionbudgetcapuseroverrides]
-  verbs: [get, list, watch, update, patch]
-- apiGroups: [instance.gitlab.hfl.dev]
-  resources: [instancesubscriptionbudgetcaps/status, instancesubscriptionbudgetcapuseroverrides/status]
-  verbs: [get, update, patch]
-- apiGroups: [instance.gitlab.hfl.dev]
-  resources: [instancesubscriptionbudgetcaps/finalizers, instancesubscriptionbudgetcapuseroverrides/finalizers]
-  verbs: [update]
-- apiGroups: [group.gitlab.hfl.dev]
-  resources: [securityattributecategories]
-  verbs: [get, list, watch, update, patch]
-- apiGroups: [group.gitlab.hfl.dev]
-  resources: [securityattributecategories/status]
-  verbs: [get, update, patch]
-- apiGroups: [group.gitlab.hfl.dev]
-  resources: [securityattributecategories/finalizers]
-  verbs: [update]
-- apiGroups: [project.gitlab.hfl.dev]
-  resources: [projectworkitemsavedviews]
-  verbs: [get, list, watch, update, patch]
-- apiGroups: [project.gitlab.hfl.dev]
-  resources: [projectworkitemsavedviews/status]
-  verbs: [get, update, patch]
-- apiGroups: [project.gitlab.hfl.dev]
-  resources: [projectworkitemsavedviews/finalizers]
-  verbs: [update]
+# END generated: kinds
 - apiGroups:
   - core.gitlab.hfl.dev
   resources:
