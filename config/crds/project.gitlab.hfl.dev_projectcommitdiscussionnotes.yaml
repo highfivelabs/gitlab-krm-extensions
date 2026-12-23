@@ -59,7 +59,7 @@ spec:
               body:
                 nullable: true
                 type: string
-                description: "The reply. Write it without a trailing newline (|- in YAML): GitLab strips trailing whitespace, and a body that ends in one is sent again at every sync. No quick actions (lines starting with /): GitLab runs them and takes them out, so they run again at every sync."
+                description: "Write it without a trailing newline (|- in YAML): GitLab strips trailing whitespace, and a body that ends in one is sent again at every sync. No quick actions (lines starting with /): GitLab runs them and takes them out, so they run again at every sync."
               created_at:
                 nullable: true
                 type: string

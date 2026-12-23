@@ -417,22 +417,25 @@ describe:
     spec.namespaceID: The namespace, by ID or full path. Deleting this object leaves the values as they are.
     spec.shared_runners_minutes_limit: Set it here or on the Group or User, not on both.
     spec.extra_shared_runners_minutes_limit: Set it here or on the Group or User, not on both.
+  ProjectMergeRequestNote:
+    spec.body: &noteBody "Write it without a trailing newline (|- in YAML): GitLab strips trailing whitespace, and a body that ends in one is sent again at every sync. No quick actions (lines starting with /): GitLab runs them and takes them out, so they run again at every sync."
   ProjectIssueNote:
+    spec.body: *noteBody
     spec.noteableID: The issue's number in the project (its IID).
   GroupEpicNote:
-    spec.body: "Write it without a trailing newline (|- in YAML): GitLab strips trailing whitespace, and a body that ends in one is sent again at every sync. No quick actions (lines starting with /): GitLab runs them and takes them out, so they run again at every sync."
+    spec.body: *noteBody
     spec.groupID: "The group of the epic."
     spec.noteableID: "The epic's ID, not its number in the group (IID): an IID finds no epic or another one."
   ProjectIssueDiscussionNote:
-    spec.body: "The reply. Write it without a trailing newline (|- in YAML): GitLab strips trailing whitespace, and a body that ends in one is sent again at every sync. No quick actions (lines starting with /): GitLab runs them and takes them out, so they run again at every sync."
+    spec.body: *noteBody
     spec.noteableID: "The issue's number in the project (its IID)."
     spec.discussionID: "The thread replied to, which must exist: the id that GitLab lists under the discussions of the issue, merge request or commit."
   ProjectMergeRequestDiscussionNote:
-    spec.body: "The reply. Write it without a trailing newline (|- in YAML): GitLab strips trailing whitespace, and a body that ends in one is sent again at every sync. No quick actions (lines starting with /): GitLab runs them and takes them out, so they run again at every sync."
+    spec.body: *noteBody
     spec.noteableID: "The merge request's number in the project (its IID)."
     spec.discussionID: "The thread replied to, which must exist: the id that GitLab lists under the discussions of the issue, merge request or commit."
   ProjectCommitDiscussionNote:
-    spec.body: "The reply. Write it without a trailing newline (|- in YAML): GitLab strips trailing whitespace, and a body that ends in one is sent again at every sync. No quick actions (lines starting with /): GitLab runs them and takes them out, so they run again at every sync."
+    spec.body: *noteBody
     spec.noteableID: "The commit's SHA."
     spec.discussionID: "The thread replied to, which must exist: the id that GitLab lists under the discussions of the issue, merge request or commit."
   ProjectSnippetNote:
@@ -445,31 +448,31 @@ describe:
     spec.noteableID: "The vulnerability's ID."
     spec.body: "Write it without a trailing newline or quick actions."
   ProjectIssueAwardEmoji:
-    spec.name: "The emoji's name without colons, as GitLab stores it (thumbsup, not +1). The reaction belongs to the token's user, and GitLab refuses a second one of the same name."
+    spec.name: &emojiName "The emoji's name without colons, as GitLab stores it (thumbsup, not +1). The reaction belongs to the token's user, and GitLab refuses a second one of the same name."
     spec.issueIid: "The issue's number in the project (its IID)."
   ProjectMergeRequestAwardEmoji:
-    spec.name: "The emoji's name without colons, as GitLab stores it (thumbsup, not +1). The reaction belongs to the token's user, and GitLab refuses a second one of the same name."
+    spec.name: *emojiName
     spec.mergeRequestIid: "The merge request's number in the project (its IID)."
   GroupEpicAwardEmoji:
-    spec.name: "The emoji's name without colons, as GitLab stores it (thumbsup, not +1). The reaction belongs to the token's user, and GitLab refuses a second one of the same name."
+    spec.name: *emojiName
     spec.epicIid: "The epic's number in the group (its IID)."
   ProjectSnippetAwardEmoji:
-    spec.name: "The emoji's name without colons, as GitLab stores it (thumbsup, not +1). The reaction belongs to the token's user, and GitLab refuses a second one of the same name."
+    spec.name: *emojiName
     spec.snippetID: "The snippet's ID (status.id of a ProjectSnippet)."
   GroupEpicNoteAwardEmoji:
-    spec.name: "The emoji's name without colons, as GitLab stores it (thumbsup, not +1). The reaction belongs to the token's user, and GitLab refuses a second one of the same name."
+    spec.name: *emojiName
     spec.noteID: "The comment's ID (status.id of a GroupEpicNote)."
   ProjectIssueNoteAwardEmoji:
-    spec.name: "The emoji's name without colons, as GitLab stores it (thumbsup, not +1). The reaction belongs to the token's user, and GitLab refuses a second one of the same name."
+    spec.name: *emojiName
     spec.noteID: "The comment's ID (status.id of a ProjectIssueNote)."
   ProjectMergeRequestNoteAwardEmoji:
-    spec.name: "The emoji's name without colons, as GitLab stores it (thumbsup, not +1). The reaction belongs to the token's user, and GitLab refuses a second one of the same name."
+    spec.name: *emojiName
     spec.noteID: "The comment's ID (status.id of a ProjectMergeRequestNote)."
   ProjectSnippetNoteAwardEmoji:
-    spec.name: "The emoji's name without colons, as GitLab stores it (thumbsup, not +1). The reaction belongs to the token's user, and GitLab refuses a second one of the same name."
+    spec.name: *emojiName
     spec.noteID: "The comment's ID (status.id of a ProjectSnippetNote)."
   GroupEpicDiscussionNote:
-    spec.body: "The reply. Write it without a trailing newline (|- in YAML): GitLab strips trailing whitespace, and a body that ends in one is sent again at every sync. No quick actions (lines starting with /): GitLab runs them and takes them out, so they run again at every sync."
+    spec.body: *noteBody
     spec.noteableID: "The epic's ID, not its number in the group (IID)."
     spec.discussionID: "The thread replied to, which must exist: the id that GitLab lists under the epic's discussions."
   ProjectSnippetDiscussionNote:
