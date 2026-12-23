@@ -827,6 +827,9 @@ kinds:
 - kind: ProjectPushRules
   skip: "GitLab Premium (push rules); CE answers 404. KLIVE3: runs with the self-managed Ultimate trial license"
 
+- kind: GroupPushRules
+  skip: "GitLab Premium (push rules); CE answers 404. KLIVE3: runs with the self-managed Ultimate trial license"
+
 - kind: ProjectPullMirror
   skip: "GitLab Premium (pull mirroring); CE answers 404. KLIVE3: runs with the self-managed Ultimate trial license"
 

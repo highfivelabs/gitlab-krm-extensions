@@ -18,21 +18,21 @@
       "body": "{\"name\":\"{{name}}\"}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"assignee\":{},\"group\":{},\"hide_backlog_list\":false,\"hide_closed_list\":false,\"id\":270000039,\"labels\":[],\"lists\":[],\"milestone\":{},\"name\":\"{{name}}\",\"project\":{},\"weight\":0}\n"
+      "response": "{\"assignee\":{},\"group\":{},\"id\":270000039,\"labels\":[],\"lists\":[],\"milestone\":{},\"name\":\"{{name}}\",\"project\":{}}\n"
     },
     {
       "method": "GET",
       "path": "/projects/280000002/boards/270000039",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"assignee\":{},\"group\":{},\"hide_backlog_list\":false,\"hide_closed_list\":false,\"id\":270000039,\"labels\":[],\"lists\":[],\"milestone\":{},\"name\":\"{{name}}\",\"project\":{},\"weight\":0}\n"
+      "response": "{\"assignee\":{},\"group\":{},\"id\":270000039,\"labels\":[],\"lists\":[],\"milestone\":{},\"name\":\"{{name}}\",\"project\":{}}\n"
     },
     {
       "method": "GET",
       "path": "/projects/280000002/boards/270000039",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"assignee\":{},\"group\":{},\"hide_backlog_list\":false,\"hide_closed_list\":false,\"id\":270000039,\"labels\":[],\"lists\":[],\"milestone\":{},\"name\":\"{{name}}\",\"project\":{},\"weight\":0}\n"
+      "response": "{\"assignee\":{},\"group\":{},\"id\":270000039,\"labels\":[],\"lists\":[],\"milestone\":{},\"name\":\"{{name}}\",\"project\":{}}\n"
     },
     {
       "method": "PUT",
@@ -40,14 +40,14 @@
       "body": "{\"name\":\"{{name}}-2\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"assignee\":{},\"group\":{},\"hide_backlog_list\":false,\"hide_closed_list\":false,\"id\":270000039,\"labels\":[],\"lists\":[],\"milestone\":{},\"name\":\"{{name}}-2\",\"project\":{},\"weight\":0}\n"
+      "response": "{\"assignee\":{},\"group\":{},\"id\":270000039,\"labels\":[],\"lists\":[],\"milestone\":{},\"name\":\"{{name}}-2\",\"project\":{}}\n"
     },
     {
       "method": "GET",
       "path": "/projects/280000002/boards/270000039",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"assignee\":{},\"group\":{},\"hide_backlog_list\":false,\"hide_closed_list\":false,\"id\":270000039,\"labels\":[],\"lists\":[],\"milestone\":{},\"name\":\"{{name}}-2\",\"project\":{},\"weight\":0}\n"
+      "response": "{\"assignee\":{},\"group\":{},\"id\":270000039,\"labels\":[],\"lists\":[],\"milestone\":{},\"name\":\"{{name}}-2\",\"project\":{}}\n"
     },
     {
       "method": "PUT",
@@ -55,14 +55,14 @@
       "body": "{\"name\":\"{{name}}-drift\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"assignee\":{},\"group\":{},\"hide_backlog_list\":false,\"hide_closed_list\":false,\"id\":270000039,\"labels\":[],\"lists\":[],\"milestone\":{},\"name\":\"{{name}}-drift\",\"project\":{},\"weight\":0}\n"
+      "response": "{\"assignee\":{},\"group\":{},\"id\":270000039,\"labels\":[],\"lists\":[],\"milestone\":{},\"name\":\"{{name}}-drift\",\"project\":{}}\n"
     },
     {
       "method": "GET",
       "path": "/projects/280000002/boards/270000039",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"assignee\":{},\"group\":{},\"hide_backlog_list\":false,\"hide_closed_list\":false,\"id\":270000039,\"labels\":[],\"lists\":[],\"milestone\":{},\"name\":\"{{name}}-drift\",\"project\":{},\"weight\":0}\n"
+      "response": "{\"assignee\":{},\"group\":{},\"id\":270000039,\"labels\":[],\"lists\":[],\"milestone\":{},\"name\":\"{{name}}-drift\",\"project\":{}}\n"
     },
     {
       "method": "PUT",
@@ -70,14 +70,14 @@
       "body": "{\"name\":\"{{name}}-2\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"assignee\":{},\"group\":{},\"hide_backlog_list\":false,\"hide_closed_list\":false,\"id\":270000039,\"labels\":[],\"lists\":[],\"milestone\":{},\"name\":\"{{name}}-2\",\"project\":{},\"weight\":0}\n"
+      "response": "{\"assignee\":{},\"group\":{},\"id\":270000039,\"labels\":[],\"lists\":[],\"milestone\":{},\"name\":\"{{name}}-2\",\"project\":{}}\n"
     },
     {
       "method": "GET",
       "path": "/projects/280000002/boards/270000039",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"assignee\":{},\"group\":{},\"hide_backlog_list\":false,\"hide_closed_list\":false,\"id\":270000039,\"labels\":[],\"lists\":[],\"milestone\":{},\"name\":\"{{name}}-2\",\"project\":{},\"weight\":0}\n"
+      "response": "{\"assignee\":{},\"group\":{},\"id\":270000039,\"labels\":[],\"lists\":[],\"milestone\":{},\"name\":\"{{name}}-2\",\"project\":{}}\n"
     },
     {
       "method": "DELETE",

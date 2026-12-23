@@ -26,21 +26,21 @@
       "body": "{\"name\":\"example-name\"}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"assignee\":{},\"group\":{},\"hide_backlog_list\":false,\"hide_closed_list\":false,\"id\":270000050,\"labels\":[],\"lists\":[],\"milestone\":{},\"name\":\"example-name\",\"project\":{},\"weight\":0}\n"
+      "response": "{\"assignee\":{},\"group\":{},\"id\":270000050,\"labels\":[],\"lists\":[],\"milestone\":{},\"name\":\"example-name\",\"project\":{}}\n"
     },
     {
       "method": "GET",
       "path": "/groups/example-id/boards/270000050",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"assignee\":{},\"group\":{},\"hide_backlog_list\":false,\"hide_closed_list\":false,\"id\":270000050,\"labels\":[],\"lists\":[],\"milestone\":{},\"name\":\"example-name\",\"project\":{},\"weight\":0}\n"
+      "response": "{\"assignee\":{},\"group\":{},\"id\":270000050,\"labels\":[],\"lists\":[],\"milestone\":{},\"name\":\"example-name\",\"project\":{}}\n"
     },
     {
       "method": "GET",
       "path": "/groups/example-id/boards/270000050",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"assignee\":{},\"group\":{},\"hide_backlog_list\":false,\"hide_closed_list\":false,\"id\":270000050,\"labels\":[],\"lists\":[],\"milestone\":{},\"name\":\"example-name\",\"project\":{},\"weight\":0}\n"
+      "response": "{\"assignee\":{},\"group\":{},\"id\":270000050,\"labels\":[],\"lists\":[],\"milestone\":{},\"name\":\"example-name\",\"project\":{}}\n"
     },
     {
       "method": "PUT",
@@ -48,14 +48,14 @@
       "body": "{\"name\":\"changed-name\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"assignee\":{},\"group\":{},\"hide_backlog_list\":false,\"hide_closed_list\":false,\"id\":270000050,\"labels\":[],\"lists\":[],\"milestone\":{},\"name\":\"changed-name\",\"project\":{},\"weight\":0}\n"
+      "response": "{\"assignee\":{},\"group\":{},\"id\":270000050,\"labels\":[],\"lists\":[],\"milestone\":{},\"name\":\"changed-name\",\"project\":{}}\n"
     },
     {
       "method": "GET",
       "path": "/groups/example-id/boards/270000050",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"assignee\":{},\"group\":{},\"hide_backlog_list\":false,\"hide_closed_list\":false,\"id\":270000050,\"labels\":[],\"lists\":[],\"milestone\":{},\"name\":\"changed-name\",\"project\":{},\"weight\":0}\n"
+      "response": "{\"assignee\":{},\"group\":{},\"id\":270000050,\"labels\":[],\"lists\":[],\"milestone\":{},\"name\":\"changed-name\",\"project\":{}}\n"
     },
     {
       "method": "PUT",
@@ -63,14 +63,14 @@
       "body": "{\"name\":\"hfl-live-drift\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"assignee\":{},\"group\":{},\"hide_backlog_list\":false,\"hide_closed_list\":false,\"id\":270000050,\"labels\":[],\"lists\":[],\"milestone\":{},\"name\":\"hfl-live-drift\",\"project\":{},\"weight\":0}\n"
+      "response": "{\"assignee\":{},\"group\":{},\"id\":270000050,\"labels\":[],\"lists\":[],\"milestone\":{},\"name\":\"hfl-live-drift\",\"project\":{}}\n"
     },
     {
       "method": "GET",
       "path": "/groups/example-id/boards/270000050",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"assignee\":{},\"group\":{},\"hide_backlog_list\":false,\"hide_closed_list\":false,\"id\":270000050,\"labels\":[],\"lists\":[],\"milestone\":{},\"name\":\"hfl-live-drift\",\"project\":{},\"weight\":0}\n"
+      "response": "{\"assignee\":{},\"group\":{},\"id\":270000050,\"labels\":[],\"lists\":[],\"milestone\":{},\"name\":\"hfl-live-drift\",\"project\":{}}\n"
     },
     {
       "method": "PUT",
@@ -78,14 +78,14 @@
       "body": "{\"name\":\"changed-name\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"assignee\":{},\"group\":{},\"hide_backlog_list\":false,\"hide_closed_list\":false,\"id\":270000050,\"labels\":[],\"lists\":[],\"milestone\":{},\"name\":\"changed-name\",\"project\":{},\"weight\":0}\n"
+      "response": "{\"assignee\":{},\"group\":{},\"id\":270000050,\"labels\":[],\"lists\":[],\"milestone\":{},\"name\":\"changed-name\",\"project\":{}}\n"
     },
     {
       "method": "GET",
       "path": "/groups/example-id/boards/270000050",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"assignee\":{},\"group\":{},\"hide_backlog_list\":false,\"hide_closed_list\":false,\"id\":270000050,\"labels\":[],\"lists\":[],\"milestone\":{},\"name\":\"changed-name\",\"project\":{},\"weight\":0}\n"
+      "response": "{\"assignee\":{},\"group\":{},\"id\":270000050,\"labels\":[],\"lists\":[],\"milestone\":{},\"name\":\"changed-name\",\"project\":{}}\n"
     },
     {
       "method": "DELETE",

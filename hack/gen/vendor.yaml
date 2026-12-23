@@ -42,6 +42,20 @@ handwritten:
 # Grape takes JSON for every write; the spec describes some only as a form
 # (Project, Group, Topic, User, RepositoryFile, ...: they also accept uploads).
 formBodiesAsJSON: true
+# Items whose update takes fields their create does not (updatefields.py),
+# less the fields in skip.
+updateFields:
+  /groups/{id}:
+    # GroupProjectFileTemplate's field.
+    skip: [file_template_project_id]
+  /projects/{id}:
+    # Pull mirroring is ProjectPullMirror's; GitLab chooses the mirror user.
+    skip: [mirror_user_id, mirror_overwrites_diverged_branches, only_mirror_protected_branches]
+  # A board's labels are written as names and read back as label objects.
+  /groups/{id}/boards/{board_id}:
+    skip: [labels]
+  /projects/{id}/boards/{board_id}:
+    skip: [labels]
 overrides:
   map:
     gitlab_branch_protection: /projects/{id}/protected_branches/{name}
@@ -58,6 +72,9 @@ overrides:
     gitlab_instance_cluster: /admin/clusters/{cluster_id}
     gitlab_project_push_mirror: /projects/{id}/remote_mirrors/{mirror_id}
     gitlab_project_push_rules: /projects/{id}/push_rule
+    # Terraform's group resource also holds the group's push rules, which
+    # have an API of their own.
+    gitlab_group: ["/groups/{id}", "/groups/{id}/push_rule"]
     gitlab_group_issue_board: /groups/{id}/boards/{board_id}
     gitlab_group_application: /groups/{id}/applications/{application_id}
     gitlab_project_issue_board: /projects/{id}/boards/{board_id}
@@ -96,6 +113,7 @@ overrides:
     # from the DeployKey kind's.
     gitlab_deploy_key_enable: /projects/{id}/deploy_keys/{enabled_key_id}
   kindNames:
+    /groups/{id}/push_rule: GroupPushRules
     /projects/{id}/deploy_keys/{enabled_key_id}: DeployKeyEnable
   idFrom:
     # The path takes GitLab's numeric row ID, not the OAuth client ID.
@@ -115,6 +133,10 @@ overrides:
       scopes: splitSpace
     /groups/{id}/applications/{application_id}:
       scopes: splitSpace
+    # Sets of users, in no order.
+    /groups/{id}:
+      unique_project_download_limit_allowlist: unordered
+      unique_project_download_limit_alertlist: unordered
   # GitLab returns this credential only on creation.
   secretOutputs:
     /groups/{id}/applications/{application_id}: [secret]
@@ -136,12 +158,15 @@ overrides:
     /groups/{id}/applications/{application_id}: [redirect_uri, confidential]
   absent:
     /projects/{id}/integrations/packagist: {active: false}
+    # Push rules never set: 200 with null, not a 404.
+    /projects/{id}/push_rule: {id: null}
   multipart:
   - /projects/{id}/secure_files/{secure_file_id}
   creates:
     /projects/{id}/repository/files/{file_path}: /projects/{id}/repository/files/{file_path}
     # POST makes the push rule, PUT changes it.
     /projects/{id}/push_rule: /projects/{id}/push_rule
+    /groups/{id}/push_rule: /groups/{id}/push_rule
     # Certificate-based clusters are added on .../clusters/user (instance:
     # /admin/clusters/add) and read, edited and removed by ID.
     /groups/{id}/clusters/{cluster_id}: /groups/{id}/clusters/user

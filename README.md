@@ -4,12 +4,12 @@ Kubernetes kinds for the GitLab configuration that Terraform's
 `gitlabhq/gitlab` provider manages and GitLab's operators do not. GitLab's official operators install GitLab itself (GitLab Operator) and runners (GitLab Runner Operator); none manages projects, groups or users.
 
 By the numbers: `gitlabhq/gitlab` is the #29 Terraform provider by downloads
-(206,030,762); version 19.5.0 has 142 resources. Operators
-cover 0. This repository adds **141 kinds** standing in for
-**142 more**. Each gap kind is listed below with its Terraform equivalent.
+(206,030,762). Of its version 19.5.0 resources and selected newer ones,
+148 in all, operators cover 0. This repository adds **150 kinds** standing
+in for **148 more**. Each gap kind is listed below with its Terraform equivalent.
 
-**Readiness: 104 of 141 kinds also proven against the real API** (GitLab CE 19.5.5). The
-other 37 are skipped in `live.yaml`, each with its reason: all need GitLab Premium or Ultimate
+**Readiness: 104 of 150 kinds also proven against the real API** (GitLab CE 19.5.5). The
+other 46 are skipped in `live.yaml`, each with its reason: most need GitLab Premium or Ultimate
 (runner controllers included; group LDAP sync also needs an LDAP server, and container scanning a
 container registry). Every kind passes
 create, update, drift repair and delete against a fake built from the same
@@ -114,6 +114,7 @@ and pass `--groups` to the manager.
 | `group.gitlab.hfl.dev/v1alpha1` `GroupMembership` | `gitlab_group_membership` | crud | `GET /groups/{id}/members/{user_id}` |
 | `group.gitlab.hfl.dev/v1alpha1` `GroupProjectFileTemplate` | `gitlab_group_project_file_template` | upsert | `GET /groups/{id}` |
 | `group.gitlab.hfl.dev/v1alpha1` `GroupProtectedEnvironment` | `gitlab_group_protected_environment` | crud | `GET /groups/{id}/protected_environments/{name}` |
+| `group.gitlab.hfl.dev/v1alpha1` `GroupPushRules` | `gitlab_group` (`push_rules`) | upsert | `GET /groups/{id}/push_rule` |
 | `group.gitlab.hfl.dev/v1alpha1` `GroupSamlLink` | `gitlab_group_saml_link` | crud | `GET /groups/{id}/saml_group_links/{saml_group_name}` |
 | `group.gitlab.hfl.dev/v1alpha1` `GroupSavedReply` | `gitlab_group_saved_reply` | crud | GraphQL `GroupSavedReply` |
 | `group.gitlab.hfl.dev/v1alpha1` `GroupSecurityPolicyAttachment` | `gitlab_group_security_policy_attachment` | upsert | GraphQL `GroupSecurityPolicyProject` |
@@ -244,6 +245,19 @@ and pass `--groups` to the manager.
   (`allow_author_approval`, ...), not Terraform's `POST /projects/{id}/approvals`.
   Approval settings read back as `{value, locked}`, so they are written,
   not compared for drift.
+- `Group`, `Project` and the issue boards take some fields only in an
+  update (a project's merge trains and CI settings, a group's allowed IP
+  ranges). The controller makes the object, then sends those fields with
+  one update. A field needs GitLab to answer it on a read, so one the
+  instance's plan does not have is sent again at every sync.
+  `hack/gen/updatefields.py` finds these fields; `vendor.yaml`'s
+  `updateFields` says which are left out and why. A board's labels,
+  milestone and assignee are not covered.
+- `GroupPushRules` and `ProjectPushRules` need GitLab Premium. GitLab reads
+  three switches back as null when they are off (`commit_committer_check`,
+  `reject_unsigned_commits`, `reject_non_dco_commits`): leave them out to
+  keep them off, since `false` never compares equal and is sent again at
+  every sync.
 - `UserSshkey` and `UserGpgkey` are the token owner's keys (`/user/...`);
   Terraform's `user_id` form for other users (admin) is not covered.
 - Settings kinds (`ProjectPullMirror`, `ProjectPagesSettings`, notification

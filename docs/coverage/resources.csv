@@ -10,7 +10,7 @@ application,/application/settings,settings,gitlab_application_settings,,Applicat
 broadcast_messages,/broadcast_messages/{id},crud,,,
 geo_nodes,/geo_nodes/{id},crud,,,
 geo_sites,/geo_sites/{id},crud,,,
-groups,/groups/{id},crud,gitlab_group,,Group;GroupProjectFileTemplate;GroupShareGroup
+groups,/groups/{id},crud,gitlab_group,,Group;GroupProjectFileTemplate;GroupPushRules;GroupShareGroup
 groups,/groups/{id}/-/debian_distributions/{codename},crud,,,
 groups,/groups/{id}/access_tokens/{token_id},crud,gitlab_group_access_token,,GroupAccessToken
 groups,/groups/{id}/applications/{application_id},crud,gitlab_group_application,,GroupApplication
@@ -38,6 +38,7 @@ groups,/groups/{id}/milestones/{milestone_id},crud,,,
 groups,/groups/{id}/notification_settings,settings,,,
 groups,/groups/{id}/protected_branches/{name},crud,gitlab_group_branch_protection,,GroupBranchProtection
 groups,/groups/{id}/protected_environments/{name},crud,gitlab_group_protected_environment,,GroupProtectedEnvironment
+groups,/groups/{id}/push_rule,upsert,gitlab_group,,Group;GroupPushRules
 groups,/groups/{id}/saml_group_links/{saml_group_name},crud,gitlab_group_saml_link,,GroupSamlLink
 groups,/groups/{id}/service_accounts/{user_id},crud,gitlab_group_service_account,,GroupServiceAccount
 groups,/groups/{id}/service_accounts/{user_id}/personal_access_tokens/{token_id},crud,gitlab_group_service_account_access_token,,GroupServiceAccountAccessToken

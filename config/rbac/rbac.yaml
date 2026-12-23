@@ -146,6 +146,7 @@ rules:
   - groupmemberships
   - groupprojectfiletemplates
   - groupprotectedenvironments
+  - grouppushruleses
   - groups
   - groupsamllinks
   - groupsavedreplies
@@ -183,6 +184,7 @@ rules:
   - groupmemberships/status
   - groupprojectfiletemplates/status
   - groupprotectedenvironments/status
+  - grouppushruleses/status
   - groups/status
   - groupsamllinks/status
   - groupsavedreplies/status
@@ -220,6 +222,7 @@ rules:
   - groupmemberships/finalizers
   - groupprojectfiletemplates/finalizers
   - groupprotectedenvironments/finalizers
+  - grouppushruleses/finalizers
   - groups/finalizers
   - groupsamllinks/finalizers
   - groupsavedreplies/finalizers
