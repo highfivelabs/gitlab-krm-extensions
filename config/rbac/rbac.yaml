@@ -257,10 +257,13 @@ rules:
   - instancecompliancepolicysettingses
   - instancegeosites
   - instancelicenses
+  - instancenamespacequotas
   - instanceplanlimitses
   - instanceserviceaccounts
+  - instancesidekiqconcurrencylimits
   - instancesubscriptionbudgetcaps
   - instancesubscriptionbudgetcapuseroverrides
+  - instanceusergpgkeys
   - instancevariables
   verbs: [get, list, watch, update, patch]
 - apiGroups: [instance.gitlab.hfl.dev]
@@ -270,10 +273,13 @@ rules:
   - instancecompliancepolicysettingses/status
   - instancegeosites/status
   - instancelicenses/status
+  - instancenamespacequotas/status
   - instanceplanlimitses/status
   - instanceserviceaccounts/status
+  - instancesidekiqconcurrencylimits/status
   - instancesubscriptionbudgetcaps/status
   - instancesubscriptionbudgetcapuseroverrides/status
+  - instanceusergpgkeys/status
   - instancevariables/status
   verbs: [get, update, patch]
 - apiGroups: [instance.gitlab.hfl.dev]
@@ -283,10 +289,13 @@ rules:
   - instancecompliancepolicysettingses/finalizers
   - instancegeosites/finalizers
   - instancelicenses/finalizers
+  - instancenamespacequotas/finalizers
   - instanceplanlimitses/finalizers
   - instanceserviceaccounts/finalizers
+  - instancesidekiqconcurrencylimits/finalizers
   - instancesubscriptionbudgetcaps/finalizers
   - instancesubscriptionbudgetcapuseroverrides/finalizers
+  - instanceusergpgkeys/finalizers
   - instancevariables/finalizers
   verbs: [update]
 - apiGroups: [integration.gitlab.hfl.dev]
@@ -400,6 +409,7 @@ rules:
   - projectissueboardlists
   - projectissueboards
   - projectissuelinks
+  - projectissuenotes
   - projectissues
   - projectjobtokengrouppolicieses
   - projectjobtokenprojectpolicieses
@@ -408,7 +418,10 @@ rules:
   - projectlevelmrapprovalses
   - projectlevelnotificationses
   - projectmemberships
+  - projectmergerequestapprovalrules
+  - projectmergerequestblocks
   - projectmergerequestnotes
+  - projectmergerequests
   - projectmilestones
   - projectpackagedependencyproxies
   - projectpackageprotectionrules
@@ -428,6 +441,7 @@ rules:
   - projectserviceaccountaccesstokens
   - projectserviceaccounts
   - projectsharegroups
+  - projectsnippets
   - projecttags
   - projecttargetbranchrules
   - projectvariables
@@ -479,6 +493,7 @@ rules:
   - projectissueboardlists/status
   - projectissueboards/status
   - projectissuelinks/status
+  - projectissuenotes/status
   - projectissues/status
   - projectjobtokengrouppolicieses/status
   - projectjobtokenprojectpolicieses/status
@@ -487,7 +502,10 @@ rules:
   - projectlevelmrapprovalses/status
   - projectlevelnotificationses/status
   - projectmemberships/status
+  - projectmergerequestapprovalrules/status
+  - projectmergerequestblocks/status
   - projectmergerequestnotes/status
+  - projectmergerequests/status
   - projectmilestones/status
   - projectpackagedependencyproxies/status
   - projectpackageprotectionrules/status
@@ -507,6 +525,7 @@ rules:
   - projectserviceaccountaccesstokens/status
   - projectserviceaccounts/status
   - projectsharegroups/status
+  - projectsnippets/status
   - projecttags/status
   - projecttargetbranchrules/status
   - projectvariables/status
@@ -558,6 +577,7 @@ rules:
   - projectissueboardlists/finalizers
   - projectissueboards/finalizers
   - projectissuelinks/finalizers
+  - projectissuenotes/finalizers
   - projectissues/finalizers
   - projectjobtokengrouppolicieses/finalizers
   - projectjobtokenprojectpolicieses/finalizers
@@ -566,7 +586,10 @@ rules:
   - projectlevelmrapprovalses/finalizers
   - projectlevelnotificationses/finalizers
   - projectmemberships/finalizers
+  - projectmergerequestapprovalrules/finalizers
+  - projectmergerequestblocks/finalizers
   - projectmergerequestnotes/finalizers
+  - projectmergerequests/finalizers
   - projectmilestones/finalizers
   - projectpackagedependencyproxies/finalizers
   - projectpackageprotectionrules/finalizers
@@ -586,6 +609,7 @@ rules:
   - projectserviceaccountaccesstokens/finalizers
   - projectserviceaccounts/finalizers
   - projectsharegroups/finalizers
+  - projectsnippets/finalizers
   - projecttags/finalizers
   - projecttargetbranchrules/finalizers
   - projectvariables/finalizers
@@ -680,37 +704,49 @@ rules:
   resources:
   - useravatars
   - usercustomattributes
+  - useremails
   - usergpgkeys
   - useridentities
   - userimpersonationtokens
+  - userpreferenceses
   - userrunners
   - users
   - usersavedreplies
+  - usersnippets
   - usersshkeys
+  - userstatuses
   verbs: [get, list, watch, update, patch]
 - apiGroups: [user.gitlab.hfl.dev]
   resources:
   - useravatars/status
   - usercustomattributes/status
+  - useremails/status
   - usergpgkeys/status
   - useridentities/status
   - userimpersonationtokens/status
+  - userpreferenceses/status
   - userrunners/status
   - users/status
   - usersavedreplies/status
+  - usersnippets/status
   - usersshkeys/status
+  - userstatuses/status
   verbs: [get, update, patch]
 - apiGroups: [user.gitlab.hfl.dev]
   resources:
   - useravatars/finalizers
   - usercustomattributes/finalizers
+  - useremails/finalizers
   - usergpgkeys/finalizers
   - useridentities/finalizers
   - userimpersonationtokens/finalizers
+  - userpreferenceses/finalizers
   - userrunners/finalizers
   - users/finalizers
   - usersavedreplies/finalizers
+  - usersnippets/finalizers
   - usersshkeys/finalizers
+  - userstatuses/finalizers
   verbs: [update]
 - apiGroups: [value.gitlab.hfl.dev]
   resources:

@@ -5245,6 +5245,48 @@ kinds:
     starts_at: '2018-01-27'
     user_limit: 200
   readiness: fake
+- kind: InstanceNamespaceQuota
+  group: instance.gitlab.hfl.dev
+  version: v1alpha1
+  plural: instancenamespacequotas
+  shape: settings
+  read:
+    method: GET
+    path: /namespaces/{id}
+  update:
+    method: PUT
+    path: /namespaces/{id}
+  params:
+  - name: id
+    field: namespaceID
+  writeOnly:
+  - gitlab_subscription_attributes
+  terraform: []
+  sample:
+    namespaceID: example-id
+    shared_runners_minutes_limit: 400
+    additional_purchased_storage_ends_on: example-additional-purchased-storage-ends-on
+  serverFields:
+    avatar_url: https://example.com/avatar/12345
+    billable_members_count: 2
+    ci_minutes_usage: {}
+    end_date: '2022-06-18'
+    full_path: group/my_project
+    kind: project
+    max_seats_used: 100
+    max_seats_used_changed_at: '2025-05-15T12:00:02.000Z'
+    members_count_with_descendants: 5
+    name: project
+    parent_id: 1
+    path: my_project
+    plan: default
+    projects_count: 123
+    root_repository_size: 123
+    seats_in_use: 5
+    trial: true
+    trial_ends_on: '2022-06-18'
+    web_url: https://example.com/group/my_project
+  readiness: fake
 - kind: InstancePlanLimits
   group: instance.gitlab.hfl.dev
   version: v1alpha1
@@ -5266,6 +5308,72 @@ kinds:
     ci_active_jobs: 500
   serverFields:
     limits_history: {}
+  readiness: fake
+- kind: InstanceSidekiqConcurrencyLimit
+  group: instance.gitlab.hfl.dev
+  version: v1alpha1
+  plural: instancesidekiqconcurrencylimits
+  shape: upsert
+  read:
+    method: GET
+    path: /admin/sidekiq/concurrency_limits/{worker_class}
+    absent:
+      override_limit: null
+  update:
+    method: PUT
+    path: /admin/sidekiq/concurrency_limits/{worker_class}
+  delete:
+    method: DELETE
+    path: /admin/sidekiq/concurrency_limits/{worker_class}
+  params:
+  - name: worker_class
+    field: workerClass
+  writeOnly:
+  - limit
+  - ttl
+  terraform: []
+  sample:
+    workerClass: example-worker-class
+    limit: 10
+  serverFields:
+    adaptive_limit: 5
+    class_limit: 10
+    default_limit_requires_shard_context: false
+    deferred_jobs: 1000
+    disabled_for_worker: false
+    effective_limit: 20
+    middleware_enabled: true
+    override_limit: 20
+    override_ttl: 1800
+    running_jobs: 8
+    worker_class: AuthorizedProjectsWorker
+  readiness: fake
+- kind: InstanceUserGpgkey
+  group: instance.gitlab.hfl.dev
+  version: v1alpha1
+  plural: instanceusergpgkeys
+  shape: crud
+  create:
+    method: POST
+    path: /users/{id}/gpg_keys
+  read:
+    method: GET
+    path: /users/{id}/gpg_keys/{key_id}
+  delete:
+    method: DELETE
+    path: /users/{id}/gpg_keys/{key_id}
+  params:
+  - name: id
+    field: userID
+  id:
+    param: key_id
+    from: id
+  terraform: []
+  sample:
+    userID: example-id
+    key: example-key
+  serverFields:
+    created_at: '2017-09-05T09:17:46.264Z'
   readiness: fake
 - kind: ProjectAlias
   group: project.gitlab.hfl.dev
@@ -5431,6 +5539,246 @@ kinds:
     milestone: {}
     status: {}
   readiness: fake
+- kind: ProjectIssueNote
+  group: project.gitlab.hfl.dev
+  version: v1alpha1
+  plural: projectissuenotes
+  shape: crud
+  create:
+    method: POST
+    path: /projects/{id}/issues/{noteable_id}/notes
+  read:
+    method: GET
+    path: /projects/{id}/issues/{noteable_id}/notes/{note_id}
+  update:
+    method: PUT
+    path: /projects/{id}/issues/{noteable_id}/notes/{note_id}
+  delete:
+    method: DELETE
+    path: /projects/{id}/issues/{noteable_id}/notes/{note_id}
+  params:
+  - name: id
+    field: projectID
+  - name: noteable_id
+    field: noteableID
+  id:
+    param: note_id
+    from: id
+  writeOnly:
+  - created_at
+  - merge_request_diff_head_sha
+  createOnly:
+  - created_at
+  - internal
+  - merge_request_diff_head_sha
+  terraform: []
+  sample:
+    projectID: example-id
+    noteableID: example-noteable-id
+    body: Tracked in the runbook.
+  serverFields:
+    author: {}
+    commands_changes: {}
+    commit_id: 7b09ce7e6f80347baf0316c8c94cdba9a0a7e91d
+    imported: false
+    imported_from: github
+    noteable_id: 1
+    noteable_iid: 1
+    noteable_type: Issue
+    position: {}
+    project_id: 1
+    resolvable: false
+    resolved: false
+    resolved_at: '2022-01-31T15:10:44.988Z'
+    resolved_by: {}
+    suggestions: []
+    system: false
+    type: DiscussionNote
+    updated_at: '2022-01-31T15:10:44.988Z'
+  readiness: fake
+- kind: ProjectMergeRequest
+  group: project.gitlab.hfl.dev
+  version: v1alpha1
+  plural: projectmergerequests
+  shape: crud
+  create:
+    method: POST
+    path: /projects/{id}/merge_requests
+  read:
+    method: GET
+    path: /projects/{id}/merge_requests/{merge_request_iid}
+  update:
+    method: PUT
+    path: /projects/{id}/merge_requests/{merge_request_iid}
+  delete:
+    method: DELETE
+    path: /projects/{id}/merge_requests/{merge_request_iid}
+  params:
+  - name: id
+    field: projectID
+  id:
+    param: merge_request_iid
+    from: iid
+  writeOnly:
+  - add_labels
+  - approvals_before_merge
+  - assignee_id
+  - assignee_ids
+  - milestone
+  - milestone_id
+  - remove_labels
+  - remove_source_branch
+  - reviewer_ids
+  protect: Deleting the merge request removes it with its discussion and review history.
+  createOnly:
+  - source_branch
+  - target_project_id
+  compare:
+    labels: unordered
+  terraform: []
+  sample:
+    projectID: example-id
+    title: example-title
+    source_branch: example-source-branch
+    target_branch: example-target-branch
+  serverFields:
+    assignee: {}
+    assignees: []
+    author: {}
+    blocking_discussions_resolved: true
+    changes_count: '1'
+    closed_at: '2022-01-31T15:10:45.080Z'
+    closed_by: {}
+    created_at: '2022-08-17T12:46:35.053Z'
+    description_html: example-description-html
+    detailed_merge_status: mergeable
+    diff_refs: {}
+    discussion_locked: true
+    diverged_commits_count: 0
+    downvotes: 1
+    draft: true
+    first_contribution: true
+    first_deployed_to_production_at: '2022-01-31T15:10:45.080Z'
+    force_remove_source_branch: true
+    has_conflicts: true
+    head_pipeline: {}
+    id: 84
+    imported: true
+    imported_from: bitbucket
+    latest_build_finished_at: '2022-01-31T15:10:45.080Z'
+    latest_build_started_at: '2022-01-31T15:10:45.080Z'
+    merge_commit_sha: 1234abcd
+    merge_error: Merge error
+    merge_status: unchecked
+    merge_user: {}
+    merge_when_pipeline_succeeds: true
+    merged_at: '2022-01-31T15:10:45.080Z'
+    merged_by: {}
+    pipeline: {}
+    prepared_at: '2022-01-31T15:10:45.080Z'
+    project_id: 4
+    rebase_in_progress: true
+    reference: "!1"
+    references: {}
+    reviewers: []
+    sha: 1234abcd
+    should_remove_source_branch: true
+    source_project_id: 1
+    squash_commit_sha: 1234abcd
+    squash_on_merge: true
+    state: closed
+    subscribed: true
+    task_completion_status: {}
+    time_stats: {}
+    title_html: example-title-html
+    updated_at: '2022-11-14T17:22:01.470Z'
+    upvotes: 1
+    user: {}
+    user_notes_count: 1
+    web_url: https://gitlab.example.com/my-group/my-project/-/merge_requests/1
+    work_in_progress: true
+  readiness: fake
+- kind: ProjectMergeRequestApprovalRule
+  group: project.gitlab.hfl.dev
+  version: v1alpha1
+  plural: projectmergerequestapprovalrules
+  shape: crud
+  create:
+    method: POST
+    path: /projects/{id}/merge_requests/{merge_request_iid}/approval_rules
+  read:
+    method: GET
+    path: /projects/{id}/merge_requests/{merge_request_iid}/approval_rules/{approval_rule_id}
+  update:
+    method: PUT
+    path: /projects/{id}/merge_requests/{merge_request_iid}/approval_rules/{approval_rule_id}
+  delete:
+    method: DELETE
+    path: /projects/{id}/merge_requests/{merge_request_iid}/approval_rules/{approval_rule_id}
+  params:
+  - name: id
+    field: projectID
+  - name: merge_request_iid
+    field: mergeRequestIid
+  id:
+    param: approval_rule_id
+    from: id
+  writeOnly:
+  - approval_project_rule_id
+  - group_ids
+  - user_ids
+  - usernames
+  createOnly:
+  - approval_project_rule_id
+  terraform: []
+  sample:
+    projectID: example-id
+    mergeRequestIid: example-merge-request-iid
+    name: example-name
+    approvals_required: 1
+  serverFields:
+    contains_hidden_groups: true
+    eligible_approvers: []
+    groups: []
+    overridden: true
+    report_type: example-report-type
+    rule_type: regular
+    section: Backend
+    source_rule: {}
+    users: []
+  readiness: fake
+- kind: ProjectMergeRequestBlock
+  group: project.gitlab.hfl.dev
+  version: v1alpha1
+  plural: projectmergerequestblocks
+  shape: crud
+  create:
+    method: POST
+    path: /projects/{id}/merge_requests/{merge_request_iid}/blocks
+  read:
+    method: GET
+    path: /projects/{id}/merge_requests/{merge_request_iid}/blocks/{block_id}
+  delete:
+    method: DELETE
+    path: /projects/{id}/merge_requests/{merge_request_iid}/blocks/{block_id}
+  params:
+  - name: id
+    field: projectID
+  - name: merge_request_iid
+    field: mergeRequestIid
+  id:
+    param: block_id
+    from: id
+  writeOnly:
+  - blocking_merge_request_id
+  - blocking_merge_request_iid
+  - blocking_project_id
+  compareReturnedOnly: true
+  terraform: []
+  sample:
+    projectID: example-id
+    mergeRequestIid: example-merge-request-iid
+  readiness: fake
 - kind: ProjectResourceGroup
   group: project.gitlab.hfl.dev
   version: v1alpha1
@@ -5455,6 +5803,160 @@ kinds:
   serverFields:
     created_at: '2021-09-01T08:04:59.650Z'
     updated_at: '2021-09-01T08:04:59.650Z'
+  readiness: fake
+- kind: ProjectSnippet
+  group: project.gitlab.hfl.dev
+  version: v1alpha1
+  plural: projectsnippets
+  shape: crud
+  create:
+    method: POST
+    path: /projects/{id}/snippets
+  read:
+    method: GET
+    path: /projects/{id}/snippets/{snippet_id}
+  update:
+    method: PUT
+    path: /projects/{id}/snippets/{snippet_id}
+  delete:
+    method: DELETE
+    path: /projects/{id}/snippets/{snippet_id}
+  params:
+  - name: id
+    field: projectID
+  id:
+    param: snippet_id
+    from: id
+  writeOnly:
+  - content
+  - files
+  createOnly:
+  - files
+  terraform: []
+  sample:
+    projectID: example-id
+    title: example-title
+    visibility: private
+    file_name: example-file-name
+    content: echo hello
+  serverFields:
+    author: {}
+    created_at: '2012-06-28T10:52:04Z'
+    http_url_to_repo: https://gitlab.example.com/snippets/65.git
+    imported: false
+    imported_from: none
+    project_id: 1
+    raw_url: http://example.com/example/example/snippets/1/raw
+    repository_storage: default
+    ssh_url_to_repo: ssh://user@gitlab.example.com/snippets/65.git
+    updated_at: '2012-06-28T10:52:04Z'
+    web_url: http://example.com/example/example/snippets/1
+  readiness: fake
+- kind: UserEmail
+  group: user.gitlab.hfl.dev
+  version: v1alpha1
+  plural: useremails
+  shape: crud
+  create:
+    method: POST
+    path: /user/emails
+  read:
+    method: GET
+    path: /user/emails/{email_id}
+  delete:
+    method: DELETE
+    path: /user/emails/{email_id}
+  id:
+    param: email_id
+    from: id
+  terraform: []
+  sample:
+    email: example-email
+  serverFields:
+    confirmed_at: '2015-12-24T15:51:21.880Z'
+  readiness: fake
+- kind: UserPreferences
+  group: user.gitlab.hfl.dev
+  version: v1alpha1
+  plural: userpreferenceses
+  shape: settings
+  read:
+    method: GET
+    path: /user/preferences
+  update:
+    method: PUT
+    path: /user/preferences
+  terraform: []
+  sample:
+    view_diffs_file_by_file: true
+    emoji_skin_tone: medium
+  serverFields:
+    user_id: 1
+  readiness: fake
+- kind: UserSnippet
+  group: user.gitlab.hfl.dev
+  version: v1alpha1
+  plural: usersnippets
+  shape: crud
+  create:
+    method: POST
+    path: /snippets
+  read:
+    method: GET
+    path: /snippets/{id}
+  update:
+    method: PUT
+    path: /snippets/{id}
+  delete:
+    method: DELETE
+    path: /snippets/{id}
+  id:
+    param: id
+    from: id
+  writeOnly:
+  - content
+  - files
+  createOnly:
+  - files
+  terraform: []
+  sample:
+    title: example-title
+    file_name: example-file-name
+    content: echo hello
+    visibility: private
+  serverFields:
+    author: {}
+    created_at: '2012-06-28T10:52:04Z'
+    http_url_to_repo: https://gitlab.example.com/snippets/65.git
+    imported: false
+    imported_from: none
+    project_id: 1
+    raw_url: http://example.com/example/example/snippets/1/raw
+    repository_storage: default
+    ssh_url_to_repo: ssh://user@gitlab.example.com/snippets/65.git
+    updated_at: '2012-06-28T10:52:04Z'
+    web_url: http://example.com/example/example/snippets/1
+  readiness: fake
+- kind: UserStatus
+  group: user.gitlab.hfl.dev
+  version: v1alpha1
+  plural: userstatuses
+  shape: settings
+  read:
+    method: GET
+    path: /user/status
+  update:
+    method: PATCH
+    path: /user/status
+  writeOnly:
+  - clear_status_after
+  terraform: []
+  sample:
+    message: On call
+    emoji: pager
+  serverFields:
+    clear_status_at: '2026-10-28T10:00:00.000Z'
+    message_html: <p dir="auto">I crave coffee</p>
   readiness: fake
 - kind: ComplianceFramework
   group: compliance.gitlab.hfl.dev

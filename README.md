@@ -5,12 +5,12 @@ Kubernetes kinds for the GitLab configuration that Terraform's
 
 By the numbers: `gitlabhq/gitlab` is the #29 Terraform provider by downloads
 (206,030,762). Of its version 19.5.0 resources and selected newer ones,
-152 in all, operators cover 0. This repository has **168 kinds**: 152 stand
-in for **150** of them, and 16 cover settings Terraform has no resource for.
+152 in all, operators cover 0. This repository has **180 kinds**: 152 stand
+in for **150** of them, and 28 cover API resources Terraform has no resource for.
 Each kind is listed below with its Terraform equivalent.
 
-**Readiness: 104 of 168 kinds also proven against the real API** (GitLab CE 19.5.5). The
-other 64 are skipped in `live.yaml`, each with its reason: most need GitLab Premium or Ultimate
+**Readiness: 104 of 180 kinds also proven against the real API** (GitLab CE 19.5.5). The
+other 76 have not passed there. Twelve new ones have not been run; the rest are skipped in `live.yaml`, each with its reason: most need GitLab Premium or Ultimate
 (runner controllers included; group LDAP sync also needs an LDAP server, and container scanning a
 container registry). Every kind passes
 create, update, drift repair and delete against a fake built from the same
@@ -139,10 +139,13 @@ and pass `--groups` to the manager.
 | `instance.gitlab.hfl.dev/v1alpha1` `InstanceCompliancePolicySettings` | — | settings | `GET /admin/security/compliance_policy_settings` |
 | `instance.gitlab.hfl.dev/v1alpha1` `InstanceGeoSite` | — | crud | `GET /geo_sites/{id}` |
 | `instance.gitlab.hfl.dev/v1alpha1` `InstanceLicense` | — | crud | `GET /license/{id}` |
+| `instance.gitlab.hfl.dev/v1alpha1` `InstanceNamespaceQuota` | — | settings | `GET /namespaces/{id}` |
 | `instance.gitlab.hfl.dev/v1alpha1` `InstancePlanLimits` | — | settings | `GET /application/plan_limits` |
 | `instance.gitlab.hfl.dev/v1alpha1` `InstanceServiceAccount` | `gitlab_instance_service_account` | crud | `GET /users/{user_id}` |
+| `instance.gitlab.hfl.dev/v1alpha1` `InstanceSidekiqConcurrencyLimit` | — | upsert | `GET /admin/sidekiq/concurrency_limits/{worker_class}` |
 | `instance.gitlab.hfl.dev/v1alpha1` `InstanceSubscriptionBudgetCap` | `gitlab_subscription_budget_cap` | settings | GraphQL `InstanceSubscriptionBudgetCap` |
 | `instance.gitlab.hfl.dev/v1alpha1` `InstanceSubscriptionBudgetCapUserOverride` | `gitlab_subscription_budget_cap_user_override` | settings | GraphQL `InstanceSubscriptionBudgetCapUserOverride` |
+| `instance.gitlab.hfl.dev/v1alpha1` `InstanceUserGpgkey` | — | crud | `GET /users/{id}/gpg_keys/{key_id}` |
 | `instance.gitlab.hfl.dev/v1alpha1` `InstanceVariable` | `gitlab_instance_variable` | crud | `GET /admin/ci/variables/{key}` |
 | `integration.gitlab.hfl.dev/v1alpha1` `IntegrationSlack` | `gitlab_integration_slack` | upsert | `GET /projects/{id}/integrations/slack` |
 | `member.gitlab.hfl.dev/v1alpha1` `MemberRole` | `gitlab_member_role` | crud | `GET /member_roles` (finds `id`) |
@@ -196,6 +199,7 @@ and pass `--groups` to the manager.
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectIssueBoard` | `gitlab_project_issue_board` | crud | `GET /projects/{id}/boards/{board_id}` |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectIssueBoardList` | — | crud | `GET /projects/{id}/boards/{board_id}/lists/{list_id}` |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectIssueLink` | `gitlab_project_issue_link` | crud | `GET /projects/{id}/issues/{issue_iid}/links/{issue_link_id}` |
+| `project.gitlab.hfl.dev/v1alpha1` `ProjectIssueNote` | — | crud | `GET /projects/{id}/issues/{noteable_id}/notes/{note_id}` |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectJobTokenGroupPolicies` | `gitlab_project_fine_grained_token_scope` | crud | GraphQL `ProjectJobTokenGroupPolicies` |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectJobTokenProjectPolicies` | `gitlab_project_fine_grained_token_scope` | crud | GraphQL `ProjectJobTokenProjectPolicies` |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectJobTokenScope` | `gitlab_project_job_token_scope`, `gitlab_project_job_token_scopes` | settings | `GET /projects/{id}/job_token_scope` |
@@ -203,6 +207,9 @@ and pass `--groups` to the manager.
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectLevelMrApprovals` | `gitlab_project_level_mr_approvals` | settings | `GET /projects/{id}/merge_request_approval_setting` |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectLevelNotifications` | `gitlab_project_level_notifications` | settings | `GET /projects/{id}/notification_settings` |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectMembership` | `gitlab_project_membership` | crud | `GET /projects/{id}/members/{user_id}` |
+| `project.gitlab.hfl.dev/v1alpha1` `ProjectMergeRequest` | — | crud | `GET /projects/{id}/merge_requests/{merge_request_iid}` |
+| `project.gitlab.hfl.dev/v1alpha1` `ProjectMergeRequestApprovalRule` | — | crud | `GET /projects/{id}/merge_requests/{merge_request_iid}/approval_rules/{approval_rule_id}` |
+| `project.gitlab.hfl.dev/v1alpha1` `ProjectMergeRequestBlock` | — | crud | `GET /projects/{id}/merge_requests/{merge_request_iid}/blocks/{block_id}` |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectMergeRequestNote` | `gitlab_project_merge_request_note` | crud | `GET /projects/{id}/merge_requests/{noteable_id}/notes/{note_id}` |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectMilestone` | `gitlab_project_milestone` | crud | `GET /projects/{id}/milestones/{milestone_id}` |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectPackageDependencyProxy` | `gitlab_project_package_dependency_proxy` | settings | GraphQL `ProjectDependencyProxyPackagesSetting` |
@@ -222,6 +229,7 @@ and pass `--groups` to the manager.
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectServiceAccount` | `gitlab_project_service_account` | crud | `GET /projects/{id}/service_accounts/{user_id}` |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectServiceAccountAccessToken` | `gitlab_project_service_account_access_token` | crud | `GET /projects/{id}/service_accounts/{user_id}/personal_access_tokens` (finds `id`) |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectShareGroup` | `gitlab_project_share_group` | crud | `GET /projects/{id}` (finds `group_id`) |
+| `project.gitlab.hfl.dev/v1alpha1` `ProjectSnippet` | — | crud | `GET /projects/{id}/snippets/{snippet_id}` |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectTag` | `gitlab_project_tag` | crud | `GET /projects/{id}/repository/tags/{tag_name}` |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectTargetBranchRule` | `gitlab_project_target_branch_rule` | crud | GraphQL `ProjectTargetBranchRules` (finds `id`) |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectVariable` | `gitlab_project_variable` | crud | `GET /projects/{id}/variables/{key}` |
@@ -240,12 +248,16 @@ and pass `--groups` to the manager.
 | `user.gitlab.hfl.dev/v1alpha1` `User` | `gitlab_user` | crud | `GET /users/{id}` |
 | `user.gitlab.hfl.dev/v1alpha1` `UserAvatar` | `gitlab_user_avatar` | settings | `GET /users/{id}` |
 | `user.gitlab.hfl.dev/v1alpha1` `UserCustomAttribute` | `gitlab_user_custom_attribute` | upsert | `GET /users/{id}/custom_attributes/{key}` |
+| `user.gitlab.hfl.dev/v1alpha1` `UserEmail` | — | crud | `GET /user/emails/{email_id}` |
 | `user.gitlab.hfl.dev/v1alpha1` `UserGpgkey` | `gitlab_user_gpgkey` | crud | `GET /user/gpg_keys/{key_id}` |
 | `user.gitlab.hfl.dev/v1alpha1` `UserIdentity` | `gitlab_user_identity` | upsert | `GET /users/{id}` (finds `provider` in `identities`) |
 | `user.gitlab.hfl.dev/v1alpha1` `UserImpersonationToken` | `gitlab_user_impersonation_token` | crud | `GET /users/{user_id}/impersonation_tokens/{impersonation_token_id}` |
+| `user.gitlab.hfl.dev/v1alpha1` `UserPreferences` | — | settings | `GET /user/preferences` |
 | `user.gitlab.hfl.dev/v1alpha1` `UserRunner` | `gitlab_user_runner` | crud | `GET /runners/{runner_id}` |
 | `user.gitlab.hfl.dev/v1alpha1` `UserSavedReply` | `gitlab_user_saved_reply` | crud | GraphQL `UserSavedReply` |
+| `user.gitlab.hfl.dev/v1alpha1` `UserSnippet` | — | crud | `GET /snippets/{id}` |
 | `user.gitlab.hfl.dev/v1alpha1` `UserSshkey` | `gitlab_user_sshkey` | crud | `GET /user/keys/{key_id}` |
+| `user.gitlab.hfl.dev/v1alpha1` `UserStatus` | — | settings | `GET /user/status` |
 | `value.gitlab.hfl.dev/v1alpha1` `GroupValueStreamAnalytics` | `gitlab_value_stream_analytics` | crud | GraphQL `GroupValueStream` (finds `id`) |
 | `value.gitlab.hfl.dev/v1alpha1` `ProjectValueStreamAnalytics` | `gitlab_value_stream_analytics` | crud | GraphQL `ProjectValueStream` (finds `id`) |
 
@@ -288,7 +300,10 @@ and pass `--groups` to the manager.
   keep them off, since `false` never compares equal and is sent again at
   every sync.
 - `UserSshkey` and `UserGpgkey` are the token owner's keys (`/user/...`);
-  Terraform's `user_id` form for other users (admin) is not covered.
+  `InstanceUserGpgkey` adds a GPG key to another user (`userID`) with an
+  administrator's token; Terraform's `user_id` form of an SSH key is not
+  covered. `UserEmail` adds an address to the token owner's account; GitLab
+  asks for it to be confirmed.
 - Settings kinds (`ProjectPullMirror`, `ProjectPagesSettings`, notification
   and approval settings) leave the settings as they are when the object is
   deleted; Terraform disables a pull mirror on destroy.
@@ -349,6 +364,33 @@ and pass `--groups` to the manager.
   deleting an `InstanceGeoSite` removes the site from Geo. Both wait until
   the object says which it means: `krm.hfl.dev/deletion-policy: delete` to
   remove it there too, or `abandon` to keep it.
+- `ProjectMergeRequest` opens a merge request and edits its title,
+  description, target and the like; it does not close or merge one, and a
+  change to `source_branch` or `target_project_id` is not applied. Deleting
+  it removes the merge request and its history, so it waits for
+  `krm.hfl.dev/deletion-policy: delete` (or `abandon`). People, label
+  additions and removals and the milestone are sent when the spec changes
+  and not compared. GitLab may refuse deletion to anyone but an owner or
+  administrator.
+- `ProjectMergeRequestApprovalRule`: an update removes every approver and
+  group the object does not list. `ProjectMergeRequestBlock` makes one
+  merge request wait for another; it cannot be changed (delete and recreate
+  the object). Both need GitLab Premium, and neither is compared on the
+  people or the blocking request.
+- `ProjectSnippet` and `UserSnippet` compare the title, description,
+  visibility and file name. GitLab serves the text on a separate path, so a
+  change to it made outside is not seen. Use `content` and `file_name` for a
+  snippet you will change; `files` is sent only when the snippet is made.
+- `UserStatus` and `UserPreferences` are the token owner's, and deleting the
+  object leaves them. With `clear_status_after`, GitLab clears the status
+  and the manager then sets it again.
+- `InstanceSidekiqConcurrencyLimit` overrides one worker's limit (an
+  administrator's token). The override expires after `ttl` seconds and is
+  then set again; a changed value made outside is not seen. Deleting the
+  object removes the override.
+- `InstanceNamespaceQuota` sets a namespace's compute minutes, purchased
+  storage and subscription attributes (an administrator's token). GitLab has
+  deprecated this call since 17.8. Deleting the object leaves the values.
 - Many kinds need GitLab Premium or Ultimate, or an administrator's token;
   they are proven on the fake only (readiness `fake`).
 

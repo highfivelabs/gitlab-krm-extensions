@@ -62,10 +62,13 @@ resources:
 - instance.gitlab.hfl.dev_instancecompliancepolicysettingses.yaml
 - instance.gitlab.hfl.dev_instancegeosites.yaml
 - instance.gitlab.hfl.dev_instancelicenses.yaml
+- instance.gitlab.hfl.dev_instancenamespacequotas.yaml
 - instance.gitlab.hfl.dev_instanceplanlimitses.yaml
 - instance.gitlab.hfl.dev_instanceserviceaccounts.yaml
+- instance.gitlab.hfl.dev_instancesidekiqconcurrencylimits.yaml
 - instance.gitlab.hfl.dev_instancesubscriptionbudgetcaps.yaml
 - instance.gitlab.hfl.dev_instancesubscriptionbudgetcapuseroverrides.yaml
+- instance.gitlab.hfl.dev_instanceusergpgkeys.yaml
 - instance.gitlab.hfl.dev_instancevariables.yaml
 - integration.gitlab.hfl.dev_integrationslacks.yaml
 - member.gitlab.hfl.dev_memberroles.yaml
@@ -117,6 +120,7 @@ resources:
 - project.gitlab.hfl.dev_projectissueboardlists.yaml
 - project.gitlab.hfl.dev_projectissueboards.yaml
 - project.gitlab.hfl.dev_projectissuelinks.yaml
+- project.gitlab.hfl.dev_projectissuenotes.yaml
 - project.gitlab.hfl.dev_projectissues.yaml
 - project.gitlab.hfl.dev_projectjobtokengrouppolicieses.yaml
 - project.gitlab.hfl.dev_projectjobtokenprojectpolicieses.yaml
@@ -125,7 +129,10 @@ resources:
 - project.gitlab.hfl.dev_projectlevelmrapprovalses.yaml
 - project.gitlab.hfl.dev_projectlevelnotificationses.yaml
 - project.gitlab.hfl.dev_projectmemberships.yaml
+- project.gitlab.hfl.dev_projectmergerequestapprovalrules.yaml
+- project.gitlab.hfl.dev_projectmergerequestblocks.yaml
 - project.gitlab.hfl.dev_projectmergerequestnotes.yaml
+- project.gitlab.hfl.dev_projectmergerequests.yaml
 - project.gitlab.hfl.dev_projectmilestones.yaml
 - project.gitlab.hfl.dev_projectpackagedependencyproxies.yaml
 - project.gitlab.hfl.dev_projectpackageprotectionrules.yaml
@@ -145,6 +152,7 @@ resources:
 - project.gitlab.hfl.dev_projectserviceaccountaccesstokens.yaml
 - project.gitlab.hfl.dev_projectserviceaccounts.yaml
 - project.gitlab.hfl.dev_projectsharegroups.yaml
+- project.gitlab.hfl.dev_projectsnippets.yaml
 - project.gitlab.hfl.dev_projecttags.yaml
 - project.gitlab.hfl.dev_projecttargetbranchrules.yaml
 - project.gitlab.hfl.dev_projectvariables.yaml
@@ -162,12 +170,16 @@ resources:
 - topic.gitlab.hfl.dev_topics.yaml
 - user.gitlab.hfl.dev_useravatars.yaml
 - user.gitlab.hfl.dev_usercustomattributes.yaml
+- user.gitlab.hfl.dev_useremails.yaml
 - user.gitlab.hfl.dev_usergpgkeys.yaml
 - user.gitlab.hfl.dev_useridentities.yaml
 - user.gitlab.hfl.dev_userimpersonationtokens.yaml
+- user.gitlab.hfl.dev_userpreferenceses.yaml
 - user.gitlab.hfl.dev_userrunners.yaml
 - user.gitlab.hfl.dev_users.yaml
 - user.gitlab.hfl.dev_usersavedreplies.yaml
+- user.gitlab.hfl.dev_usersnippets.yaml
 - user.gitlab.hfl.dev_usersshkeys.yaml
+- user.gitlab.hfl.dev_userstatuses.yaml
 - value.gitlab.hfl.dev_groupvaluestreamanalyticses.yaml
 - value.gitlab.hfl.dev_projectvaluestreamanalyticses.yaml

@@ -340,6 +340,14 @@ kinds:
   replaceSample: true
   spec: {projectID: "{{var:project}}", issueIid: "{{var:a}}", target_project_id: "{{var:project}}", target_issue_iid: "{{var:b}}"}
 
+- kind: ProjectMergeRequest
+  before:
+  - {method: POST, path: "/projects/{{var:project}}/repository/branches", body: {branch: "{{name}}-src", ref: main}}
+  replaceSample: true
+  spec: {projectID: "{{var:project}}", source_branch: "{{name}}-src", target_branch: main, title: "{{name}}"}
+  change: {title: "{{name}} changed"}
+  drift: "{{name}} drifted"
+
 - kind: ProjectMergeRequestNote
   before:
   - {method: POST, path: "/projects/{{var:project}}/repository/branches", body: {branch: "{{name}}-mr", ref: main}}
