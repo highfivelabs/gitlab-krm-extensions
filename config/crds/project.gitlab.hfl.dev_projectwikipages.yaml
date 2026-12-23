@@ -52,24 +52,19 @@ spec:
                 type: string
                 description: Fills {id} in /projects/{id}/wikis/{slug}.
               title:
-                description: Title of the wiki page.
                 nullable: true
                 type: string
               front_matter:
-                description: YAML front matter of the wiki page.
                 nullable: true
                 type: object
                 properties:
                   title:
-                    description: Title in the front matter of the wiki page.
                     nullable: true
                     type: string
               content:
-                description: Content of the wiki page.
                 nullable: true
                 type: string
               format:
-                description: Format of the wiki page.
                 type: string
                 enum:
                 - markdown

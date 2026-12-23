@@ -49,19 +49,15 @@ spec:
             type: object
             properties:
               name:
-                description: Name of the application.
                 nullable: true
                 type: string
               redirect_uri:
-                description: Redirect URI of the application.
                 nullable: true
                 type: string
               scopes:
-                description: Scopes available to the application. Separate multiple scopes with a space.
                 nullable: true
                 type: string
               confidential:
-                description: If `true`, the application can securely store client credentials, such as the client secret. Non-confidential applications (such as native mobile apps and Single Page Apps) might expose client credentials.
                 type: boolean
               connectionRef:
                 type: object

@@ -52,11 +52,9 @@ spec:
                 type: string
                 description: Fills {id} in /projects/{id}/secure_files/{secure_file_id}.
               name:
-                description: "The name of the file being uploaded. The filename must be unique within\n            the project"
                 nullable: true
                 type: string
               file:
-                description: The secure file being uploaded. Maximum size is 5 MB.
                 type: object
                 properties:
                   name:

@@ -52,11 +52,9 @@ spec:
                 type: string
                 description: Fills {id} in /projects/{id}/feature_flags_user_lists/{iid}.
               name:
-                description: Name of the list.
                 nullable: true
                 type: string
               user_xids:
-                description: Comma-separated list of external user IDs.
                 nullable: true
                 type: string
               connectionRef:

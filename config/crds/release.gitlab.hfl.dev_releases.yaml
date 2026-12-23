@@ -52,55 +52,43 @@ spec:
                 type: string
                 description: Fills {id} in /projects/{id}/releases/{tag_name}.
               tag_name:
-                description: Tag the release is created from.
                 nullable: true
                 type: string
               tag_message:
-                description: Message to use if creating a new annotated tag.
                 nullable: true
                 type: string
               name:
-                description: Name of the release.
                 nullable: true
                 type: string
               description:
-                description: Description of the release. You can use [Markdown](https://docs.gitlab.com/user/markdown/).
                 nullable: true
                 type: string
               ref:
-                description: If the tag named in `tag_name` doesn't exist, the release is created from this ref and tagged with `tag_name`. Can be a commit SHA, another tag name, or a branch name.
                 nullable: true
                 type: string
               assets:
-                description: Object that contains assets for the release.
                 nullable: true
                 type: object
                 properties:
                   links:
-                    description: Array of links to include as release assets.
                     nullable: true
                     type: array
                     items:
                       type: object
                       properties:
                         name:
-                          description: Name of the link. Link names must be unique within the release.
                           nullable: true
                           type: string
                         url:
-                          description: URL of the link. Link URLs must be unique within the release.
                           nullable: true
                           type: string
                         direct_asset_path:
-                          description: Path for a direct asset link.
                           nullable: true
                           type: string
                         filepath:
-                          description: "Deprecated: optional path for a direct asset link"
                           nullable: true
                           type: string
                         link_type:
-                          description: The type of the link.
                           type: string
                           enum:
                           - other
@@ -111,20 +99,16 @@ spec:
                       - name
                       - url
               milestones:
-                description: Title of each milestone the release is associated with. [GitLab Premium](https://about.gitlab.com/pricing/) customers can specify group milestones. Cannot be combined with the `milestone_ids` parameter. Mutually exclusive with `milestone_ids`.
                 nullable: true
                 type: array
                 items:
                   type: string
               milestone_ids:
                 x-kubernetes-preserve-unknown-fields: true
-                description: ID of each milestone the release is associated with. GitLab Premium customers can specify group milestones. Cannot be combined with the `milestones` parameter. Mutually exclusive with `milestones`.
               released_at:
-                description: Date and time for the release. Defaults to the current time. Only provide this field when creating an [upcoming](https://docs.gitlab.com/user/project/releases/#upcoming-releases) or [historical](https://docs.gitlab.com/user/project/releases/#historical-releases) release.
                 nullable: true
                 type: string
               legacy_catalog_publish:
-                description: If `true`, publishes the release to the CI catalog. This parameter is for internal use only and is planned for removal in a future release. If the `ci_release_cli_catalog_publish_option` feature flag is disabled, this parameter is ignored and the release publishes to the CI catalog as before.
                 nullable: true
                 type: boolean
               connectionRef:

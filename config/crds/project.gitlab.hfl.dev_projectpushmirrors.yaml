@@ -52,34 +52,27 @@ spec:
                 type: string
                 description: Fills {id} in /projects/{id}/remote_mirrors/{mirror_id}.
               url:
-                description: Target URL to which the repository is mirrored.
                 nullable: true
                 type: string
               enabled:
-                description: If `true`, the mirror is enabled. Default is `false`.
                 nullable: true
                 type: boolean
               auth_method:
-                description: Mirror authentication method.
                 nullable: true
                 type: string
                 enum:
                 - ssh_public_key
                 - password
               keep_divergent_refs:
-                description: If `true`, divergent refs are kept when mirroring.
                 nullable: true
                 type: boolean
               only_protected_branches:
-                description: If `true`, only protected branches are mirrored. Mutually exclusive with `mirror_branch_regex`.
                 nullable: true
                 type: boolean
               mirror_branch_regex:
-                description: Determines if only matched branches are mirrored. Mutually exclusive with `only_protected_branches`.
                 nullable: true
                 type: string
               host_keys:
-                description: SSH host keys in bare format, such as `ssh-ed25519 AAAA...`, or full `known_hosts` format, such as `hostname ssh-ed25519 AAAA...`. Bare keys use the hostname from the mirror URL.
                 nullable: true
                 type: array
                 items:

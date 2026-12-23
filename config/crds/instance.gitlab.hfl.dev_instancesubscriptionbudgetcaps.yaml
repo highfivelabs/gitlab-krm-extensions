@@ -2,19 +2,19 @@
 apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
-  name: securityattributecategories.security.gitlab.hfl.dev
+  name: instancesubscriptionbudgetcaps.instance.gitlab.hfl.dev
   annotations:
-    hfl.dev/terraform: gitlab_security_attribute_category
-    hfl.dev/api-path: "/api/graphql (GraphQL: CreateSecurityAttributeCategory, SecurityAttributeCategory, UpdateSecurityAttributeCategory, DeleteSecurityAttributeCategory)"
+    hfl.dev/terraform: gitlab_subscription_budget_cap
+    hfl.dev/api-path: "/api/graphql (GraphQL: InstanceSubscriptionBudgetCap, UpsertInstanceSubscriptionBudgetCap)"
     hfl.dev/readiness: fake
 spec:
-  group: security.gitlab.hfl.dev
+  group: instance.gitlab.hfl.dev
   scope: Namespaced
   names:
-    kind: SecurityAttributeCategory
-    listKind: SecurityAttributeCategoryList
-    plural: securityattributecategories
-    singular: securityattributecategory
+    kind: InstanceSubscriptionBudgetCap
+    listKind: InstanceSubscriptionBudgetCapList
+    plural: instancesubscriptionbudgetcaps
+    singular: instancesubscriptionbudgetcap
     categories:
     - hfl
     - gitlab
@@ -37,7 +37,7 @@ spec:
     schema:
       openAPIV3Schema:
         type: object
-        description: "SecurityAttributeCategory: crud resource at /api/graphql (GraphQL: CreateSecurityAttributeCategory, SecurityAttributeCategory, UpdateSecurityAttributeCategory, DeleteSecurityAttributeCategory). Terraform equivalent: gitlab_security_attribute_category. Fields keep the API's own names."
+        description: "InstanceSubscriptionBudgetCap: settings resource at /api/graphql (GraphQL: InstanceSubscriptionBudgetCap, UpsertInstanceSubscriptionBudgetCap). Terraform equivalent: gitlab_subscription_budget_cap. Fields keep the API's own names."
         properties:
           apiVersion:
             type: string
@@ -48,14 +48,9 @@ spec:
           spec:
             type: object
             properties:
-              groupId:
-                type: string
-                pattern: ^gid://gitlab/Group/[0-9]+$
-              name:
-                type: string
-              description:
-                type: string
-              multipleSelection:
+              flatUserCap:
+                type: number
+              flatUserCapEnabled:
                 type: boolean
               connectionRef:
                 type: object
@@ -97,10 +92,10 @@ spec:
                       type: string
                       description: Default status.id.
             x-kubernetes-validations:
-            - rule: has(self.groupId) || (has(self.fieldRefs) && 'groupId' in self.fieldRefs)
-              message: spec.groupId is required (or set it from spec.fieldRefs.groupId)
-            - rule: has(self.name) || (has(self.fieldRefs) && 'name' in self.fieldRefs) || (has(self.secretRefs) && 'name' in self.secretRefs)
-              message: spec.name is required (or set it from spec.fieldRefs.name or spec.secretRefs.name)
+            - rule: has(self.flatUserCap) || (has(self.fieldRefs) && 'flatUserCap' in self.fieldRefs) || (has(self.secretRefs) && 'flatUserCap' in self.secretRefs)
+              message: spec.flatUserCap is required (or set it from spec.fieldRefs.flatUserCap or spec.secretRefs.flatUserCap)
+            - rule: has(self.flatUserCapEnabled) || (has(self.fieldRefs) && 'flatUserCapEnabled' in self.fieldRefs) || (has(self.secretRefs) && 'flatUserCapEnabled' in self.secretRefs)
+              message: spec.flatUserCapEnabled is required (or set it from spec.fieldRefs.flatUserCapEnabled or spec.secretRefs.flatUserCapEnabled)
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true

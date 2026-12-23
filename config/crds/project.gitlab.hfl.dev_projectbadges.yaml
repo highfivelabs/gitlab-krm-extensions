@@ -52,15 +52,12 @@ spec:
                 type: string
                 description: Fills {id} in /projects/{id}/badges/{badge_id}.
               link_url:
-                description: URL of the badge link.
                 nullable: true
                 type: string
               image_url:
-                description: URL of the badge image.
                 nullable: true
                 type: string
               name:
-                description: Name of the badge.
                 nullable: true
                 type: string
               connectionRef:

@@ -55,22 +55,17 @@ spec:
                 type: string
                 description: Fills {noteable_id} in /projects/{id}/merge_requests/{noteable_id}/notes/{note_id}.
               body:
-                description: Content of the note. Limited to 1,000,000 characters.
                 nullable: true
                 type: string
               confidential:
-                description: If `true`, marks the note as internal. Deprecated. Use `internal` instead.
                 nullable: true
                 type: boolean
               internal:
-                description: Internal note flag.
                 type: boolean
               created_at:
-                description: Date and time the note was created, in ISO 8601 format such as `2016-03-11T03:45:40Z`. Must be on or after 1970-01-01. Requires administrator or project/group owner rights.
                 nullable: true
                 type: string
               merge_request_diff_head_sha:
-                description: SHA of the head commit, which ensures the merge request wasn't updated after the API request was sent. Required for the [`/merge`](https://docs.gitlab.com/user/project/quick_actions/#merge) quick action.
                 nullable: true
                 type: string
               connectionRef:

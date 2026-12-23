@@ -55,23 +55,18 @@ spec:
                 type: string
                 description: Fills {tag_name} in /projects/{id}/releases/{tag_name}/assets/links/{link_id}.
               name:
-                description: Name of the link. Link names must be unique in the release.
                 nullable: true
                 type: string
               url:
-                description: URL of the link. Link URLs must be unique in the release.
                 nullable: true
                 type: string
               direct_asset_path:
-                description: Path for a [direct asset link](https://docs.gitlab.com/user/project/releases/release_fields/#permanent-links-to-release-assets).
                 nullable: true
                 type: string
               filepath:
-                description: Path for a direct asset link. Deprecated. Use `direct_asset_path` instead.
                 nullable: true
                 type: string
               link_type:
-                description: Type of the link.
                 type: string
                 enum:
                 - other

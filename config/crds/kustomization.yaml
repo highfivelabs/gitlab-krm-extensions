@@ -47,9 +47,14 @@ resources:
 - group.gitlab.hfl.dev_groupserviceaccountaccesstokens.yaml
 - group.gitlab.hfl.dev_groupserviceaccounts.yaml
 - group.gitlab.hfl.dev_groupsharegroups.yaml
+- group.gitlab.hfl.dev_groupsubscriptionbudgetcaps.yaml
+- group.gitlab.hfl.dev_groupsubscriptionbudgetcapuseroverrides.yaml
 - group.gitlab.hfl.dev_groupvariables.yaml
+- group.gitlab.hfl.dev_securityattributecategories.yaml
 - instance.gitlab.hfl.dev_instanceclusters.yaml
 - instance.gitlab.hfl.dev_instanceserviceaccounts.yaml
+- instance.gitlab.hfl.dev_instancesubscriptionbudgetcaps.yaml
+- instance.gitlab.hfl.dev_instancesubscriptionbudgetcapuseroverrides.yaml
 - instance.gitlab.hfl.dev_instancevariables.yaml
 - integration.gitlab.hfl.dev_integrationslacks.yaml
 - member.gitlab.hfl.dev_memberroles.yaml
@@ -133,11 +138,6 @@ resources:
 - runner.gitlab.hfl.dev_runnercontrollerrunnerscopes.yaml
 - runner.gitlab.hfl.dev_runnercontrollers.yaml
 - runner.gitlab.hfl.dev_runnercontrollertokens.yaml
-- security.gitlab.hfl.dev_securityattributecategories.yaml
-- subscription.gitlab.hfl.dev_groupsubscriptionbudgetcaps.yaml
-- subscription.gitlab.hfl.dev_groupsubscriptionbudgetcapuseroverrides.yaml
-- subscription.gitlab.hfl.dev_instancesubscriptionbudgetcaps.yaml
-- subscription.gitlab.hfl.dev_instancesubscriptionbudgetcapuseroverrides.yaml
 - system.gitlab.hfl.dev_systemhooks.yaml
 - tag.gitlab.hfl.dev_tagprotections.yaml
 - topic.gitlab.hfl.dev_topics.yaml
