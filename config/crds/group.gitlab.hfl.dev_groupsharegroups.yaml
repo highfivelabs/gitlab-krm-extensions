@@ -52,18 +52,14 @@ spec:
                 type: string
                 description: Fills {id} in /groups/{id}/share/{group_id}.
               group_id:
-                description: ID of the group to invite.
                 nullable: true
                 type: integer
               group_access:
-                description: "Access level to grant to the invited group. For a list of values, see [roles](https://docs.gitlab.com/user/permissions/#default-roles). Possible values: `10` (Guest), `15` (Planner), `20` (Reporter), `25` (Security Manager), `30` (Developer), `40` (Maintainer), or `50` (Owner). On Premium and Ultimate, `5` (Minimal access) is also valid when `id` is a top-level group."
                 type: integer
               expires_at:
-                description: Date when the share expires.
                 nullable: true
                 type: string
               member_role_id:
-                description: ID of a [custom role](https://docs.gitlab.com/user/custom_roles/#assign-a-custom-role-to-an-invited-group) to assign to the invited group. If set, `group_access` must match the base role used to create the custom role.
                 nullable: true
                 type: integer
               connectionRef:

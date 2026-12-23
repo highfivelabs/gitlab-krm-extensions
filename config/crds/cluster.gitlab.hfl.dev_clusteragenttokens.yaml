@@ -55,11 +55,9 @@ spec:
                 type: string
                 description: Fills {agent_id} in /projects/{id}/cluster_agents/{agent_id}/tokens/{token_id}.
               name:
-                description: Name of the token.
                 nullable: true
                 type: string
               description:
-                description: Description of the token.
                 nullable: true
                 type: string
               connectionRef:

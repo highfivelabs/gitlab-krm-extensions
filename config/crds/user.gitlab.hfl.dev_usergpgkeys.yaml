@@ -49,7 +49,6 @@ spec:
             type: object
             properties:
               key:
-                description: Public key value of the GPG key.
                 nullable: true
                 type: string
               connectionRef:

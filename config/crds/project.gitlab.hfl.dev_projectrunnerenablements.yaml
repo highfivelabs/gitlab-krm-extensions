@@ -52,7 +52,6 @@ spec:
                 type: string
                 description: Fills {id} in /projects/{id}/runners/{runner_id}.
               runner_id:
-                description: ID of the runner.
                 nullable: true
                 type: integer
               connectionRef:

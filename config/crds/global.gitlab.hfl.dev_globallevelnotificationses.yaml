@@ -49,107 +49,81 @@ spec:
             type: object
             properties:
               level:
-                description: Global notification level.
                 nullable: true
                 type: string
               notification_email:
-                description: Email address where notifications are sent.
                 nullable: true
                 type: string
               new_release:
-                description: Enable/disable this notification
                 nullable: true
                 type: boolean
               new_note:
-                description: Enable/disable this notification
                 nullable: true
                 type: boolean
               new_issue:
-                description: Enable/disable this notification
                 nullable: true
                 type: boolean
               reopen_issue:
-                description: Enable/disable this notification
                 nullable: true
                 type: boolean
               close_issue:
-                description: Enable/disable this notification
                 nullable: true
                 type: boolean
               reassign_issue:
-                description: Enable/disable this notification
                 nullable: true
                 type: boolean
               issue_due:
-                description: Enable/disable this notification
                 nullable: true
                 type: boolean
               new_merge_request:
-                description: Enable/disable this notification
                 nullable: true
                 type: boolean
               push_to_merge_request:
-                description: Enable/disable this notification
                 nullable: true
                 type: boolean
               reopen_merge_request:
-                description: Enable/disable this notification
                 nullable: true
                 type: boolean
               close_merge_request:
-                description: Enable/disable this notification
                 nullable: true
                 type: boolean
               reassign_merge_request:
-                description: Enable/disable this notification
                 nullable: true
                 type: boolean
               change_reviewer_merge_request:
-                description: Enable/disable this notification
                 nullable: true
                 type: boolean
               merge_merge_request:
-                description: Enable/disable this notification
                 nullable: true
                 type: boolean
               failed_pipeline:
-                description: Enable/disable this notification
                 nullable: true
                 type: boolean
               fixed_pipeline:
-                description: Enable/disable this notification
                 nullable: true
                 type: boolean
               success_pipeline:
-                description: Enable/disable this notification
                 nullable: true
                 type: boolean
               moved_project:
-                description: Enable/disable this notification
                 nullable: true
                 type: boolean
               merge_when_pipeline_succeeds:
-                description: Enable/disable this notification
                 nullable: true
                 type: boolean
               new_epic:
-                description: Enable/disable this notification
                 nullable: true
                 type: boolean
               service_account_failed_pipeline:
-                description: Enable/disable this notification
                 nullable: true
                 type: boolean
               service_account_success_pipeline:
-                description: Enable/disable this notification
                 nullable: true
                 type: boolean
               service_account_fixed_pipeline:
-                description: Enable/disable this notification
                 nullable: true
                 type: boolean
               approver:
-                description: Enable/disable this notification
                 nullable: true
                 type: boolean
               connectionRef:

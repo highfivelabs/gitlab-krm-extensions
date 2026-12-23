@@ -52,22 +52,17 @@ spec:
                 type: string
                 description: Fills {id} in /groups/{id}/ldap_group_links.
               cn:
-                description: CN of an LDAP group. Exactly one of `cn`, `filter` must be provided.
                 nullable: true
                 type: string
               filter:
-                description: LDAP filter for the group. Exactly one of `cn`, `filter` must be provided.
                 nullable: true
                 type: string
               group_access:
-                description: Default access level for members of the LDAP group.
                 type: integer
               provider:
-                description: Name of the provider for the LDAP group link.
                 nullable: true
                 type: string
               member_role_id:
-                description: ID of the member role for members of the LDAP group. Ultimate only.
                 nullable: true
                 type: integer
               connectionRef:

@@ -52,18 +52,14 @@ spec:
                 type: string
                 description: Fills {id} in /groups/{id}/saml_group_links/{saml_group_name}.
               saml_group_name:
-                description: Name of the SAML group.
                 nullable: true
                 type: string
               access_level:
-                description: Default access level for members of the SAML group.
                 type: integer
               member_role_id:
-                description: ID of the member role for members of the SAML group.
                 nullable: true
                 type: integer
               provider:
-                description: Unique [provider name](https://docs.gitlab.com/integration/saml/#configure-saml-support-in-gitlab) that must match for this group link to be applied.
                 nullable: true
                 type: string
               connectionRef:

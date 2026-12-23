@@ -52,7 +52,6 @@ spec:
                 type: string
                 description: Fills {id} in /projects/{id}/boards/{board_id}.
               name:
-                description: The board name
                 nullable: true
                 type: string
               connectionRef:

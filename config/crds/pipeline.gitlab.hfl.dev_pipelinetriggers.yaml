@@ -52,11 +52,9 @@ spec:
                 type: string
                 description: Fills {id} in /projects/{id}/triggers/{trigger_id}.
               description:
-                description: Description of the trigger token.
                 nullable: true
                 type: string
               expires_at:
-                description: Timestamp of when the pipeline trigger token expires.
                 nullable: true
                 type: string
               connectionRef:
