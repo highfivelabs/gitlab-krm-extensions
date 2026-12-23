@@ -40,13 +40,14 @@ spec:
       fieldPath: status.atProvider.id
 ---
 apiVersion: project.gitlab.hfl.dev/v1alpha1
-kind: ProjectMergeRequestNote
+kind: ProjectMergeRequest
 metadata:
-  name: example-projectmergerequestnote
+  name: example-projectmergerequest
   namespace: default
 spec:
-  noteableID: <mr>
-  body: hello
+  source_branch: example-projectmergerequest-src
+  target_branch: main
+  title: example-projectmergerequest
   fieldRefs:
     projectID:
       kind: Project

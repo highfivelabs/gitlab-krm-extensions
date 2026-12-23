@@ -135,6 +135,16 @@ overrides:
     "/projects/{id}/debian_distributions/{codename}": ProjectDebianDistribution
     "/projects/{id}/feature_flags_settings": ProjectFeatureFlagSettings
     "/projects/{id}/resource_groups/{key}": ProjectResourceGroup
+    "/admin/sidekiq/concurrency_limits/{worker_class}": InstanceSidekiqConcurrencyLimit
+    "/namespaces/{id}": InstanceNamespaceQuota
+    "/projects/{id}/issues/{noteable_id}/notes/{note_id}": ProjectIssueNote
+    "/projects/{id}/merge_requests/{merge_request_iid}": ProjectMergeRequest
+    "/projects/{id}/merge_requests/{merge_request_iid}/approval_rules/{approval_rule_id}": ProjectMergeRequestApprovalRule
+    "/projects/{id}/merge_requests/{merge_request_iid}/blocks/{block_id}": ProjectMergeRequestBlock
+    "/user/emails/{email_id}": UserEmail
+    "/user/preferences": UserPreferences
+    "/user/status": UserStatus
+    "/users/{id}/gpg_keys/{key_id}": InstanceUserGpgkey
   # A valid value for a field the sample would leave out or get wrong.
   apiSamples:
     /application/plan_limits: {ci_active_jobs: 500}
@@ -145,12 +155,19 @@ overrides:
     "/groups/{id}/-/debian_distributions/{codename}": {description: Internal packages}
     "/projects/{id}/debian_distributions/{codename}": {description: Internal packages}
     "/geo_sites/{id}": {name: eu, url: "https://eu.gitlab.example.com/"}
+    "/admin/sidekiq/concurrency_limits/{worker_class}": {limit: 10}
+    "/namespaces/{id}": {shared_runners_minutes_limit: 400}
+    "/projects/{id}/issues/{noteable_id}/notes/{note_id}": {body: Tracked in the runbook.}
+    "/user/preferences": {view_diffs_file_by_file: true, emoji_skin_tone: medium}
+    "/user/status": {message: On call, emoji: pager}
     "/projects/{id}/cluster_agents/{agent_id}/url_configurations/{url_configuration_id}": {url: "grpcs://agent.example.com:4242"}
   kindNames:
     /projects/{id}/repository/files/{file_path}: RepositoryFile
     /groups/{id}/push_rule: GroupPushRules
     /projects/{id}/deploy_keys/{enabled_key_id}: DeployKeyEnable
   idFrom:
+    # A merge request is named in paths by its number in the project.
+    "/projects/{id}/merge_requests/{merge_request_iid}": iid
     # The path takes GitLab's numeric row ID, not the OAuth client ID.
     /groups/{id}/applications/{application_id}: id
     /projects/{id}/feature_flags/{feature_flag_name}: name
@@ -168,6 +185,9 @@ overrides:
       scopes: splitSpace
     /groups/{id}/applications/{application_id}:
       scopes: splitSpace
+    # Labels come back in GitLab's order.
+    "/projects/{id}/merge_requests/{merge_request_iid}":
+      labels: unordered
     # Sets of users, in no order.
     /groups/{id}:
       unique_project_download_limit_allowlist: unordered
@@ -175,11 +195,24 @@ overrides:
   # GitLab returns this credential only on creation.
   secretOutputs:
     /groups/{id}/applications/{application_id}: [secret]
-  # GitLab reads each approval setting back as {value, locked,
-  # inherited_from} (the spec says a boolean): written, not compared.
   writeOnly:
+    # The override is read back as override_limit and override_ttl.
+    "/admin/sidekiq/concurrency_limits/{worker_class}": [limit, ttl]
+    # No read of a namespace answers its subscription's attributes as sent.
+    "/namespaces/{id}": [shared_runners_minutes_limit, extra_shared_runners_minutes_limit, additional_purchased_storage_size, additional_purchased_storage_ends_on, gitlab_subscription_attributes]
+    # Written as IDs or actions and read back as whole objects, another
+    # field, or not at all.
+    "/projects/{id}/merge_requests/{merge_request_iid}": [add_labels, remove_labels, assignee_id, assignee_ids, reviewer_ids, milestone, milestone_id, remove_source_branch, approvals_before_merge, allow_collaboration, allow_maintainer_to_push]
+    "/projects/{id}/merge_requests/{merge_request_iid}/approval_rules/{approval_rule_id}": [approval_project_rule_id, user_ids, group_ids, usernames]
+    "/projects/{id}/merge_requests/{merge_request_iid}/blocks/{block_id}": [blocking_merge_request_id, blocking_merge_request_iid, blocking_project_id]
+    # Read back in GitLab's own time format, or not at all.
+    "/projects/{id}/issues/{noteable_id}/notes/{note_id}": [created_at, merge_request_diff_head_sha]
+    # Read back as the time it comes to (clear_status_at).
+    "/user/status": [clear_status_after]
     # Taken as an ID or a path, read back as an ID.
     "/project_aliases/{name}": [project_id]
+    # GitLab reads each approval setting back as {value, locked,
+    # inherited_from} (the spec says a boolean): written, not compared.
     /groups/{id}/merge_request_approval_setting: &mrApprovalSettings
     - allow_author_approval
     - allow_committer_approval
@@ -189,12 +222,16 @@ overrides:
     - require_password_to_approve
     - require_reauthentication_to_approve
     /projects/{id}/merge_request_approval_setting: *mrApprovalSettings
-  # PUT /runners/{id} takes none of these.
   # Deleting these takes an explicit krm.hfl.dev/deletion-policy: delete.
   protect:
     "/license/{id}": Deleting the license takes the instance out of its paid tier.
     "/geo_sites/{id}": Deleting the site removes it from Geo and stops replication to it.
+    "/projects/{id}/merge_requests/{merge_request_iid}": Deleting the merge request removes it with its discussion and review history.
   createOnly:
+    # The update takes none of these.
+    "/projects/{id}/merge_requests/{merge_request_iid}": [source_branch, target_project_id]
+    "/projects/{id}/merge_requests/{merge_request_iid}/approval_rules/{approval_rule_id}": [approval_project_rule_id]
+    "/projects/{id}/issues/{noteable_id}/notes/{note_id}": [internal, created_at, merge_request_diff_head_sha]
     # A distribution's update takes its codename in the path only.
     "/groups/{id}/-/debian_distributions/{codename}": [codename]
     "/projects/{id}/debian_distributions/{codename}": [codename]
@@ -202,10 +239,13 @@ overrides:
     "/groups/{id}/boards/{board_id}/lists/{list_id}": &boardList [label_id, milestone_id, iteration_id, assignee_id, status_id]
     "/projects/{id}/boards/{board_id}/lists/{list_id}": *boardList
     "/geo_sites/{id}": [primary]
+    # PUT /runners/{id} takes none of these.
     /runners/{runner_id}: [runner_type, group_id, project_id, token_expires_at, token_rotation_deadline]
     /groups/{id}/applications/{application_id}: [redirect_uri, confidential]
   absent:
     /projects/{id}/integrations/packagist: {active: false}
+    # No override: 200 with a null limit, not a 404.
+    "/admin/sidekiq/concurrency_limits/{worker_class}": {override_limit: null}
     # Push rules never set: 200 with null, not a 404.
     /projects/{id}/push_rule: {id: null}
   multipart:
@@ -309,3 +349,26 @@ overrides:
 hardBlocks:
   gitlab_security_attribute: 'GitLab answers a security attribute only inside its category (a GraphQL list in a list), and krm-rest-runtime finds an object in one list, not in nested ones. SecurityAttributeCategory manages the category.'
   gitlab_project_security_attribute: 'It assigns the attributes gitlab_security_attribute makes, which no kind does yet. GitLab adds and removes them one at a time over GraphQL, and krm-rest-runtime cannot test an object read back from a GraphQL list without an ID of its own.'
+# CRD descriptions in our own words, for behaviour a schema can't say
+# (krm-rest-runtime's describe:). Never a vendor's text (HFL-1167).
+describe:
+  ProjectSnippet:
+    spec.content: The file's text. GitLab answers it on a separate path, so a change made outside is not seen.
+  UserSnippet:
+    spec.content: The file's text. GitLab answers it on a separate path, so a change made outside is not seen.
+  InstanceSidekiqConcurrencyLimit:
+    spec.limit: How many jobs of the worker may run at once, overriding what GitLab works out. Not compared with what GitLab holds.
+    spec.ttl: How many seconds the override lasts. The manager sets it again when it has run out.
+  InstanceNamespaceQuota:
+    spec.namespaceID: The namespace, by ID or full path. Deleting this object leaves the values as they are.
+    spec.shared_runners_minutes_limit: Set it here or on the Group or User, not on both.
+    spec.extra_shared_runners_minutes_limit: Set it here or on the Group or User, not on both.
+  ProjectIssueNote:
+    spec.noteableID: The issue's number in the project (its IID).
+  ProjectMergeRequestApprovalRule:
+    spec.user_ids: The approvers. An update removes every approver and group not listed in user_ids, group_ids or usernames. Not compared with what GitLab holds.
+  ProjectMergeRequestBlock:
+    spec.blocking_merge_request_id: The merge request that must merge first, by its global ID. Give this or blocking_merge_request_iid.
+    spec.blocking_merge_request_iid: The merge request that must merge first, by its number; blocking_project_id names its project when it is another one.
+  UserStatus:
+    spec.clear_status_after: How long until GitLab clears the status. The manager then sets it again; leave this out for a status that stays.
