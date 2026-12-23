@@ -241,7 +241,7 @@ and pass `--groups` to the manager.
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectServiceAccount` | `gitlab_project_service_account` | crud | `GET /projects/{id}/service_accounts/{user_id}` |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectServiceAccountAccessToken` | `gitlab_project_service_account_access_token` | crud | `GET /projects/{id}/service_accounts/{user_id}/personal_access_tokens` (finds `id`) |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectShareGroup` | `gitlab_project_share_group` | crud | `GET /projects/{id}` (finds `group_id`) |
-| `project.gitlab.hfl.dev/v1alpha1` `ProjectSnippet` | — | crud | `GET /projects/{id}/snippets/{snippet_id}` |
+| `project.gitlab.hfl.dev/v1alpha1` `ProjectSnippet` | — | crud | `GET /projects/{projectID}/snippets/{id}` |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectSnippetAwardEmoji` | — | crud | `GET /projects/{id}/snippets/{snippet_id}/award_emoji/{award_id}` |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectSnippetDiscussionNote` | — | crud | `GET /projects/{id}/snippets/{noteable_id}/discussions/{discussion_id}/notes/{note_id}` |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectSnippetNote` | — | crud | `GET /projects/{id}/snippets/{noteable_id}/notes/{note_id}` |
@@ -397,8 +397,9 @@ and pass `--groups` to the manager.
   people or the blocking request.
 - `ProjectSnippet` and `UserSnippet` compare the title, description,
   visibility and file name. GitLab serves the text on a separate path, so a
-  change to it made outside is not seen. Use `content` and `file_name` for a
-  snippet you will change; `files` is sent only when the snippet is made.
+  change to it made outside is not seen. Each is
+  a snippet of one file; one with several files is not covered, because
+  GitLab takes changes to it only as actions on its files.
 - `UserStatus` and `UserPreferences` are the token owner's, and deleting the
   object leaves them. With `clear_status_after`, GitLab clears the status
   and the manager then sets it again.
@@ -408,7 +409,10 @@ and pass `--groups` to the manager.
   object removes the override.
 - `InstanceNamespaceQuota` sets a namespace's compute minutes, purchased
   storage and subscription attributes (an administrator's token). GitLab has
-  deprecated this call since 17.8. Deleting the object leaves the values.
+  deprecated this call since 17.8. Only GitLab.com
+  answers these values, so they are written when the spec changes and not
+  compared. `Group` and `User` have the compute minutes too: set them in one
+  place, or the two objects overwrite each other. Deleting the object leaves the values.
 - Comment kinds (`...Note`): write `body` without a trailing newline (`|-`
   in YAML). On issues, merge requests, epics and commits GitLab strips
   trailing whitespace, so such a body never matches and is sent again at
@@ -421,12 +425,12 @@ and pass `--groups` to the manager.
 - `ProjectWikiPageNote` and `GroupWikiPageNote` take the page's meta ID, not
   its slug (`status.atProvider.wiki_page_meta_id` of the page's object).
 - `GroupEpicNote` and `GroupEpicDiscussionNote` take the epic's ID, and
-  `GroupEpicAwardEmoji` its IID. GitLab has deprecated
-  the epics REST API since 17.0, in favour of work items, and plans to
-  remove it in API v5.
+  `GroupEpicAwardEmoji` its IID. GitLab has deprecated the epics REST API
+  since 17.0, in favour of work items, and plans to remove it in API v5.
 - `...AwardEmoji` kinds are the token owner's reaction to an issue, merge
-  request, epic or snippet, or (`...NoteAwardEmoji`) to a comment on one. GitLab refuses a second one of the same name, so if the
-  owner has already reacted the object stays unready
+  request, epic or snippet, or (`...NoteAwardEmoji`) to a comment on one. GitLab
+  refuses a second one of the same name, so if the owner has already reacted
+  the object stays unready
   (`krm.hfl.dev/adopt-id` takes over the existing one). Only its owner or an
   administrator can remove it. Use the name GitLab stores (`thumbsup`, not
   `+1`): another form is reported as drift.

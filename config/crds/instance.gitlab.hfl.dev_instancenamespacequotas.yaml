@@ -53,9 +53,11 @@ spec:
               shared_runners_minutes_limit:
                 nullable: true
                 type: integer
+                description: Set it here or on the Group or User, not on both.
               extra_shared_runners_minutes_limit:
                 nullable: true
                 type: integer
+                description: Set it here or on the Group or User, not on both.
               additional_purchased_storage_size:
                 nullable: true
                 type: integer

@@ -1,0 +1,42 @@
+# A user's own snippet of one file. GitLab takes several files too, but then refuses
+# the update that names one (file_name, content) and takes a list of actions on
+# files instead, so a snippet made with several could not be kept up to date.
+# The read answers no content: it is served raw, on a path of its own.
+# Paths and fields: the pinned OpenAPI spec, /snippets.
+apiOnly: true
+kind: UserSnippet
+group: user
+shape: crud
+fields:
+  title:
+    type: string
+  file_name:
+    type: string
+  content:
+    type: string
+  description:
+    type: string
+  visibility:
+    type: string
+    enum: [private, internal, public]
+required: [title, file_name, content, visibility]
+writeOnly: [content]
+id:
+  from: id
+sample:
+  title: example-title
+  file_name: hello.sh
+  content: echo hello
+  visibility: private
+create:
+  method: POST
+  path: /snippets
+read:
+  method: GET
+  path: /snippets/{id}
+update:
+  method: PUT
+  path: /snippets/{id}
+delete:
+  method: DELETE
+  path: /snippets/{id}

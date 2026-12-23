@@ -163,7 +163,6 @@ Terraform gap types: 150 of 152 covered by these kinds; 2 not built (vendor.yaml
 | ProjectMergeRequestDiscussionNote | `project.gitlab.hfl.dev` | crud | `/projects/{id}/merge_requests/{noteable_id}/discussions/{discussion_id}/notes/{note_id}` | — | fake |
 | ProjectMergeRequestNoteAwardEmoji | `project.gitlab.hfl.dev` | crud | `/projects/{id}/merge_requests/{merge_request_iid}/notes/{note_id}/award_emoji/{award_id}` | — | fake |
 | ProjectResourceGroup | `project.gitlab.hfl.dev` | settings | `/projects/{id}/resource_groups/{key}` | — | fake |
-| ProjectSnippet | `project.gitlab.hfl.dev` | crud | `/projects/{id}/snippets/{snippet_id}` | — | fake |
 | ProjectSnippetAwardEmoji | `project.gitlab.hfl.dev` | crud | `/projects/{id}/snippets/{snippet_id}/award_emoji/{award_id}` | — | fake |
 | ProjectSnippetDiscussionNote | `project.gitlab.hfl.dev` | crud | `/projects/{id}/snippets/{noteable_id}/discussions/{discussion_id}/notes/{note_id}` | — | fake |
 | ProjectSnippetNote | `project.gitlab.hfl.dev` | crud | `/projects/{id}/snippets/{noteable_id}/notes/{note_id}` | — | fake |
@@ -172,7 +171,6 @@ Terraform gap types: 150 of 152 covered by these kinds; 2 not built (vendor.yaml
 | ProjectWikiPageNote | `project.gitlab.hfl.dev` | crud | `/projects/{id}/wiki_pages/{noteable_id}/notes/{note_id}` | — | fake |
 | UserEmail | `user.gitlab.hfl.dev` | crud | `/user/emails/{email_id}` | — | fake |
 | UserPreferences | `user.gitlab.hfl.dev` | settings | `/user/preferences` | — | fake |
-| UserSnippet | `user.gitlab.hfl.dev` | crud | `/snippets/{id}` | — | fake |
 | UserStatus | `user.gitlab.hfl.dev` | settings | `/user/status` | — | fake |
 | ComplianceFramework | `compliance.gitlab.hfl.dev` | crud | `/api/graphql` GraphQL `ComplianceFramework` | `gitlab_compliance_framework` | fake |
 | ComplianceFrameworkFromTemplate | `compliance.gitlab.hfl.dev` | crud | `/api/graphql` GraphQL `ComplianceFrameworkFromTemplate` | `gitlab_compliance_framework_from_template` | fake |
@@ -202,10 +200,12 @@ Terraform gap types: 150 of 152 covered by these kinds; 2 not built (vendor.yaml
 | SecurityAttributeCategory | `group.gitlab.hfl.dev` | crud | `/api/graphql` GraphQL `SecurityAttributeCategory` | `gitlab_security_attribute_category` | fake |
 | UserSavedReply | `user.gitlab.hfl.dev` | crud | `/api/graphql` GraphQL `UserSavedReply` | `gitlab_user_saved_reply` | live |
 | GroupProjectFileTemplate | `group.gitlab.hfl.dev` | upsert | `/groups/{id}` | `gitlab_group_project_file_template` | fake |
+| ProjectSnippet | `project.gitlab.hfl.dev` | crud | `/projects/{projectID}/snippets/{id}` | — | fake |
 | RunnerControllerInstanceScope | `runner.gitlab.hfl.dev` | upsert | `/runner_controllers/{id}/scopes` | `gitlab_runner_controller_instance_scope` | fake |
 | RunnerControllerRunnerScope | `runner.gitlab.hfl.dev` | upsert | `/runner_controllers/{id}/scopes` | `gitlab_runner_controller_runner_scope` | fake |
 | UserAvatar | `user.gitlab.hfl.dev` | settings | `/users/{id}` | `gitlab_user_avatar` | live |
 | UserIdentity | `user.gitlab.hfl.dev` | upsert | `/users/{id}` | `gitlab_user_identity` | live |
+| UserSnippet | `user.gitlab.hfl.dev` | crud | `/snippets/{id}` | — | fake |
 
 ## Not built (2)
 
