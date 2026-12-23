@@ -948,3 +948,52 @@ kinds:
   spec: {user_id: "{{var:user}}", provider: google_oauth2, extern_uid: "{{name}}"}
   change: {extern_uid: "{{name}}-changed"}
   drift: "{{name}}-drift"
+
+- kind: GroupApplication
+  skip: "the group applications API starts in GitLab 19.6 and the sandbox uses 19.5"
+  replaceSample: true
+  spec: {groupID: "{{var:group}}", name: "{{name}}", redirect_uri: "https://app.example.com/callback", scopes: read_user, confidential: true}
+  change: {scopes: "read_user email"}
+  drift: read_user
+
+- kind: ProjectIntegrationPackagist
+  skip: "the sandbox has no Packagist service"
+  replaceSample: true
+  spec: {projectID: "{{var:project}}", username: example-user, token: "{{cred:packagistToken}}", server: "https://packagist.example.com", push_events: false}
+  change: {push_events: true}
+  drift: false
+  driftFull: true
+
+- kind: GroupSubscriptionBudgetCap
+  skip: "requires a GitLab Credits subscription with budget caps"
+  change: {flatUserCap: 30}
+  drift: 35
+  driftFull: true
+
+- kind: GroupSubscriptionBudgetCapUserOverride
+  skip: "requires a GitLab Credits subscription with budget caps"
+  change: {cap: 45}
+  drift: 50
+  driftFull: true
+
+- kind: InstanceSubscriptionBudgetCap
+  skip: "requires a self-managed GitLab Credits subscription with budget caps"
+  change: {flatUserCap: 30}
+  drift: 35
+  driftFull: true
+
+- kind: InstanceSubscriptionBudgetCapUserOverride
+  skip: "requires a self-managed GitLab Credits subscription with budget caps"
+  change: {cap: 45}
+  drift: 50
+  driftFull: true
+
+- kind: SecurityAttributeCategory
+  skip: "the GitLab CE sandbox does not have security attributes"
+  change: {name: Restricted data}
+  drift: Sensitive data
+
+- kind: ProjectWorkItemSavedView
+  skip: "the sandbox has no verified fixture for saved views"
+  change: {name: Open delivery work items}
+  drift: Open platform work items

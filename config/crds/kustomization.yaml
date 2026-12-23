@@ -18,6 +18,7 @@ resources:
 - deploy.gitlab.hfl.dev_deploykeys.yaml
 - global.gitlab.hfl.dev_globallevelnotificationses.yaml
 - group.gitlab.hfl.dev_groupaccesstokens.yaml
+- group.gitlab.hfl.dev_groupapplications.yaml
 - group.gitlab.hfl.dev_groupbadges.yaml
 - group.gitlab.hfl.dev_groupbranchprotections.yaml
 - group.gitlab.hfl.dev_groupclusters.yaml
@@ -46,9 +47,14 @@ resources:
 - group.gitlab.hfl.dev_groupserviceaccountaccesstokens.yaml
 - group.gitlab.hfl.dev_groupserviceaccounts.yaml
 - group.gitlab.hfl.dev_groupsharegroups.yaml
+- group.gitlab.hfl.dev_groupsubscriptionbudgetcaps.yaml
+- group.gitlab.hfl.dev_groupsubscriptionbudgetcapuseroverrides.yaml
 - group.gitlab.hfl.dev_groupvariables.yaml
+- group.gitlab.hfl.dev_securityattributecategories.yaml
 - instance.gitlab.hfl.dev_instanceclusters.yaml
 - instance.gitlab.hfl.dev_instanceserviceaccounts.yaml
+- instance.gitlab.hfl.dev_instancesubscriptionbudgetcaps.yaml
+- instance.gitlab.hfl.dev_instancesubscriptionbudgetcapuseroverrides.yaml
 - instance.gitlab.hfl.dev_instancevariables.yaml
 - integration.gitlab.hfl.dev_integrationslacks.yaml
 - member.gitlab.hfl.dev_memberroles.yaml
@@ -88,6 +94,7 @@ resources:
 - project.gitlab.hfl.dev_projectintegrationmatrixes.yaml
 - project.gitlab.hfl.dev_projectintegrationmattermosts.yaml
 - project.gitlab.hfl.dev_projectintegrationmicrosoftteamses.yaml
+- project.gitlab.hfl.dev_projectintegrationpackagists.yaml
 - project.gitlab.hfl.dev_projectintegrationpipelinesemails.yaml
 - project.gitlab.hfl.dev_projectintegrationredmines.yaml
 - project.gitlab.hfl.dev_projectintegrationtelegrams.yaml
@@ -123,6 +130,7 @@ resources:
 - project.gitlab.hfl.dev_projecttargetbranchrules.yaml
 - project.gitlab.hfl.dev_projectvariables.yaml
 - project.gitlab.hfl.dev_projectwikipages.yaml
+- project.gitlab.hfl.dev_projectworkitemsavedviews.yaml
 - release.gitlab.hfl.dev_releaselinks.yaml
 - release.gitlab.hfl.dev_releases.yaml
 - repository.gitlab.hfl.dev_repositoryfiles.yaml

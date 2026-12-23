@@ -1,0 +1,41 @@
+# GitLab GraphQL subscriptionUsage and upsertUserBudgetCapOverrides:
+# https://docs.gitlab.com/api/graphql/reference/queries/#subscriptionusage
+# https://docs.gitlab.com/api/graphql/reference/mutations/#upsertuserbudgetcapoverrides
+terraform: [gitlab_subscription_budget_cap_user_override]
+kind: InstanceSubscriptionBudgetCapUserOverride
+group: instance
+shape: settings
+params:
+  userId:
+    pattern: '^gid://gitlab/User/[0-9]+$'
+fields:
+  cap:
+    type: number
+  enabled:
+    type: boolean
+required: [cap, enabled]
+sample: {userId: "gid://gitlab/User/42", cap: 40, enabled: true}
+read:
+  query: |
+    query InstanceSubscriptionBudgetCapUserOverride($userIds: [UserID!]!) {
+      subscriptionUsage {
+        budgetCaps {
+          userOverrides(userIds: $userIds) { nodes { cap enabled: capEnabled } }
+        }
+      }
+    }
+  variables: {userIds: ["{userId}"]}
+  result: subscriptionUsage/budgetCaps/userOverrides/nodes/0
+update:
+  query: |
+    mutation UpsertInstanceSubscriptionBudgetCapUserOverride($input: UpsertUserBudgetCapOverridesInput!) {
+      upsertUserBudgetCapOverrides(input: $input) {
+        userOverrides { cap enabled: capEnabled }
+        errors
+      }
+    }
+  variables:
+    input:
+      overrides:
+      - {userId: "{userId}", cap: "{cap}", enabled: "{enabled}"}
+  result: upsertUserBudgetCapOverrides/userOverrides/0

@@ -3,6 +3,78 @@ info:
   title: 'GitLab REST API: integration supplement'
   version: '19.6'
 paths:
+  # GitLab documents these concrete forms of the generic integration GET
+  # and DELETE at https://docs.gitlab.com/api/project_integrations/#packagist.
+  # Repeat the pinned OpenAPI PUT's schema facts so the generator sees all
+  # three methods together.
+  /api/v4/projects/{id}/integrations/packagist:
+    get:
+      operationId: getApiV4ProjectsIdIntegrationsPackagist
+      tags:
+      - Integrations
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          oneOf:
+          - type: string
+          - type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/APIEntitiesIntegration'
+        '404':
+    put:
+      operationId: putApiV4ProjectsIdIntegrationsPackagist
+      tags:
+      - Integrations
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          oneOf:
+          - type: string
+          - type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [username, token]
+              properties:
+                username: {type: string}
+                token: {type: string}
+                server: {type: string}
+                push_events: {type: boolean}
+                merge_requests_events: {type: boolean}
+                tag_push_events: {type: boolean}
+                use_inherited_settings: {type: boolean}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/APIEntitiesIntegrationBasic'
+    delete:
+      operationId: deleteApiV4ProjectsIdIntegrationsPackagist
+      tags:
+      - Integrations
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          oneOf:
+          - type: string
+          - type: integer
+      responses:
+        '204':
+        '404':
   /api/v4/projects/{id}/integrations/custom-issue-tracker:
     get:
       operationId: getApiV4ProjectsIdIntegrationsCustomIssueTracker

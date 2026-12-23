@@ -36,6 +36,9 @@ puts back anything changed outside Kubernetes, and deletes it with the
 object. Spec fields keep GitLab's own names, so the API reference
 applies field for field. Path parameters are spec fields too.
 
+The Terraform gap list starts with provider 19.5.0 and includes selected
+newer resource types as their kinds are added.
+
 Hand corrections to the automatic matching (a Terraform type matched to
 the wrong API path, or not matched) are in `vendor.yaml`'s `overrides`.
 Where GitLab's spec describes an API in a form the generator cannot pair
@@ -290,11 +293,37 @@ and pass `--groups` to the manager.
 ## Not covered
 
 <!-- BEGIN generated: not covered (krmgen.py, from vendor.yaml hardBlocks and draftNotes) -->
-Every one of the 142 Terraform gap types has a kind.
+Every one of the 148 Terraform gap types has a kind.
 <!-- END generated: not covered -->
 
 Limits of kinds that cover a Terraform type:
 
+- `SecurityAttributeCategory` manages a GitLab security category in a
+  top-level group. `multipleSelection` is set on creation. GitLab deletes
+  the category's attributes when it deletes the category, so the
+  controller requires `krm.hfl.dev/deletion-policy: delete` for deletion.
+- `ProjectWorkItemSavedView` writes filters and display settings as
+  GraphQL objects. The controller reapplies both on spec changes and
+  compares the scalar settings on every read. GitLab subscribes the
+  creating user. Later subscription changes are managed in GitLab.
+- `GroupSubscriptionBudgetCap` and `GroupSubscriptionBudgetCapUserOverride`
+  configure GitLab Credits limits for a top-level group. The
+  `InstanceSubscriptionBudgetCap` and `InstanceSubscriptionBudgetCapUserOverride`
+  kinds manage the corresponding self-managed instance settings. Each
+  override takes one GitLab user global ID. These are settings kinds.
+  Deleting the Kubernetes object leaves the cap in GitLab.
+- `GroupApplication` needs GitLab 19.6 or later. Set `writeSecretRef`
+  before creation to capture the OAuth client secret. `status.id` is
+  GitLab's numeric application ID, and `status.atProvider.application_id`
+  is the OAuth client ID. Changing `redirect_uri` or `confidential` needs a
+  new application. GitLab returns the name as `application_name`, so name
+  changes from Kubernetes are sent on spec edits and external name changes
+  are not detected.
+- `ProjectIntegrationPackagist` takes the Packagist API token through
+  `secretRefs.token`. GitLab returns event switches at the top level and
+  the username and server inside `properties`. The controller repairs
+  event-switch drift and reapplies the username, server and token when the
+  desired configuration changes.
 - `ComplianceRequirement` sets a requirement's name and description only:
   Terraform's `controls` and `external_controls` are written as one list
   beside it (an internal control's expression a JSON string), read back as

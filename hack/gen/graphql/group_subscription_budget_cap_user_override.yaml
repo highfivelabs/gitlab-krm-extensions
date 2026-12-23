@@ -1,0 +1,44 @@
+# GitLab GraphQL subscriptionUsage and upsertUserBudgetCapOverrides:
+# https://docs.gitlab.com/api/graphql/reference/queries/#subscriptionusage
+# https://docs.gitlab.com/api/graphql/reference/mutations/#upsertuserbudgetcapoverrides
+terraform: [gitlab_subscription_budget_cap_user_override]
+kind: GroupSubscriptionBudgetCapUserOverride
+group: group
+shape: settings
+params:
+  namespacePath:
+    pattern: '^[^/]+$'
+  userId:
+    pattern: '^gid://gitlab/User/[0-9]+$'
+fields:
+  cap:
+    type: number
+  enabled:
+    type: boolean
+required: [cap, enabled]
+sample: {namespacePath: example-group, userId: "gid://gitlab/User/42", cap: 40, enabled: true}
+read:
+  query: |
+    query GroupSubscriptionBudgetCapUserOverride($namespacePath: ID!, $userIds: [UserID!]!) {
+      subscriptionUsage(namespacePath: $namespacePath) {
+        budgetCaps {
+          userOverrides(userIds: $userIds) { nodes { cap enabled: capEnabled } }
+        }
+      }
+    }
+  variables: {namespacePath: "{namespacePath}", userIds: ["{userId}"]}
+  result: subscriptionUsage/budgetCaps/userOverrides/nodes/0
+update:
+  query: |
+    mutation UpsertGroupSubscriptionBudgetCapUserOverride($input: UpsertUserBudgetCapOverridesInput!) {
+      upsertUserBudgetCapOverrides(input: $input) {
+        userOverrides { cap enabled: capEnabled }
+        errors
+      }
+    }
+  variables:
+    input:
+      namespacePath: "{namespacePath}"
+      overrides:
+      - {userId: "{userId}", cap: "{cap}", enabled: "{enabled}"}
+  result: upsertUserBudgetCapOverrides/userOverrides/0

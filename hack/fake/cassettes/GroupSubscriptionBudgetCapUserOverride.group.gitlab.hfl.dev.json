@@ -1,0 +1,114 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "group": 280000001,
+    "project": 280000002
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/api/graphql",
+      "body": "{\"operationName\":\"GroupSubscriptionBudgetCapUserOverride\",\"query\":\"query GroupSubscriptionBudgetCapUserOverride($namespacePath: ID!, $userIds: [UserID!]!) { subscriptionUsage(namespacePath: $namespacePath) { budgetCaps { userOverrides(userIds: $userIds) { nodes { cap enabled: capEnabled } } } } }\",\"variables\":{\"namespacePath\":\"example-group\",\"userIds\":[\"gid://gitlab/User/42\"]}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"subscriptionUsage\":{\"budgetCaps\":{\"userOverrides\":{\"nodes\":[{}]}}}}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/api/graphql",
+      "body": "{\"operationName\":\"GroupSubscriptionBudgetCapUserOverride\",\"query\":\"query GroupSubscriptionBudgetCapUserOverride($namespacePath: ID!, $userIds: [UserID!]!) { subscriptionUsage(namespacePath: $namespacePath) { budgetCaps { userOverrides(userIds: $userIds) { nodes { cap enabled: capEnabled } } } } }\",\"variables\":{\"namespacePath\":\"example-group\",\"userIds\":[\"gid://gitlab/User/42\"]}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"subscriptionUsage\":{\"budgetCaps\":{\"userOverrides\":{\"nodes\":[{}]}}}}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/api/graphql",
+      "body": "{\"operationName\":\"UpsertGroupSubscriptionBudgetCapUserOverride\",\"query\":\"mutation UpsertGroupSubscriptionBudgetCapUserOverride($input: UpsertUserBudgetCapOverridesInput!) { upsertUserBudgetCapOverrides(input: $input) { userOverrides { cap enabled: capEnabled } errors } }\",\"variables\":{\"input\":{\"namespacePath\":\"example-group\",\"overrides\":[{\"cap\":40,\"enabled\":true,\"userId\":\"gid://gitlab/User/42\"}]}}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"upsertUserBudgetCapOverrides\":{\"errors\":[],\"userOverrides\":[{\"cap\":40,\"enabled\":true}]}}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/api/graphql",
+      "body": "{\"operationName\":\"GroupSubscriptionBudgetCapUserOverride\",\"query\":\"query GroupSubscriptionBudgetCapUserOverride($namespacePath: ID!, $userIds: [UserID!]!) { subscriptionUsage(namespacePath: $namespacePath) { budgetCaps { userOverrides(userIds: $userIds) { nodes { cap enabled: capEnabled } } } } }\",\"variables\":{\"namespacePath\":\"example-group\",\"userIds\":[\"gid://gitlab/User/42\"]}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"subscriptionUsage\":{\"budgetCaps\":{\"userOverrides\":{\"nodes\":[{\"cap\":40,\"enabled\":true}]}}}}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/api/graphql",
+      "body": "{\"operationName\":\"GroupSubscriptionBudgetCapUserOverride\",\"query\":\"query GroupSubscriptionBudgetCapUserOverride($namespacePath: ID!, $userIds: [UserID!]!) { subscriptionUsage(namespacePath: $namespacePath) { budgetCaps { userOverrides(userIds: $userIds) { nodes { cap enabled: capEnabled } } } } }\",\"variables\":{\"namespacePath\":\"example-group\",\"userIds\":[\"gid://gitlab/User/42\"]}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"subscriptionUsage\":{\"budgetCaps\":{\"userOverrides\":{\"nodes\":[{\"cap\":40,\"enabled\":true}]}}}}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/api/graphql",
+      "body": "{\"operationName\":\"UpsertGroupSubscriptionBudgetCapUserOverride\",\"query\":\"mutation UpsertGroupSubscriptionBudgetCapUserOverride($input: UpsertUserBudgetCapOverridesInput!) { upsertUserBudgetCapOverrides(input: $input) { userOverrides { cap enabled: capEnabled } errors } }\",\"variables\":{\"input\":{\"namespacePath\":\"example-group\",\"overrides\":[{\"cap\":45,\"enabled\":true,\"userId\":\"gid://gitlab/User/42\"}]}}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"upsertUserBudgetCapOverrides\":{\"errors\":[],\"userOverrides\":[{\"cap\":45,\"enabled\":true}]}}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/api/graphql",
+      "body": "{\"operationName\":\"GroupSubscriptionBudgetCapUserOverride\",\"query\":\"query GroupSubscriptionBudgetCapUserOverride($namespacePath: ID!, $userIds: [UserID!]!) { subscriptionUsage(namespacePath: $namespacePath) { budgetCaps { userOverrides(userIds: $userIds) { nodes { cap enabled: capEnabled } } } } }\",\"variables\":{\"namespacePath\":\"example-group\",\"userIds\":[\"gid://gitlab/User/42\"]}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"subscriptionUsage\":{\"budgetCaps\":{\"userOverrides\":{\"nodes\":[{\"cap\":45,\"enabled\":true}]}}}}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/api/graphql",
+      "body": "{\"operationName\":\"GroupSubscriptionBudgetCapUserOverride\",\"query\":\"query GroupSubscriptionBudgetCapUserOverride($namespacePath: ID!, $userIds: [UserID!]!) { subscriptionUsage(namespacePath: $namespacePath) { budgetCaps { userOverrides(userIds: $userIds) { nodes { cap enabled: capEnabled } } } } }\",\"variables\":{\"namespacePath\":\"example-group\",\"userIds\":[\"gid://gitlab/User/42\"]}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"subscriptionUsage\":{\"budgetCaps\":{\"userOverrides\":{\"nodes\":[{\"cap\":45,\"enabled\":true}]}}}}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/api/graphql",
+      "body": "{\"operationName\":\"UpsertGroupSubscriptionBudgetCapUserOverride\",\"query\":\"mutation UpsertGroupSubscriptionBudgetCapUserOverride($input: UpsertUserBudgetCapOverridesInput!) { upsertUserBudgetCapOverrides(input: $input) { userOverrides { cap enabled: capEnabled } errors } }\",\"variables\":{\"input\":{\"namespacePath\":\"example-group\",\"overrides\":[{\"cap\":50,\"enabled\":true,\"userId\":\"gid://gitlab/User/42\"}]}}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"upsertUserBudgetCapOverrides\":{\"errors\":[],\"userOverrides\":[{\"cap\":50,\"enabled\":true}]}}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/api/graphql",
+      "body": "{\"operationName\":\"GroupSubscriptionBudgetCapUserOverride\",\"query\":\"query GroupSubscriptionBudgetCapUserOverride($namespacePath: ID!, $userIds: [UserID!]!) { subscriptionUsage(namespacePath: $namespacePath) { budgetCaps { userOverrides(userIds: $userIds) { nodes { cap enabled: capEnabled } } } } }\",\"variables\":{\"namespacePath\":\"example-group\",\"userIds\":[\"gid://gitlab/User/42\"]}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"subscriptionUsage\":{\"budgetCaps\":{\"userOverrides\":{\"nodes\":[{\"cap\":50,\"enabled\":true}]}}}}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/api/graphql",
+      "body": "{\"operationName\":\"UpsertGroupSubscriptionBudgetCapUserOverride\",\"query\":\"mutation UpsertGroupSubscriptionBudgetCapUserOverride($input: UpsertUserBudgetCapOverridesInput!) { upsertUserBudgetCapOverrides(input: $input) { userOverrides { cap enabled: capEnabled } errors } }\",\"variables\":{\"input\":{\"namespacePath\":\"example-group\",\"overrides\":[{\"cap\":45,\"enabled\":true,\"userId\":\"gid://gitlab/User/42\"}]}}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"upsertUserBudgetCapOverrides\":{\"errors\":[],\"userOverrides\":[{\"cap\":45,\"enabled\":true}]}}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/api/graphql",
+      "body": "{\"operationName\":\"GroupSubscriptionBudgetCapUserOverride\",\"query\":\"query GroupSubscriptionBudgetCapUserOverride($namespacePath: ID!, $userIds: [UserID!]!) { subscriptionUsage(namespacePath: $namespacePath) { budgetCaps { userOverrides(userIds: $userIds) { nodes { cap enabled: capEnabled } } } } }\",\"variables\":{\"namespacePath\":\"example-group\",\"userIds\":[\"gid://gitlab/User/42\"]}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"subscriptionUsage\":{\"budgetCaps\":{\"userOverrides\":{\"nodes\":[{\"cap\":45,\"enabled\":true}]}}}}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/api/graphql",
+      "body": "{\"operationName\":\"UpsertGroupSubscriptionBudgetCapUserOverride\",\"query\":\"mutation UpsertGroupSubscriptionBudgetCapUserOverride($input: UpsertUserBudgetCapOverridesInput!) { upsertUserBudgetCapOverrides(input: $input) { userOverrides { cap enabled: capEnabled } errors } }\",\"variables\":{\"input\":{\"namespacePath\":\"example-group\",\"overrides\":[{\"userId\":\"gid://gitlab/User/42\"}]}}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"upsertUserBudgetCapOverrides\":{\"errors\":[],\"userOverrides\":[{\"cap\":45,\"enabled\":true}]}}}\n"
+    }
+  ]
+}
