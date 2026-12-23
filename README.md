@@ -229,7 +229,7 @@ and pass `--groups` to the manager.
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectServiceAccount` | `gitlab_project_service_account` | crud | `GET /projects/{id}/service_accounts/{user_id}` |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectServiceAccountAccessToken` | `gitlab_project_service_account_access_token` | crud | `GET /projects/{id}/service_accounts/{user_id}/personal_access_tokens` (finds `id`) |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectShareGroup` | `gitlab_project_share_group` | crud | `GET /projects/{id}` (finds `group_id`) |
-| `project.gitlab.hfl.dev/v1alpha1` `ProjectSnippet` | — | crud | `GET /projects/{id}/snippets/{snippet_id}` |
+| `project.gitlab.hfl.dev/v1alpha1` `ProjectSnippet` | — | crud | `GET /projects/{projectID}/snippets/{id}` |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectTag` | `gitlab_project_tag` | crud | `GET /projects/{id}/repository/tags/{tag_name}` |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectTargetBranchRule` | `gitlab_project_target_branch_rule` | crud | GraphQL `ProjectTargetBranchRules` (finds `id`) |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectVariable` | `gitlab_project_variable` | crud | `GET /projects/{id}/variables/{key}` |
@@ -379,8 +379,9 @@ and pass `--groups` to the manager.
   people or the blocking request.
 - `ProjectSnippet` and `UserSnippet` compare the title, description,
   visibility and file name. GitLab serves the text on a separate path, so a
-  change to it made outside is not seen. Use `content` and `file_name` for a
-  snippet you will change; `files` is sent only when the snippet is made.
+  change to it made outside is not seen. Each is
+  a snippet of one file; one with several files is not covered, because
+  GitLab takes changes to it only as actions on its files.
 - `UserStatus` and `UserPreferences` are the token owner's, and deleting the
   object leaves them. With `clear_status_after`, GitLab clears the status
   and the manager then sets it again.

@@ -141,8 +141,6 @@ overrides:
     "/projects/{id}/merge_requests/{merge_request_iid}": ProjectMergeRequest
     "/projects/{id}/merge_requests/{merge_request_iid}/approval_rules/{approval_rule_id}": ProjectMergeRequestApprovalRule
     "/projects/{id}/merge_requests/{merge_request_iid}/blocks/{block_id}": ProjectMergeRequestBlock
-    "/projects/{id}/snippets/{snippet_id}": ProjectSnippet
-    "/snippets/{id}": UserSnippet
     "/user/emails/{email_id}": UserEmail
     "/user/preferences": UserPreferences
     "/user/status": UserStatus
@@ -160,8 +158,6 @@ overrides:
     "/admin/sidekiq/concurrency_limits/{worker_class}": {limit: 10}
     "/namespaces/{id}": {shared_runners_minutes_limit: 400}
     "/projects/{id}/issues/{noteable_id}/notes/{note_id}": {body: Tracked in the runbook.}
-    "/projects/{id}/snippets/{snippet_id}": {content: "echo hello", visibility: private}
-    "/snippets/{id}": {content: "echo hello", visibility: private}
     "/user/preferences": {view_diffs_file_by_file: true, emoji_skin_tone: medium}
     "/user/status": {message: On call, emoji: pager}
     "/projects/{id}/cluster_agents/{agent_id}/url_configurations/{url_configuration_id}": {url: "grpcs://agent.example.com:4242"}
@@ -206,14 +202,11 @@ overrides:
     "/namespaces/{id}": [gitlab_subscription_attributes]
     # Written as IDs or actions and read back as whole objects, another
     # field, or not at all.
-    "/projects/{id}/merge_requests/{merge_request_iid}": [add_labels, remove_labels, assignee_id, assignee_ids, reviewer_ids, milestone, milestone_id, remove_source_branch, approvals_before_merge]
+    "/projects/{id}/merge_requests/{merge_request_iid}": [add_labels, remove_labels, assignee_id, assignee_ids, reviewer_ids, milestone, milestone_id, remove_source_branch, approvals_before_merge, allow_collaboration, allow_maintainer_to_push]
     "/projects/{id}/merge_requests/{merge_request_iid}/approval_rules/{approval_rule_id}": [approval_project_rule_id, user_ids, group_ids, usernames]
     "/projects/{id}/merge_requests/{merge_request_iid}/blocks/{block_id}": [blocking_merge_request_id, blocking_merge_request_iid, blocking_project_id]
     # Read back in GitLab's own time format, or not at all.
     "/projects/{id}/issues/{noteable_id}/notes/{note_id}": [created_at, merge_request_diff_head_sha]
-    # A snippet's read answers no content (it is served raw, on its own path).
-    "/projects/{id}/snippets/{snippet_id}": [content, files]
-    "/snippets/{id}": [content, files]
     # Read back as the time it comes to (clear_status_at).
     "/user/status": [clear_status_after]
     # Taken as an ID or a path, read back as an ID.
@@ -239,9 +232,6 @@ overrides:
     "/projects/{id}/merge_requests/{merge_request_iid}": [source_branch, target_project_id]
     "/projects/{id}/merge_requests/{merge_request_iid}/approval_rules/{approval_rule_id}": [approval_project_rule_id]
     "/projects/{id}/issues/{noteable_id}/notes/{note_id}": [internal, created_at, merge_request_diff_head_sha]
-    # An update names a snippet's files as actions, which this field is not.
-    "/projects/{id}/snippets/{snippet_id}": [files]
-    "/snippets/{id}": [files]
     # A distribution's update takes its codename in the path only.
     "/groups/{id}/-/debian_distributions/{codename}": [codename]
     "/projects/{id}/debian_distributions/{codename}": [codename]
@@ -374,11 +364,5 @@ describe:
   ProjectMergeRequestBlock:
     spec.blocking_merge_request_id: The merge request that must merge first, by its global ID. Give this or blocking_merge_request_iid.
     spec.blocking_merge_request_iid: The merge request that must merge first, by its number; blocking_project_id names its project when it is another one.
-  ProjectSnippet:
-    spec.content: The text of the file named file_name. GitLab answers it on a separate path, so a change made outside is not seen.
-    spec.files: Several files, given in place of content and sent only when the snippet is made. An update never sends them, so use content and file_name for a snippet you will keep changing.
-  UserSnippet:
-    spec.content: The text of the file named file_name. GitLab answers it on a separate path, so a change made outside is not seen.
-    spec.files: Several files, given in place of content and sent only when the snippet is made. An update never sends them, so use content and file_name for a snippet you will keep changing.
   UserStatus:
     spec.clear_status_after: How long until GitLab clears the status. The manager then sets it again; leave this out for a status that stays.
