@@ -1,0 +1,56 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "a": "rehearsal-a",
+    "agent": 280000008,
+    "avatarUser": 280000038,
+    "b": "rehearsal-b",
+    "catalogProject": 280000037,
+    "g": 280000030,
+    "group": 280000001,
+    "key": 280000026,
+    "mr": "rehearsal-mr",
+    "project": 280000002,
+    "runner": 280000028,
+    "sa": 280000031,
+    "schedule": 280000009,
+    "src": 280000027,
+    "sub": 280000036,
+    "user": 280000045
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/api/graphql",
+      "body": "{\"operationName\":\"AddProjectJobTokenProjectPolicies\",\"query\":\"mutation AddProjectJobTokenProjectPolicies($input: CiJobTokenScopeAddGroupOrProjectInput!) { ciJobTokenScopeAddGroupOrProject(input: $input) { ciJobTokenScopeAllowlistEntry { target { ... on CiJobTokenAccessibleProject { id fullPath } } defaultPermissions jobTokenPolicies } errors } }\",\"variables\":{\"input\":{\"defaultPermissions\":false,\"jobTokenPolicies\":[\"READ_PACKAGES\",\"READ_REPOSITORIES\"],\"projectPath\":\"example-group/example-project\",\"targetPath\":\"example-group/other-project\"}}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"ciJobTokenScopeAddGroupOrProject\":{\"ciJobTokenScopeAllowlistEntry\":{\"jobTokenPolicies\":[\"READ_REPOSITORIES\",\"READ_PACKAGES\"],\"target\":{\"fullPath\":\"{{redacted}}\"}},\"errors\":[]}}}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/graphql",
+      "body": "{\"operationName\":\"ProjectJobTokenProjectPolicies\",\"query\":\"query ProjectJobTokenProjectPolicies($fullPath: ID!) { project(fullPath: $fullPath) { ciJobTokenScopeAllowlist { projectsAllowlist { nodes { target { ... on CiJobTokenAccessibleProject { id fullPath } } defaultPermissions jobTokenPolicies } } } } }\",\"variables\":{\"fullPath\":\"example-group/example-project\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"project\":{\"ciJobTokenScopeAllowlist\":{\"projectsAllowlist\":{\"nodes\":[{\"jobTokenPolicies\":[\"READ_REPOSITORIES\",\"READ_PACKAGES\"],\"target\":{\"fullPath\":\"{{redacted}}\"}}]}}}}}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/graphql",
+      "body": "{\"operationName\":\"RemoveProjectJobTokenProjectPolicies\",\"query\":\"mutation RemoveProjectJobTokenProjectPolicies($input: CiJobTokenScopeRemoveProjectInput!) { ciJobTokenScopeRemoveProject(input: $input) { errors } }\",\"variables\":{\"input\":{\"projectPath\":\"example-group/example-project\",\"targetProjectPath\":\"{{redacted}}\"}}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"ciJobTokenScopeRemoveProject\":{\"errors\":[]}}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/api/graphql",
+      "body": "{\"operationName\":\"ProjectJobTokenProjectPolicies\",\"query\":\"query ProjectJobTokenProjectPolicies($fullPath: ID!) { project(fullPath: $fullPath) { ciJobTokenScopeAllowlist { projectsAllowlist { nodes { target { ... on CiJobTokenAccessibleProject { id fullPath } } defaultPermissions jobTokenPolicies } } } } }\",\"variables\":{\"fullPath\":\"example-group/example-project\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"project\":{\"ciJobTokenScopeAllowlist\":{\"projectsAllowlist\":{\"nodes\":[]}}}}}\n"
+    }
+  ]
+}

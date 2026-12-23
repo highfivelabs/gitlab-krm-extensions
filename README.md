@@ -5,11 +5,12 @@ Kubernetes kinds for the GitLab configuration that Terraform's
 
 By the numbers: `gitlabhq/gitlab` is the #29 Terraform provider by downloads
 (206,030,762). Of its version 19.5.0 resources and selected newer ones,
-148 in all, operators cover 0. This repository adds **150 kinds** standing
-in for **148 more**. Each gap kind is listed below with its Terraform equivalent.
+152 in all, operators cover 0. This repository has **168 kinds**: 152 stand
+in for **150** of them, and 16 cover settings Terraform has no resource for.
+Each kind is listed below with its Terraform equivalent.
 
-**Readiness: 104 of 150 kinds also proven against the real API** (GitLab CE 19.5.5). The
-other 46 are skipped in `live.yaml`, each with its reason: most need GitLab Premium or Ultimate
+**Readiness: 104 of 168 kinds also proven against the real API** (GitLab CE 19.5.5). The
+other 64 are skipped in `live.yaml`, each with its reason: most need GitLab Premium or Ultimate
 (runner controllers included; group LDAP sync also needs an LDAP server, and container scanning a
 container registry). Every kind passes
 create, update, drift repair and delete against a fake built from the same
@@ -93,10 +94,12 @@ and pass `--groups` to the manager.
 | `global.gitlab.hfl.dev/v1alpha1` `GlobalLevelNotifications` | `gitlab_global_level_notifications` | settings | `GET /notification_settings` |
 | `group.gitlab.hfl.dev/v1alpha1` `Group` | `gitlab_group` | crud | `GET /groups/{id}` |
 | `group.gitlab.hfl.dev/v1alpha1` `GroupAccessToken` | `gitlab_group_access_token` | crud | `GET /groups/{id}/access_tokens/{token_id}` |
+| `group.gitlab.hfl.dev/v1alpha1` `GroupApplication` | `gitlab_group_application` | crud | `GET /groups/{id}/applications/{application_id}` |
 | `group.gitlab.hfl.dev/v1alpha1` `GroupBadge` | `gitlab_group_badge` | crud | `GET /groups/{id}/badges/{badge_id}` |
 | `group.gitlab.hfl.dev/v1alpha1` `GroupBranchProtection` | `gitlab_group_branch_protection` | crud | `GET /groups/{id}/protected_branches/{name}` |
 | `group.gitlab.hfl.dev/v1alpha1` `GroupCluster` | `gitlab_group_cluster` | crud | `GET /groups/{id}/clusters/{cluster_id}` |
 | `group.gitlab.hfl.dev/v1alpha1` `GroupCustomAttribute` | `gitlab_group_custom_attribute` | upsert | `GET /groups/{id}/custom_attributes/{key}` |
+| `group.gitlab.hfl.dev/v1alpha1` `GroupDebianDistribution` | — | crud | `GET /groups/{id}/-/debian_distributions/{codename}` |
 | `group.gitlab.hfl.dev/v1alpha1` `GroupDependencyProxy` | `gitlab_group_dependency_proxy` | settings | GraphQL `GroupDependencyProxySetting` |
 | `group.gitlab.hfl.dev/v1alpha1` `GroupDependencyProxyImageTtlPolicy` | `gitlab_group_dependency_proxy_image_ttl_policy` | settings | GraphQL `GroupDependencyProxyImageTtlPolicy` |
 | `group.gitlab.hfl.dev/v1alpha1` `GroupDeployToken` | `gitlab_group_deploy_token` | crud | `GET /groups/{id}/deploy_tokens/{token_id}` |
@@ -108,10 +111,13 @@ and pass `--groups` to the manager.
 | `group.gitlab.hfl.dev/v1alpha1` `GroupIntegrationMattermost` | `gitlab_group_integration_mattermost` | upsert | `GET /groups/{id}/integrations/mattermost` |
 | `group.gitlab.hfl.dev/v1alpha1` `GroupIntegrationMicrosoftTeams` | `gitlab_group_integration_microsoft_teams` | upsert | `GET /groups/{id}/integrations/microsoft-teams` |
 | `group.gitlab.hfl.dev/v1alpha1` `GroupIssueBoard` | `gitlab_group_issue_board` | crud | `GET /groups/{id}/boards/{board_id}` |
+| `group.gitlab.hfl.dev/v1alpha1` `GroupIssueBoardList` | — | crud | `GET /groups/{id}/boards/{board_id}/lists/{list_id}` |
 | `group.gitlab.hfl.dev/v1alpha1` `GroupLabel` | `gitlab_group_label` | crud | `GET /groups/{id}/labels/{name}` |
 | `group.gitlab.hfl.dev/v1alpha1` `GroupLdapLink` | `gitlab_group_ldap_link` | assoc | `GET /groups/{id}/ldap_group_links` |
 | `group.gitlab.hfl.dev/v1alpha1` `GroupLevelMrApprovals` | `gitlab_group_level_mr_approvals` | settings | `GET /groups/{id}/merge_request_approval_setting` |
 | `group.gitlab.hfl.dev/v1alpha1` `GroupMembership` | `gitlab_group_membership` | crud | `GET /groups/{id}/members/{user_id}` |
+| `group.gitlab.hfl.dev/v1alpha1` `GroupMilestone` | — | crud | `GET /groups/{id}/milestones/{milestone_id}` |
+| `group.gitlab.hfl.dev/v1alpha1` `GroupNotificationSettings` | — | settings | `GET /groups/{id}/notification_settings` |
 | `group.gitlab.hfl.dev/v1alpha1` `GroupProjectFileTemplate` | `gitlab_group_project_file_template` | upsert | `GET /groups/{id}` |
 | `group.gitlab.hfl.dev/v1alpha1` `GroupProtectedEnvironment` | `gitlab_group_protected_environment` | crud | `GET /groups/{id}/protected_environments/{name}` |
 | `group.gitlab.hfl.dev/v1alpha1` `GroupPushRules` | `gitlab_group` (`push_rules`) | upsert | `GET /groups/{id}/push_rule` |
@@ -121,9 +127,20 @@ and pass `--groups` to the manager.
 | `group.gitlab.hfl.dev/v1alpha1` `GroupServiceAccount` | `gitlab_group_service_account` | crud | `GET /groups/{id}/service_accounts/{user_id}` |
 | `group.gitlab.hfl.dev/v1alpha1` `GroupServiceAccountAccessToken` | `gitlab_group_service_account_access_token` | crud | `GET /groups/{id}/service_accounts/{user_id}/personal_access_tokens` (finds `id`) |
 | `group.gitlab.hfl.dev/v1alpha1` `GroupShareGroup` | `gitlab_group_share_group` | crud | `GET /groups/{id}` (finds `group_id`) |
+| `group.gitlab.hfl.dev/v1alpha1` `GroupSubscriptionBudgetCap` | `gitlab_subscription_budget_cap` | settings | GraphQL `GroupSubscriptionBudgetCap` |
+| `group.gitlab.hfl.dev/v1alpha1` `GroupSubscriptionBudgetCapUserOverride` | `gitlab_subscription_budget_cap_user_override` | settings | GraphQL `GroupSubscriptionBudgetCapUserOverride` |
 | `group.gitlab.hfl.dev/v1alpha1` `GroupVariable` | `gitlab_group_variable` | crud | `GET /groups/{id}/variables/{key}` |
+| `group.gitlab.hfl.dev/v1alpha1` `GroupWikiPage` | — | crud | `GET /groups/{id}/wikis/{slug}` |
+| `group.gitlab.hfl.dev/v1alpha1` `SecurityAttributeCategory` | `gitlab_security_attribute_category` | crud | GraphQL `SecurityAttributeCategory` |
+| `instance.gitlab.hfl.dev/v1alpha1` `InstanceBroadcastMessage` | — | crud | `GET /broadcast_messages/{id}` |
 | `instance.gitlab.hfl.dev/v1alpha1` `InstanceCluster` | `gitlab_instance_cluster` | crud | `GET /admin/clusters/{cluster_id}` |
+| `instance.gitlab.hfl.dev/v1alpha1` `InstanceCompliancePolicySettings` | — | settings | `GET /admin/security/compliance_policy_settings` |
+| `instance.gitlab.hfl.dev/v1alpha1` `InstanceGeoSite` | — | crud | `GET /geo_sites/{id}` |
+| `instance.gitlab.hfl.dev/v1alpha1` `InstanceLicense` | — | crud | `GET /license/{id}` |
+| `instance.gitlab.hfl.dev/v1alpha1` `InstancePlanLimits` | — | settings | `GET /application/plan_limits` |
 | `instance.gitlab.hfl.dev/v1alpha1` `InstanceServiceAccount` | `gitlab_instance_service_account` | crud | `GET /users/{user_id}` |
+| `instance.gitlab.hfl.dev/v1alpha1` `InstanceSubscriptionBudgetCap` | `gitlab_subscription_budget_cap` | settings | GraphQL `InstanceSubscriptionBudgetCap` |
+| `instance.gitlab.hfl.dev/v1alpha1` `InstanceSubscriptionBudgetCapUserOverride` | `gitlab_subscription_budget_cap_user_override` | settings | GraphQL `InstanceSubscriptionBudgetCapUserOverride` |
 | `instance.gitlab.hfl.dev/v1alpha1` `InstanceVariable` | `gitlab_instance_variable` | crud | `GET /admin/ci/variables/{key}` |
 | `integration.gitlab.hfl.dev/v1alpha1` `IntegrationSlack` | `gitlab_integration_slack` | upsert | `GET /projects/{id}/integrations/slack` |
 | `member.gitlab.hfl.dev/v1alpha1` `MemberRole` | `gitlab_member_role` | crud | `GET /member_roles` (finds `id`) |
@@ -134,21 +151,25 @@ and pass `--groups` to the manager.
 | `pipeline.gitlab.hfl.dev/v1alpha1` `PipelineTrigger` | `gitlab_pipeline_trigger` | crud | `GET /projects/{id}/triggers/{trigger_id}` |
 | `project.gitlab.hfl.dev/v1alpha1` `Project` | `gitlab_project` | crud | `GET /projects/{id}` |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectAccessToken` | `gitlab_project_access_token` | crud | `GET /projects/{id}/access_tokens/{token_id}` |
+| `project.gitlab.hfl.dev/v1alpha1` `ProjectAlias` | — | crud | `GET /project_aliases/{name}` |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectApprovalRule` | `gitlab_project_approval_rule`, `gitlab_project_approval_rules` | crud | `GET /projects/{id}/approval_rules/{approval_rule_id}` |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectBadge` | `gitlab_project_badge` | crud | `GET /projects/{id}/badges/{badge_id}` |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectCicdCatalog` | `gitlab_project_cicd_catalog` | upsert | GraphQL `ProjectCatalogResource` |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectCluster` | `gitlab_project_cluster` | crud | `GET /projects/{id}/clusters/{cluster_id}` |
+| `project.gitlab.hfl.dev/v1alpha1` `ProjectClusterAgentUrlConfiguration` | — | crud | `GET /projects/{id}/cluster_agents/{agent_id}/url_configurations/{url_configuration_id}` |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectComplianceFrameworks` | `gitlab_project_compliance_frameworks` | upsert | GraphQL `ProjectComplianceFrameworks` |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectContainerRepositoryProtection` | `gitlab_project_container_repository_protection` | crud | `GET /projects/{id}/registry/protection/repository/rules` (finds `id`) |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectContainerScanning` | `gitlab_project_container_scanning` | settings | GraphQL `GetContainerScanningForRegistry` |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectContainerTagProtection` | `gitlab_project_container_tag_protection` | crud | `GET /projects/{id}/registry/protection/tag/rules` (finds `id`) |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectCustomAttribute` | `gitlab_project_custom_attribute` | upsert | `GET /projects/{id}/custom_attributes/{key}` |
+| `project.gitlab.hfl.dev/v1alpha1` `ProjectDebianDistribution` | — | crud | `GET /projects/{id}/debian_distributions/{codename}` |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectDeployToken` | `gitlab_project_deploy_token` | crud | `GET /projects/{id}/deploy_tokens/{token_id}` |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectEnvironment` | `gitlab_project_environment` | crud | `GET /projects/{id}/environments/{environment_id}` |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectErrorTrackingClientKey` | `gitlab_project_error_tracking_client_key` | crud | `GET /projects/{id}/error_tracking/client_keys` (finds `id`) |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectErrorTrackingSettings` | `gitlab_project_error_tracking_settings` | settings | `GET /projects/{id}/error_tracking/settings` |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectExternalStatusCheck` | `gitlab_project_external_status_check` | crud | `GET /projects/{id}/external_status_checks` (finds `id`) |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectFeatureFlag` | `gitlab_project_feature_flag` | crud | `GET /projects/{id}/feature_flags/{feature_flag_name}` |
+| `project.gitlab.hfl.dev/v1alpha1` `ProjectFeatureFlagSettings` | — | settings | `GET /projects/{id}/feature_flags_settings` |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectFeatureFlagUserList` | `gitlab_project_feature_flag_user_list` | crud | `GET /projects/{id}/feature_flags_user_lists/{iid}` |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectFreezePeriod` | `gitlab_project_freeze_period` | crud | `GET /projects/{id}/freeze_periods/{freeze_period_id}` |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectHook` | `gitlab_project_hook` | crud | `GET /projects/{id}/hooks/{hook_id}` |
@@ -164,13 +185,17 @@ and pass `--groups` to the manager.
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectIntegrationMatrix` | `gitlab_project_integration_matrix` | upsert | `GET /projects/{id}/integrations/matrix` |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectIntegrationMattermost` | `gitlab_project_integration_mattermost` | upsert | `GET /projects/{id}/integrations/mattermost` |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectIntegrationMicrosoftTeams` | `gitlab_project_integration_microsoft_teams` | upsert | `GET /projects/{id}/integrations/microsoft-teams` |
+| `project.gitlab.hfl.dev/v1alpha1` `ProjectIntegrationPackagist` | `gitlab_project_integration_packagist` | upsert | `GET /projects/{id}/integrations/packagist` |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectIntegrationPipelinesEmail` | `gitlab_project_integration_pipelines_email` | upsert | `GET /projects/{id}/integrations/pipelines-email` |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectIntegrationRedmine` | `gitlab_project_integration_redmine` | upsert | `GET /projects/{id}/integrations/redmine` |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectIntegrationTelegram` | `gitlab_project_integration_telegram` | upsert | `GET /projects/{id}/integrations/telegram` |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectIntegrationYoutrack` | `gitlab_project_integration_youtrack` | upsert | `GET /projects/{id}/integrations/youtrack` |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectIssue` | `gitlab_project_issue` | crud | `GET /projects/{id}/issues/{issue_iid}` |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectIssueBoard` | `gitlab_project_issue_board` | crud | `GET /projects/{id}/boards/{board_id}` |
+| `project.gitlab.hfl.dev/v1alpha1` `ProjectIssueBoardList` | — | crud | `GET /projects/{id}/boards/{board_id}/lists/{list_id}` |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectIssueLink` | `gitlab_project_issue_link` | crud | `GET /projects/{id}/issues/{issue_iid}/links/{issue_link_id}` |
+| `project.gitlab.hfl.dev/v1alpha1` `ProjectJobTokenGroupPolicies` | `gitlab_project_fine_grained_token_scope` | crud | GraphQL `ProjectJobTokenGroupPolicies` |
+| `project.gitlab.hfl.dev/v1alpha1` `ProjectJobTokenProjectPolicies` | `gitlab_project_fine_grained_token_scope` | crud | GraphQL `ProjectJobTokenProjectPolicies` |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectJobTokenScope` | `gitlab_project_job_token_scope`, `gitlab_project_job_token_scopes` | settings | `GET /projects/{id}/job_token_scope` |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectLabel` | `gitlab_project_label` | crud | `GET /projects/{id}/labels/{name}` |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectLevelMrApprovals` | `gitlab_project_level_mr_approvals` | settings | `GET /projects/{id}/merge_request_approval_setting` |
@@ -185,6 +210,7 @@ and pass `--groups` to the manager.
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectPullMirror` | `gitlab_project_pull_mirror` | settings | `GET /projects/{id}/mirror/pull` |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectPushMirror` | `gitlab_project_push_mirror` | crud | `GET /projects/{id}/remote_mirrors/{mirror_id}` |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectPushRules` | `gitlab_project_push_rules` | upsert | `GET /projects/{id}/push_rule` |
+| `project.gitlab.hfl.dev/v1alpha1` `ProjectResourceGroup` | — | settings | `GET /projects/{id}/resource_groups/{key}` |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectRunnerEnablement` | `gitlab_project_runner_enablement` | crud | `GET /projects/{id}/runners` (finds `id`) |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectSavedReply` | `gitlab_project_saved_reply` | crud | GraphQL `ProjectSavedReply` |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectSecretDetectionValidityChecks` | `gitlab_project_secret_detection_validity_checks` | settings | GraphQL `SecurityConfigurationValidityChecks` |
@@ -198,6 +224,7 @@ and pass `--groups` to the manager.
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectTargetBranchRule` | `gitlab_project_target_branch_rule` | crud | GraphQL `ProjectTargetBranchRules` (finds `id`) |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectVariable` | `gitlab_project_variable` | crud | `GET /projects/{id}/variables/{key}` |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectWikiPage` | `gitlab_project_wiki_page` | crud | `GET /projects/{id}/wikis/{slug}` |
+| `project.gitlab.hfl.dev/v1alpha1` `ProjectWorkItemSavedView` | `gitlab_project_work_item_saved_view` | crud | GraphQL `ProjectWorkItemSavedView` |
 | `release.gitlab.hfl.dev/v1alpha1` `Release` | `gitlab_release` | crud | `GET /projects/{id}/releases/{tag_name}` |
 | `release.gitlab.hfl.dev/v1alpha1` `ReleaseLink` | `gitlab_release_link` | crud | `GET /projects/{id}/releases/{tag_name}/assets/links/{link_id}` |
 | `repository.gitlab.hfl.dev/v1alpha1` `RepositoryFile` | `gitlab_repository_file` | upsert | `GET /projects/{id}/repository/files/{file_path}` |
@@ -301,13 +328,36 @@ and pass `--groups` to the manager.
   empties it). `ComplianceFrameworkFromTemplate`'s `templateId` is used only
   when it is made. `ProjectTargetBranchRule` cannot be updated (a change is
   drift: delete and recreate the object), as Terraform replaces it.
+- `ProjectJobTokenGroupPolicies` and `ProjectJobTokenProjectPolicies` say
+  what one group or project on a project's CI/CD job token allowlist may do
+  (`READ_PACKAGES`, ...), and are Terraform's
+  `gitlab_project_fine_grained_token_scope`. The object puts the group or
+  project on the allowlist and deleting it takes it off, so do not also list
+  it another way. They need the project's fine-grained job token
+  permissions turned on.
+- `RepositoryFile` stands in for `gitlab_repository_files` too: one object
+  and one commit for each file, not many files in one commit.
+- `InstancePlanLimits` changes the limits of the plan `plan_name` names;
+  `ProjectResourceGroup` changes how jobs queue in a resource group a
+  pipeline has made already. A board list's update takes only its
+  `position`. `GroupNotificationSettings` holds the token owner's own
+  settings, and GitLab reads its events back in another form, so they are
+  written when the spec changes and not compared.
+- Deleting an `InstanceLicense` removes the license from GitLab, and
+  deleting an `InstanceGeoSite` removes the site from Geo. To let go of one
+  and keep it, set `krm.hfl.dev/deletion-policy: abandon` first.
 - Many kinds need GitLab Premium or Ultimate, or an administrator's token;
   they are proven on the fake only (readiness `fake`).
 
 ## Not covered
 
 <!-- BEGIN generated: not covered (krmgen.py, from vendor.yaml hardBlocks and draftNotes) -->
-Every one of the 148 Terraform gap types has a kind.
+2 of the 152 Terraform gap types have no kind: 2 are not built (`hardBlocks` in `hack/gen/vendor.yaml`).
+
+| Terraform | Status | Why |
+| --- | --- | --- |
+| `gitlab_project_security_attribute` | not built | It assigns the attributes gitlab_security_attribute makes, which no kind does yet. GitLab adds and removes them one at a time over GraphQL, and krm-rest-runtime cannot test an object read back from a GraphQL list without an ID of its own. |
+| `gitlab_security_attribute` | not built | GitLab answers a security attribute only inside its category (a GraphQL list in a list), and krm-rest-runtime finds an object in one list, not in nested ones. SecurityAttributeCategory manages the category. |
 <!-- END generated: not covered -->
 
 Limits of kinds that cover a Terraform type:

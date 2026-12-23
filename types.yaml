@@ -4541,6 +4541,7 @@ kinds:
   compareReturnedOnly: true
   terraform:
   - gitlab_repository_file
+  - gitlab_repository_files
   sample:
     projectID: example-id
     filePath: example-file-path
@@ -4933,6 +4934,520 @@ kinds:
     created_at: '2015-09-03T07:24:44.627Z'
     last_used_at: '2020-09-03T07:24:44.627Z'
   readiness: live
+- kind: GroupDebianDistribution
+  group: group.gitlab.hfl.dev
+  version: v1alpha1
+  plural: groupdebiandistributions
+  shape: crud
+  create:
+    method: POST
+    path: /groups/{id}/-/debian_distributions
+  read:
+    method: GET
+    path: /groups/{id}/-/debian_distributions/{codename}
+  update:
+    method: PUT
+    path: /groups/{id}/-/debian_distributions/{codename}
+  delete:
+    method: DELETE
+    path: /groups/{id}/-/debian_distributions/{codename}
+  params:
+  - name: id
+    field: groupID
+  id:
+    param: codename
+    from: codename
+  terraform: []
+  sample:
+    groupID: example-id
+    codename: sid
+  serverFields:
+    id: 1
+    version: '12'
+  readiness: fake
+- kind: GroupIssueBoardList
+  group: group.gitlab.hfl.dev
+  version: v1alpha1
+  plural: groupissueboardlists
+  shape: crud
+  create:
+    method: POST
+    path: /groups/{id}/boards/{board_id}/lists
+  read:
+    method: GET
+    path: /groups/{id}/boards/{board_id}/lists/{list_id}
+  update:
+    method: PUT
+    path: /groups/{id}/boards/{board_id}/lists/{list_id}
+  delete:
+    method: DELETE
+    path: /groups/{id}/boards/{board_id}/lists/{list_id}
+  params:
+  - name: id
+    field: groupID
+  - name: board_id
+    field: boardID
+  id:
+    param: list_id
+    from: id
+  writeOnly:
+  - assignee_id
+  - iteration_id
+  - label_id
+  - milestone_id
+  - status_id
+  createOnly:
+  - assignee_id
+  - iteration_id
+  - label_id
+  - milestone_id
+  - status_id
+  terraform: []
+  sample:
+    groupID: example-id
+    boardID: example-board-id
+    label_id: 7
+  serverFields:
+    assignee: {}
+    iteration: {}
+    label: {}
+    limit_metric: issue_count
+    max_issue_count: 0
+    max_issue_weight: 0
+    milestone: {}
+    status: {}
+  readiness: fake
+- kind: GroupMilestone
+  group: group.gitlab.hfl.dev
+  version: v1alpha1
+  plural: groupmilestones
+  shape: crud
+  create:
+    method: POST
+    path: /groups/{id}/milestones
+  read:
+    method: GET
+    path: /groups/{id}/milestones/{milestone_id}
+  update:
+    method: PUT
+    path: /groups/{id}/milestones/{milestone_id}
+  delete:
+    method: DELETE
+    path: /groups/{id}/milestones/{milestone_id}
+  params:
+  - name: id
+    field: groupID
+  id:
+    param: milestone_id
+    from: id
+  terraform: []
+  sample:
+    groupID: example-id
+    title: example-title
+  serverFields:
+    created_at: example-created-at
+    expired: true
+    group_id: example-group-id
+    iid: 1
+    project_id: 1
+    state: example-state
+    updated_at: example-updated-at
+    web_url: example-web-url
+  readiness: fake
+- kind: GroupNotificationSettings
+  group: group.gitlab.hfl.dev
+  version: v1alpha1
+  plural: groupnotificationsettingses
+  shape: settings
+  read:
+    method: GET
+    path: /groups/{id}/notification_settings
+  update:
+    method: PUT
+    path: /groups/{id}/notification_settings
+  params:
+  - name: id
+    field: groupID
+  writeOnly:
+  - change_reviewer_merge_request
+  - close_issue
+  - close_merge_request
+  - failed_pipeline
+  - fixed_pipeline
+  - issue_due
+  - merge_merge_request
+  - merge_when_pipeline_succeeds
+  - moved_project
+  - new_epic
+  - new_issue
+  - new_merge_request
+  - new_note
+  - new_release
+  - push_to_merge_request
+  - reassign_issue
+  - reassign_merge_request
+  - reopen_issue
+  - reopen_merge_request
+  - service_account_failed_pipeline
+  - service_account_fixed_pipeline
+  - service_account_success_pipeline
+  - success_pipeline
+  terraform: []
+  sample:
+    groupID: example-id
+    level: watch
+  serverFields:
+    events: example-events
+  readiness: fake
+- kind: GroupWikiPage
+  group: group.gitlab.hfl.dev
+  version: v1alpha1
+  plural: groupwikipages
+  shape: crud
+  create:
+    method: POST
+    path: /groups/{id}/wikis
+  read:
+    method: GET
+    path: /groups/{id}/wikis/{slug}
+  update:
+    method: PUT
+    path: /groups/{id}/wikis/{slug}
+  delete:
+    method: DELETE
+    path: /groups/{id}/wikis/{slug}
+  params:
+  - name: id
+    field: groupID
+  id:
+    param: slug
+    from: slug
+  terraform: []
+  sample:
+    groupID: example-id
+    title: example-title
+    content: example-content
+  serverFields:
+    encoding: UTF-8
+    wiki_page_meta_id: 123
+  readiness: fake
+- kind: InstanceBroadcastMessage
+  group: instance.gitlab.hfl.dev
+  version: v1alpha1
+  plural: instancebroadcastmessages
+  shape: crud
+  create:
+    method: POST
+    path: /broadcast_messages
+  read:
+    method: GET
+    path: /broadcast_messages/{id}
+  update:
+    method: PUT
+    path: /broadcast_messages/{id}
+  delete:
+    method: DELETE
+    path: /broadcast_messages/{id}
+  id:
+    param: id
+    from: id
+  terraform: []
+  sample:
+    message: example-message
+  serverFields:
+    active: true
+  readiness: fake
+- kind: InstanceCompliancePolicySettings
+  group: instance.gitlab.hfl.dev
+  version: v1alpha1
+  plural: instancecompliancepolicysettingses
+  shape: settings
+  read:
+    method: GET
+    path: /admin/security/compliance_policy_settings
+  update:
+    method: PUT
+    path: /admin/security/compliance_policy_settings
+  terraform: []
+  sample:
+    csp_namespace_id: 1
+  readiness: fake
+- kind: InstanceGeoSite
+  group: instance.gitlab.hfl.dev
+  version: v1alpha1
+  plural: instancegeosites
+  shape: crud
+  create:
+    method: POST
+    path: /geo_sites
+  read:
+    method: GET
+    path: /geo_sites/{id}
+  update:
+    method: PUT
+    path: /geo_sites/{id}
+  delete:
+    method: DELETE
+    path: /geo_sites/{id}
+  id:
+    param: id
+    from: id
+  createOnly:
+  - primary
+  terraform: []
+  sample:
+    name: eu
+    url: https://eu.gitlab.example.com/
+  serverFields:
+    _links: {}
+    current: true
+    web_edit_url: example-web-edit-url
+    web_geo_replication_details_url: example-web-geo-replication-details-url
+  readiness: fake
+- kind: InstanceLicense
+  group: instance.gitlab.hfl.dev
+  version: v1alpha1
+  plural: instancelicenses
+  shape: crud
+  create:
+    method: POST
+    path: /license
+  read:
+    method: GET
+    path: /license/{id}
+  delete:
+    method: DELETE
+    path: /license/{id}
+  id:
+    param: id
+    from: id
+  writeOnly:
+  - license
+  terraform: []
+  sample:
+    license: example-license
+  serverFields:
+    active_users: 1
+    add_ons: {}
+    created_at: '2012-05-28T04:42:42-07:00'
+    expired: true
+    expires_at: '2022-01-27'
+    historical_max: 300
+    licensee: {}
+    maximum_user_count: 300
+    overage: 200
+    plan: silver
+    starts_at: '2018-01-27'
+    user_limit: 200
+  readiness: fake
+- kind: InstancePlanLimits
+  group: instance.gitlab.hfl.dev
+  version: v1alpha1
+  plural: instanceplanlimitses
+  shape: settings
+  read:
+    method: GET
+    path: /application/plan_limits
+    query:
+      plan_name: "{plan_name}"
+  update:
+    method: PUT
+    path: /application/plan_limits
+  writeOnly:
+  - plan_name
+  terraform: []
+  sample:
+    plan_name: default
+    ci_active_jobs: 500
+  serverFields:
+    limits_history: {}
+  readiness: fake
+- kind: ProjectAlias
+  group: project.gitlab.hfl.dev
+  version: v1alpha1
+  plural: projectaliases
+  shape: crud
+  create:
+    method: POST
+    path: /project_aliases
+  read:
+    method: GET
+    path: /project_aliases/{name}
+  delete:
+    method: DELETE
+    path: /project_aliases/{name}
+  id:
+    param: name
+    from: name
+  writeOnly:
+  - project_id
+  terraform: []
+  sample:
+    project_id: gitlab-org/gitlab
+    name: gitlab
+  serverFields:
+    id: 1
+  readiness: fake
+- kind: ProjectClusterAgentUrlConfiguration
+  group: project.gitlab.hfl.dev
+  version: v1alpha1
+  plural: projectclusteragenturlconfigurations
+  shape: crud
+  create:
+    method: POST
+    path: /projects/{id}/cluster_agents/{agent_id}/url_configurations
+  read:
+    method: GET
+    path: /projects/{id}/cluster_agents/{agent_id}/url_configurations/{url_configuration_id}
+  delete:
+    method: DELETE
+    path: /projects/{id}/cluster_agents/{agent_id}/url_configurations/{url_configuration_id}
+  params:
+  - name: id
+    field: projectID
+  - name: agent_id
+    field: agentID
+  id:
+    param: url_configuration_id
+    from: id
+  writeOnly:
+  - client_key
+  terraform: []
+  sample:
+    projectID: example-id
+    agentID: example-agent-id
+    url: grpcs://agent.example.com:4242
+  serverFields:
+    agent_id: 1
+    public_key: example-public-key
+  readiness: fake
+- kind: ProjectDebianDistribution
+  group: project.gitlab.hfl.dev
+  version: v1alpha1
+  plural: projectdebiandistributions
+  shape: crud
+  create:
+    method: POST
+    path: /projects/{id}/debian_distributions
+  read:
+    method: GET
+    path: /projects/{id}/debian_distributions/{codename}
+  update:
+    method: PUT
+    path: /projects/{id}/debian_distributions/{codename}
+  delete:
+    method: DELETE
+    path: /projects/{id}/debian_distributions/{codename}
+  params:
+  - name: id
+    field: projectID
+  id:
+    param: codename
+    from: codename
+  terraform: []
+  sample:
+    projectID: example-id
+    codename: sid
+  serverFields:
+    id: 1
+    version: '12'
+  readiness: fake
+- kind: ProjectFeatureFlagSettings
+  group: project.gitlab.hfl.dev
+  version: v1alpha1
+  plural: projectfeatureflagsettingses
+  shape: settings
+  read:
+    method: GET
+    path: /projects/{id}/feature_flags_settings
+  update:
+    method: PUT
+    path: /projects/{id}/feature_flags_settings
+  params:
+  - name: id
+    field: projectID
+  terraform: []
+  sample:
+    projectID: example-id
+    minimum_role: no_one_allowed
+  readiness: fake
+- kind: ProjectIssueBoardList
+  group: project.gitlab.hfl.dev
+  version: v1alpha1
+  plural: projectissueboardlists
+  shape: crud
+  create:
+    method: POST
+    path: /projects/{id}/boards/{board_id}/lists
+  read:
+    method: GET
+    path: /projects/{id}/boards/{board_id}/lists/{list_id}
+  update:
+    method: PUT
+    path: /projects/{id}/boards/{board_id}/lists/{list_id}
+  delete:
+    method: DELETE
+    path: /projects/{id}/boards/{board_id}/lists/{list_id}
+  params:
+  - name: id
+    field: projectID
+  - name: board_id
+    field: boardID
+  id:
+    param: list_id
+    from: id
+  writeOnly:
+  - assignee_id
+  - iteration_id
+  - label_id
+  - milestone_id
+  - status_id
+  createOnly:
+  - assignee_id
+  - iteration_id
+  - label_id
+  - milestone_id
+  - status_id
+  terraform: []
+  sample:
+    projectID: example-id
+    boardID: example-board-id
+    label_id: 7
+  serverFields:
+    assignee: {}
+    iteration: {}
+    label: {}
+    limit_metric: issue_count
+    max_issue_count: 0
+    max_issue_weight: 0
+    milestone: {}
+    status: {}
+  readiness: fake
+- kind: ProjectResourceGroup
+  group: project.gitlab.hfl.dev
+  version: v1alpha1
+  plural: projectresourcegroups
+  shape: settings
+  read:
+    method: GET
+    path: /projects/{id}/resource_groups/{key}
+  update:
+    method: PUT
+    path: /projects/{id}/resource_groups/{key}
+  params:
+  - name: id
+    field: projectID
+  - name: key
+    field: key
+  terraform: []
+  sample:
+    projectID: example-id
+    key: example-key
+    process_mode: oldest_first
+  serverFields:
+    created_at: '2021-09-01T08:04:59.650Z'
+    updated_at: '2021-09-01T08:04:59.650Z'
+  readiness: fake
 - kind: ComplianceFramework
   group: compliance.gitlab.hfl.dev
   version: v1alpha1
@@ -5727,6 +6242,160 @@ kinds:
   sample:
     fullPath: example-group/example-project
     enable: true
+  readiness: fake
+- kind: ProjectJobTokenGroupPolicies
+  group: project.gitlab.hfl.dev
+  version: v1alpha1
+  plural: projectjobtokengrouppolicieses
+  shape: crud
+  create:
+    method: POST
+    path: /api/graphql
+    graphql:
+      operation: AddProjectJobTokenGroupPolicies
+      query: "mutation AddProjectJobTokenGroupPolicies($input: CiJobTokenScopeAddGroupOrProjectInput!) { ciJobTokenScopeAddGroupOrProject(input: $input) { ciJobTokenScopeAllowlistEntry { target { ... on CiJobTokenAccessibleGroup { id fullPath } } defaultPermissions jobTokenPolicies } errors } }"
+      variables:
+        input:
+          projectPath: "{projectPath}"
+          targetPath: "{targetPath}"
+          defaultPermissions: false
+          jobTokenPolicies: "{jobTokenPolicies}"
+      result: ciJobTokenScopeAddGroupOrProject/ciJobTokenScopeAllowlistEntry
+      errors: ciJobTokenScopeAddGroupOrProject/errors
+  read:
+    method: POST
+    path: /api/graphql
+    graphql:
+      operation: ProjectJobTokenGroupPolicies
+      query: "query ProjectJobTokenGroupPolicies($fullPath: ID!) { project(fullPath: $fullPath) { ciJobTokenScopeAllowlist { groupsAllowlist { nodes { target { ... on CiJobTokenAccessibleGroup { id fullPath } } defaultPermissions jobTokenPolicies } } } } }"
+      variables:
+        fullPath: "{projectPath}"
+      result: project/ciJobTokenScopeAllowlist/groupsAllowlist/nodes
+    find:
+      field: target.fullPath
+      param: id
+  update:
+    method: POST
+    path: /api/graphql
+    graphql:
+      operation: UpdateProjectJobTokenGroupPolicies
+      query: "mutation UpdateProjectJobTokenGroupPolicies($input: CiJobTokenScopeUpdatePoliciesInput!) { ciJobTokenScopeUpdatePolicies(input: $input) { ciJobTokenScopeAllowlistEntry { defaultPermissions jobTokenPolicies } errors } }"
+      variables:
+        input:
+          projectPath: "{projectPath}"
+          targetPath: "{id}"
+          defaultPermissions: false
+          jobTokenPolicies: "{jobTokenPolicies}"
+      result: ciJobTokenScopeUpdatePolicies/ciJobTokenScopeAllowlistEntry
+      errors: ciJobTokenScopeUpdatePolicies/errors
+  delete:
+    method: POST
+    path: /api/graphql
+    graphql:
+      operation: RemoveProjectJobTokenGroupPolicies
+      query: "mutation RemoveProjectJobTokenGroupPolicies($input: CiJobTokenScopeRemoveGroupInput!) { ciJobTokenScopeRemoveGroup(input: $input) { errors } }"
+      variables:
+        input:
+          projectPath: "{projectPath}"
+          targetGroupPath: "{id}"
+      errors: ciJobTokenScopeRemoveGroup/errors
+  params:
+  - name: projectPath
+    field: projectPath
+  id:
+    param: id
+    from: target/fullPath
+  writeOnly:
+  - targetPath
+  createOnly:
+  - targetPath
+  compare:
+    jobTokenPolicies: unordered
+  terraform:
+  - gitlab_project_fine_grained_token_scope
+  sample:
+    projectPath: example-group/example-project
+    targetPath: example-group
+    jobTokenPolicies:
+    - READ_PACKAGES
+    - READ_REPOSITORIES
+  readiness: fake
+- kind: ProjectJobTokenProjectPolicies
+  group: project.gitlab.hfl.dev
+  version: v1alpha1
+  plural: projectjobtokenprojectpolicieses
+  shape: crud
+  create:
+    method: POST
+    path: /api/graphql
+    graphql:
+      operation: AddProjectJobTokenProjectPolicies
+      query: "mutation AddProjectJobTokenProjectPolicies($input: CiJobTokenScopeAddGroupOrProjectInput!) { ciJobTokenScopeAddGroupOrProject(input: $input) { ciJobTokenScopeAllowlistEntry { target { ... on CiJobTokenAccessibleProject { id fullPath } } defaultPermissions jobTokenPolicies } errors } }"
+      variables:
+        input:
+          projectPath: "{projectPath}"
+          targetPath: "{targetPath}"
+          defaultPermissions: false
+          jobTokenPolicies: "{jobTokenPolicies}"
+      result: ciJobTokenScopeAddGroupOrProject/ciJobTokenScopeAllowlistEntry
+      errors: ciJobTokenScopeAddGroupOrProject/errors
+  read:
+    method: POST
+    path: /api/graphql
+    graphql:
+      operation: ProjectJobTokenProjectPolicies
+      query: "query ProjectJobTokenProjectPolicies($fullPath: ID!) { project(fullPath: $fullPath) { ciJobTokenScopeAllowlist { projectsAllowlist { nodes { target { ... on CiJobTokenAccessibleProject { id fullPath } } defaultPermissions jobTokenPolicies } } } } }"
+      variables:
+        fullPath: "{projectPath}"
+      result: project/ciJobTokenScopeAllowlist/projectsAllowlist/nodes
+    find:
+      field: target.fullPath
+      param: id
+  update:
+    method: POST
+    path: /api/graphql
+    graphql:
+      operation: UpdateProjectJobTokenProjectPolicies
+      query: "mutation UpdateProjectJobTokenProjectPolicies($input: CiJobTokenScopeUpdatePoliciesInput!) { ciJobTokenScopeUpdatePolicies(input: $input) { ciJobTokenScopeAllowlistEntry { defaultPermissions jobTokenPolicies } errors } }"
+      variables:
+        input:
+          projectPath: "{projectPath}"
+          targetPath: "{id}"
+          defaultPermissions: false
+          jobTokenPolicies: "{jobTokenPolicies}"
+      result: ciJobTokenScopeUpdatePolicies/ciJobTokenScopeAllowlistEntry
+      errors: ciJobTokenScopeUpdatePolicies/errors
+  delete:
+    method: POST
+    path: /api/graphql
+    graphql:
+      operation: RemoveProjectJobTokenProjectPolicies
+      query: "mutation RemoveProjectJobTokenProjectPolicies($input: CiJobTokenScopeRemoveProjectInput!) { ciJobTokenScopeRemoveProject(input: $input) { errors } }"
+      variables:
+        input:
+          projectPath: "{projectPath}"
+          targetProjectPath: "{id}"
+      errors: ciJobTokenScopeRemoveProject/errors
+  params:
+  - name: projectPath
+    field: projectPath
+  id:
+    param: id
+    from: target/fullPath
+  writeOnly:
+  - targetPath
+  createOnly:
+  - targetPath
+  compare:
+    jobTokenPolicies: unordered
+  terraform:
+  - gitlab_project_fine_grained_token_scope
+  sample:
+    projectPath: example-group/example-project
+    targetPath: example-group/other-project
+    jobTokenPolicies:
+    - READ_PACKAGES
+    - READ_REPOSITORIES
   readiness: fake
 - kind: ProjectPackageDependencyProxy
   group: project.gitlab.hfl.dev

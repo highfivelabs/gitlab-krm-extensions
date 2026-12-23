@@ -1,0 +1,66 @@
+# What a group on a project's CI/CD job token allowlist may do with it:
+# https://docs.gitlab.com/api/graphql/reference/mutations/#cijobtokenscopeaddgrouporproject
+# https://docs.gitlab.com/api/graphql/reference/mutations/#cijobtokenscopeupdatepolicies
+# The entry has no ID of its own: the target's path names it.
+# defaultPermissions is always false: true would ignore the policies.
+terraform: [gitlab_project_fine_grained_token_scope]
+kind: ProjectJobTokenGroupPolicies
+group: project
+shape: crud
+params:
+  projectPath:
+fields:
+  targetPath:
+    type: string
+  jobTokenPolicies:
+    type: array
+    items: {type: string, enum: [ADMIN_BADGES, ADMIN_DEPLOYMENTS, ADMIN_ENVIRONMENTS, ADMIN_JOBS, ADMIN_PACKAGES, ADMIN_PIPELINES, ADMIN_RELEASES, ADMIN_REPOSITORIES, ADMIN_SECURE_FILES, ADMIN_TERRAFORM_STATE, READ_BADGES, READ_DEPLOYMENTS, READ_ENVIRONMENTS, READ_JOBS, READ_MERGE_REQUESTS, READ_PACKAGES, READ_PIPELINES, READ_RELEASES, READ_REPOSITORIES, READ_SECURE_FILES, READ_TERRAFORM_STATE, READ_WORK_ITEMS]}
+required: [targetPath, jobTokenPolicies]
+writeOnly: [targetPath]
+createOnly: [targetPath]
+id: target/fullPath
+compare: {jobTokenPolicies: unordered}
+sample: {projectPath: example-group/example-project, targetPath: example-group, jobTokenPolicies: [READ_PACKAGES, READ_REPOSITORIES]}
+read:
+  query: |
+    query ProjectJobTokenGroupPolicies($fullPath: ID!) {
+      project(fullPath: $fullPath) {
+        ciJobTokenScopeAllowlist {
+          groupsAllowlist {
+            nodes { target { ... on CiJobTokenAccessibleGroup { id fullPath } } defaultPermissions jobTokenPolicies }
+          }
+        }
+      }
+    }
+  variables: {fullPath: "{projectPath}"}
+  result: project/ciJobTokenScopeAllowlist/groupsAllowlist/nodes
+  find: {field: target.fullPath}
+create:
+  query: |
+    mutation AddProjectJobTokenGroupPolicies($input: CiJobTokenScopeAddGroupOrProjectInput!) {
+      ciJobTokenScopeAddGroupOrProject(input: $input) {
+        ciJobTokenScopeAllowlistEntry { target { ... on CiJobTokenAccessibleGroup { id fullPath } } defaultPermissions jobTokenPolicies }
+        errors
+      }
+    }
+  variables:
+    input: {projectPath: "{projectPath}", targetPath: "{targetPath}", defaultPermissions: false, jobTokenPolicies: "{jobTokenPolicies}"}
+  result: ciJobTokenScopeAddGroupOrProject/ciJobTokenScopeAllowlistEntry
+update:
+  query: |
+    mutation UpdateProjectJobTokenGroupPolicies($input: CiJobTokenScopeUpdatePoliciesInput!) {
+      ciJobTokenScopeUpdatePolicies(input: $input) {
+        ciJobTokenScopeAllowlistEntry { defaultPermissions jobTokenPolicies }
+        errors
+      }
+    }
+  variables:
+    input: {projectPath: "{projectPath}", targetPath: "{id}", defaultPermissions: false, jobTokenPolicies: "{jobTokenPolicies}"}
+  result: ciJobTokenScopeUpdatePolicies/ciJobTokenScopeAllowlistEntry
+delete:
+  query: |
+    mutation RemoveProjectJobTokenGroupPolicies($input: CiJobTokenScopeRemoveGroupInput!) {
+      ciJobTokenScopeRemoveGroup(input: $input) { errors }
+    }
+  variables:
+    input: {projectPath: "{projectPath}", targetGroupPath: "{id}"}

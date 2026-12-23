@@ -56,6 +56,8 @@ updateFields:
     skip: [labels]
   /projects/{id}/boards/{board_id}:
     skip: [labels]
+  /groups/{id}/boards/{board_id}/lists/{list_id}: {}
+  /projects/{id}/boards/{board_id}/lists/{list_id}: {}
 overrides:
   map:
     gitlab_branch_protection: /projects/{id}/protected_branches/{name}
@@ -112,7 +114,38 @@ overrides:
     # Supplement (deploy_keys.yaml): GitLab's own item path, named apart
     # from the DeployKey kind's.
     gitlab_deploy_key_enable: /projects/{id}/deploy_keys/{enabled_key_id}
+    # Many files in one commit; here each file is an object.
+    gitlab_repository_file: /projects/{id}/repository/files/{file_path}
+    gitlab_repository_files: /projects/{id}/repository/files/{file_path}
+  # Kinds for API resources Terraform has no resource for (api-kinds.patch).
+  apiKinds:
+    /admin/security/compliance_policy_settings: InstanceCompliancePolicySettings
+    /application/plan_limits: InstancePlanLimits
+    "/broadcast_messages/{id}": InstanceBroadcastMessage
+    "/geo_sites/{id}": InstanceGeoSite
+    "/license/{id}": InstanceLicense
+    "/project_aliases/{name}": ProjectAlias
+    "/groups/{id}/boards/{board_id}/lists/{list_id}": GroupIssueBoardList
+    "/groups/{id}/milestones/{milestone_id}": GroupMilestone
+    "/groups/{id}/notification_settings": GroupNotificationSettings
+    "/groups/{id}/wikis/{slug}": GroupWikiPage
+    "/groups/{id}/-/debian_distributions/{codename}": GroupDebianDistribution
+    "/projects/{id}/boards/{board_id}/lists/{list_id}": ProjectIssueBoardList
+    "/projects/{id}/cluster_agents/{agent_id}/url_configurations/{url_configuration_id}": ProjectClusterAgentUrlConfiguration
+    "/projects/{id}/debian_distributions/{codename}": ProjectDebianDistribution
+    "/projects/{id}/feature_flags_settings": ProjectFeatureFlagSettings
+    "/projects/{id}/resource_groups/{key}": ProjectResourceGroup
+  # A valid value for a field the sample would leave out or get wrong.
+  apiSamples:
+    /application/plan_limits: {ci_active_jobs: 500}
+    "/groups/{id}/boards/{board_id}/lists/{list_id}": {label_id: 7}
+    "/projects/{id}/boards/{board_id}/lists/{list_id}": {label_id: 7}
+    "/groups/{id}/notification_settings": {level: watch}
+    "/projects/{id}/resource_groups/{key}": {process_mode: oldest_first}
+    "/geo_sites/{id}": {name: eu, url: "https://eu.gitlab.example.com/"}
+    "/projects/{id}/cluster_agents/{agent_id}/url_configurations/{url_configuration_id}": {url: "grpcs://agent.example.com:4242"}
   kindNames:
+    /projects/{id}/repository/files/{file_path}: RepositoryFile
     /groups/{id}/push_rule: GroupPushRules
     /projects/{id}/deploy_keys/{enabled_key_id}: DeployKeyEnable
   idFrom:
@@ -143,6 +176,8 @@ overrides:
   # GitLab reads each approval setting back as {value, locked,
   # inherited_from} (the spec says a boolean): written, not compared.
   writeOnly:
+    # Taken as an ID or a path, read back as an ID.
+    "/project_aliases/{name}": [project_id]
     /groups/{id}/merge_request_approval_setting: &mrApprovalSettings
     - allow_author_approval
     - allow_committer_approval
@@ -154,6 +189,10 @@ overrides:
     /projects/{id}/merge_request_approval_setting: *mrApprovalSettings
   # PUT /runners/{id} takes none of these.
   createOnly:
+    # A board list's update takes its position only.
+    "/groups/{id}/boards/{board_id}/lists/{list_id}": &boardList [label_id, milestone_id, iteration_id, assignee_id, status_id]
+    "/projects/{id}/boards/{board_id}/lists/{list_id}": *boardList
+    "/geo_sites/{id}": [primary]
     /runners/{runner_id}: [runner_type, group_id, project_id, token_expires_at, token_rotation_deadline]
     /groups/{id}/applications/{application_id}: [redirect_uri, confidential]
   absent:
@@ -215,6 +254,7 @@ overrides:
     delete: /groups/{id}/ldap_group_links
     deleteMethod: delete
   readQuery:
+    /application/plan_limits: {plan_name: "{plan_name}"}
     # Terraform reads a group's shares without its projects. The project
     # read asks for the default (no statistics): with a query of its own,
     # the fake API tells it apart from the Project kind's read.
@@ -256,3 +296,7 @@ overrides:
         type: string
   excludePaths:
   - /projects/{id}/wiki_pages/{noteable_id}/notes/{note_id}
+# Gap types that are not built, with why.
+hardBlocks:
+  gitlab_security_attribute: 'GitLab answers a security attribute only inside its category (a GraphQL list in a list), and krm-rest-runtime finds an object in one list, not in nested ones. SecurityAttributeCategory manages the category.'
+  gitlab_project_security_attribute: 'It assigns the attributes gitlab_security_attribute makes, which no kind does yet. GitLab adds and removes them one at a time over GraphQL, and krm-rest-runtime cannot test an object read back from a GraphQL list without an ID of its own.'

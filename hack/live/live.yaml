@@ -1000,3 +1000,57 @@ kinds:
   skip: "the sandbox has no verified fixture for saved views"
   change: {name: Open delivery work items}
   drift: Open platform work items
+
+- kind: GroupDebianDistribution
+  skip: "no live run yet: made from the API description and tested on the fake API only"
+
+- kind: GroupIssueBoardList
+  skip: "no live run yet: made from the API description and tested on the fake API only"
+
+- kind: GroupMilestone
+  skip: "no live run yet: made from the API description and tested on the fake API only"
+
+- kind: GroupNotificationSettings
+  skip: "no live run yet: made from the API description and tested on the fake API only"
+
+- kind: GroupWikiPage
+  skip: "no live run yet: made from the API description and tested on the fake API only"
+
+- kind: InstanceBroadcastMessage
+  skip: "no live run yet: made from the API description and tested on the fake API only"
+
+- kind: InstanceCompliancePolicySettings
+  skip: "needs GitLab Premium or Ultimate on a self-managed instance; not in CE"
+
+- kind: InstanceGeoSite
+  skip: "needs GitLab Premium or Ultimate on a self-managed instance; not in CE"
+
+- kind: InstanceLicense
+  skip: "needs GitLab Premium or Ultimate on a self-managed instance; not in CE"
+
+- kind: InstancePlanLimits
+  skip: "no live run yet: made from the API description and tested on the fake API only"
+
+- kind: ProjectAlias
+  skip: "needs GitLab Premium or Ultimate on a self-managed instance; not in CE"
+
+- kind: ProjectClusterAgentUrlConfiguration
+  skip: "no live run yet: made from the API description and tested on the fake API only"
+
+- kind: ProjectDebianDistribution
+  skip: "no live run yet: made from the API description and tested on the fake API only"
+
+- kind: ProjectFeatureFlagSettings
+  skip: "no live run yet: made from the API description and tested on the fake API only"
+
+- kind: ProjectIssueBoardList
+  skip: "no live run yet: made from the API description and tested on the fake API only"
+
+- kind: ProjectResourceGroup
+  skip: "no live run yet: made from the API description and tested on the fake API only"
+
+- kind: ProjectJobTokenGroupPolicies
+  skip: "no live run yet: made from the API description and tested on the fake API only"
+
+- kind: ProjectJobTokenProjectPolicies
+  skip: "no live run yet: made from the API description and tested on the fake API only"

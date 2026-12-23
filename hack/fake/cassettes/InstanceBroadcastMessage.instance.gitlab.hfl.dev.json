@@ -1,0 +1,103 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "a": "rehearsal-a",
+    "agent": 280000008,
+    "avatarUser": 280000038,
+    "b": "rehearsal-b",
+    "catalogProject": 280000037,
+    "g": 280000030,
+    "group": 280000001,
+    "key": 280000026,
+    "mr": "rehearsal-mr",
+    "project": 280000002,
+    "runner": 280000028,
+    "sa": 280000031,
+    "schedule": 280000009,
+    "src": 280000027,
+    "sub": 280000036,
+    "user": 280000045
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/broadcast_messages",
+      "body": "{\"message\":\"example-message\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"active\":true,\"id\":270000073,\"message\":\"example-message\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/broadcast_messages/270000073",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"active\":true,\"id\":270000073,\"message\":\"example-message\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/broadcast_messages/270000073",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"active\":true,\"id\":270000073,\"message\":\"example-message\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/broadcast_messages/270000073",
+      "body": "{\"message\":\"changed-message\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"active\":true,\"id\":270000073,\"message\":\"changed-message\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/broadcast_messages/270000073",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"active\":true,\"id\":270000073,\"message\":\"changed-message\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/broadcast_messages/270000073",
+      "body": "{\"message\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"active\":true,\"id\":270000073,\"message\":\"hfl-live-drift\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/broadcast_messages/270000073",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"active\":true,\"id\":270000073,\"message\":\"hfl-live-drift\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/broadcast_messages/270000073",
+      "body": "{\"message\":\"changed-message\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"active\":true,\"id\":270000073,\"message\":\"changed-message\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/broadcast_messages/270000073",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"active\":true,\"id\":270000073,\"message\":\"changed-message\"}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/broadcast_messages/270000073",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/broadcast_messages/270000073",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}
