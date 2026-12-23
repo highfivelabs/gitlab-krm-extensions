@@ -312,6 +312,138 @@ spec:
                   minimum_access_level_enable_on_projects:
                     nullable: true
                     type: integer
+              shared_runners_setting:
+                nullable: true
+                type: string
+                enum:
+                - disabled_and_unoverridable
+                - disabled_and_overridable
+                - enabled
+              prevent_sharing_groups_outside_hierarchy:
+                nullable: true
+                type: boolean
+              step_up_auth_required_oauth_provider:
+                nullable: true
+                type: string
+              lock_math_rendering_limits_enabled:
+                nullable: true
+                type: boolean
+              math_rendering_limits_enabled:
+                nullable: true
+                type: boolean
+              require_sha_for_merge:
+                nullable: true
+                type: boolean
+              lock_require_sha_for_merge:
+                nullable: true
+                type: boolean
+              max_artifacts_size:
+                nullable: true
+                type: integer
+              prevent_forking_outside_group:
+                nullable: true
+                type: boolean
+              unique_project_download_limit:
+                nullable: true
+                type: integer
+              unique_project_download_limit_interval_in_seconds:
+                nullable: true
+                type: integer
+              unique_project_download_limit_allowlist:
+                nullable: true
+                type: array
+                items:
+                  type: string
+              unique_project_download_limit_alertlist:
+                nullable: true
+                type: array
+                items:
+                  type: integer
+              auto_ban_user_on_excessive_projects_download:
+                nullable: true
+                type: boolean
+              ip_restriction_ranges:
+                nullable: true
+                type: string
+              allowed_email_domains_list:
+                nullable: true
+                type: string
+              service_access_tokens_expiration_enforced:
+                nullable: true
+                type: boolean
+              duo_core_features_enabled:
+                nullable: true
+                type: boolean
+              duo_features_enabled:
+                nullable: true
+                type: boolean
+              lock_duo_features_enabled:
+                nullable: true
+                type: boolean
+              auto_duo_code_review_enabled:
+                nullable: true
+                type: boolean
+              duo_code_review_decisions_enabled:
+                nullable: true
+                type: boolean
+              duo_code_review_depth_allowed:
+                nullable: true
+                type: boolean
+              duo_code_review_default_depth:
+                nullable: true
+                type: string
+                enum:
+                - standard
+                - deep
+              web_based_commit_signing_enabled:
+                nullable: true
+                type: boolean
+              only_allow_merge_if_pipeline_succeeds:
+                nullable: true
+                type: boolean
+              allow_merge_on_skipped_pipeline:
+                nullable: true
+                type: boolean
+              only_allow_merge_if_all_discussions_are_resolved:
+                nullable: true
+                type: boolean
+              allow_personal_snippets:
+                nullable: true
+                type: boolean
+              duo_namespace_access_rules:
+                nullable: true
+                type: array
+                items:
+                  type: object
+                  properties:
+                    through_namespace:
+                      nullable: true
+                      type: object
+                      properties:
+                        id:
+                          nullable: true
+                          type: integer
+                        name:
+                          nullable: true
+                          type: string
+                        full_path:
+                          nullable: true
+                          type: string
+                      required:
+                      - id
+                    features:
+                      nullable: true
+                      type: array
+                      items:
+                        type: string
+                  required:
+                  - features
+              built_in_project_templates_enabled:
+                nullable: true
+                type: boolean
+              lock_built_in_project_templates_enabled:
+                nullable: true
+                type: boolean
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.

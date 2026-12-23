@@ -54,6 +54,15 @@ spec:
               name:
                 nullable: true
                 type: string
+              hide_backlog_list:
+                nullable: true
+                type: boolean
+              hide_closed_list:
+                nullable: true
+                type: boolean
+              weight:
+                nullable: true
+                type: integer
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.

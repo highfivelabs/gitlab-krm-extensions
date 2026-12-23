@@ -40,6 +40,7 @@ resources:
 - group.gitlab.hfl.dev_groupmemberships.yaml
 - group.gitlab.hfl.dev_groupprojectfiletemplates.yaml
 - group.gitlab.hfl.dev_groupprotectedenvironments.yaml
+- group.gitlab.hfl.dev_grouppushruleses.yaml
 - group.gitlab.hfl.dev_groups.yaml
 - group.gitlab.hfl.dev_groupsamllinks.yaml
 - group.gitlab.hfl.dev_groupsavedreplies.yaml

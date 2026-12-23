@@ -481,6 +481,104 @@ spec:
               template_project_id:
                 nullable: true
                 type: integer
+              ci_default_git_depth:
+                nullable: true
+                type: integer
+              keep_latest_artifact:
+                nullable: true
+                type: boolean
+              ci_forward_deployment_enabled:
+                nullable: true
+                type: boolean
+              ci_forward_deployment_rollback_allowed:
+                nullable: true
+                type: boolean
+              ci_allow_fork_pipelines_to_run_in_parent_project:
+                nullable: true
+                type: boolean
+              ci_separated_caches:
+                nullable: true
+                type: boolean
+              restrict_user_defined_variables:
+                nullable: true
+                type: boolean
+              ci_pipeline_variables_minimum_override_role:
+                nullable: true
+                type: string
+                enum:
+                - no_one_allowed
+                - developer
+                - maintainer
+                - owner
+              ci_push_repository_for_job_token_allowed:
+                nullable: true
+                type: boolean
+              ci_id_token_sub_claim_components:
+                nullable: true
+                type: array
+                items:
+                  type: string
+              ci_delete_pipelines_in_seconds:
+                nullable: true
+                type: integer
+              max_artifacts_size:
+                nullable: true
+                type: integer
+              protect_merge_request_pipelines:
+                nullable: true
+                type: boolean
+              ci_display_pipeline_variables:
+                nullable: true
+                type: boolean
+              ci_skip_branch_pipelines_for_mrs:
+                nullable: true
+                type: boolean
+              automatic_rebase_enabled:
+                nullable: true
+                type: boolean
+              allow_pipeline_trigger_approve_deployment:
+                nullable: true
+                type: boolean
+              issues_template:
+                nullable: true
+                type: string
+              merge_requests_template:
+                nullable: true
+                type: string
+              merge_pipelines_enabled:
+                nullable: true
+                type: boolean
+              merge_trains_enabled:
+                nullable: true
+                type: boolean
+              merge_trains_skip_train_allowed:
+                nullable: true
+                type: boolean
+              merge_train_enforcement:
+                nullable: true
+                type: string
+                enum:
+                - allow_bypass
+                - enforce_for_all_users
+                - enforce_with_owner_override
+              max_pipelines_per_merge_train:
+                nullable: true
+                type: integer
+              ci_restrict_pipeline_cancellation_role:
+                nullable: true
+                type: string
+              web_based_commit_signing_enabled:
+                nullable: true
+                type: boolean
+              security_policy_pipeline_must_succeed:
+                nullable: true
+                type: boolean
+              reviewer_assignment_strategy:
+                nullable: true
+                type: string
+                enum:
+                - disabled
+                - code_owners
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.
