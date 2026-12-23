@@ -4,7 +4,7 @@ kind: CustomResourceDefinition
 metadata:
   name: repositoryfiles.repository.gitlab.hfl.dev
   annotations:
-    hfl.dev/terraform: gitlab_repository_file
+    hfl.dev/terraform: gitlab_repository_file, gitlab_repository_files
     hfl.dev/api-path: /projects/{id}/repository/files/{file_path}
     hfl.dev/readiness: live
 spec:
@@ -37,7 +37,7 @@ spec:
     schema:
       openAPIV3Schema:
         type: object
-        description: "RepositoryFile: upsert resource at /projects/{id}/repository/files/{file_path}. Terraform equivalent: gitlab_repository_file. Fields keep the API's own names."
+        description: "RepositoryFile: upsert resource at /projects/{id}/repository/files/{file_path}. Terraform equivalent: gitlab_repository_file, gitlab_repository_files. Fields keep the API's own names."
         properties:
           apiVersion:
             type: string

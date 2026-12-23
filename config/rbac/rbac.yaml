@@ -129,6 +129,7 @@ rules:
   - groupbranchprotections
   - groupclusters
   - groupcustomattributes
+  - groupdebiandistributions
   - groupdependencyproxies
   - groupdependencyproxyimagettlpolicies
   - groupdeploytokens
@@ -139,11 +140,14 @@ rules:
   - groupintegrationjiras
   - groupintegrationmattermosts
   - groupintegrationmicrosoftteamses
+  - groupissueboardlists
   - groupissueboards
   - grouplabels
   - groupldaplinks
   - grouplevelmrapprovalses
   - groupmemberships
+  - groupmilestones
+  - groupnotificationsettingses
   - groupprojectfiletemplates
   - groupprotectedenvironments
   - grouppushruleses
@@ -157,6 +161,7 @@ rules:
   - groupsubscriptionbudgetcaps
   - groupsubscriptionbudgetcapuseroverrides
   - groupvariables
+  - groupwikipages
   - securityattributecategories
   verbs: [get, list, watch, update, patch]
 - apiGroups: [group.gitlab.hfl.dev]
@@ -167,6 +172,7 @@ rules:
   - groupbranchprotections/status
   - groupclusters/status
   - groupcustomattributes/status
+  - groupdebiandistributions/status
   - groupdependencyproxies/status
   - groupdependencyproxyimagettlpolicies/status
   - groupdeploytokens/status
@@ -177,11 +183,14 @@ rules:
   - groupintegrationjiras/status
   - groupintegrationmattermosts/status
   - groupintegrationmicrosoftteamses/status
+  - groupissueboardlists/status
   - groupissueboards/status
   - grouplabels/status
   - groupldaplinks/status
   - grouplevelmrapprovalses/status
   - groupmemberships/status
+  - groupmilestones/status
+  - groupnotificationsettingses/status
   - groupprojectfiletemplates/status
   - groupprotectedenvironments/status
   - grouppushruleses/status
@@ -195,6 +204,7 @@ rules:
   - groupsubscriptionbudgetcaps/status
   - groupsubscriptionbudgetcapuseroverrides/status
   - groupvariables/status
+  - groupwikipages/status
   - securityattributecategories/status
   verbs: [get, update, patch]
 - apiGroups: [group.gitlab.hfl.dev]
@@ -205,6 +215,7 @@ rules:
   - groupbranchprotections/finalizers
   - groupclusters/finalizers
   - groupcustomattributes/finalizers
+  - groupdebiandistributions/finalizers
   - groupdependencyproxies/finalizers
   - groupdependencyproxyimagettlpolicies/finalizers
   - groupdeploytokens/finalizers
@@ -215,11 +226,14 @@ rules:
   - groupintegrationjiras/finalizers
   - groupintegrationmattermosts/finalizers
   - groupintegrationmicrosoftteamses/finalizers
+  - groupissueboardlists/finalizers
   - groupissueboards/finalizers
   - grouplabels/finalizers
   - groupldaplinks/finalizers
   - grouplevelmrapprovalses/finalizers
   - groupmemberships/finalizers
+  - groupmilestones/finalizers
+  - groupnotificationsettingses/finalizers
   - groupprojectfiletemplates/finalizers
   - groupprotectedenvironments/finalizers
   - grouppushruleses/finalizers
@@ -233,11 +247,17 @@ rules:
   - groupsubscriptionbudgetcaps/finalizers
   - groupsubscriptionbudgetcapuseroverrides/finalizers
   - groupvariables/finalizers
+  - groupwikipages/finalizers
   - securityattributecategories/finalizers
   verbs: [update]
 - apiGroups: [instance.gitlab.hfl.dev]
   resources:
+  - instancebroadcastmessages
   - instanceclusters
+  - instancecompliancepolicysettingses
+  - instancegeosites
+  - instancelicenses
+  - instanceplanlimitses
   - instanceserviceaccounts
   - instancesubscriptionbudgetcaps
   - instancesubscriptionbudgetcapuseroverrides
@@ -245,7 +265,12 @@ rules:
   verbs: [get, list, watch, update, patch]
 - apiGroups: [instance.gitlab.hfl.dev]
   resources:
+  - instancebroadcastmessages/status
   - instanceclusters/status
+  - instancecompliancepolicysettingses/status
+  - instancegeosites/status
+  - instancelicenses/status
+  - instanceplanlimitses/status
   - instanceserviceaccounts/status
   - instancesubscriptionbudgetcaps/status
   - instancesubscriptionbudgetcapuseroverrides/status
@@ -253,7 +278,12 @@ rules:
   verbs: [get, update, patch]
 - apiGroups: [instance.gitlab.hfl.dev]
   resources:
+  - instancebroadcastmessages/finalizers
   - instanceclusters/finalizers
+  - instancecompliancepolicysettingses/finalizers
+  - instancegeosites/finalizers
+  - instancelicenses/finalizers
+  - instanceplanlimitses/finalizers
   - instanceserviceaccounts/finalizers
   - instancesubscriptionbudgetcaps/finalizers
   - instancesubscriptionbudgetcapuseroverrides/finalizers
@@ -328,21 +358,25 @@ rules:
 - apiGroups: [project.gitlab.hfl.dev]
   resources:
   - projectaccesstokens
+  - projectaliases
   - projectapprovalrules
   - projectbadges
   - projectcicdcatalogs
+  - projectclusteragenturlconfigurations
   - projectclusters
   - projectcomplianceframeworkses
   - projectcontainerrepositoryprotections
   - projectcontainerscannings
   - projectcontainertagprotections
   - projectcustomattributes
+  - projectdebiandistributions
   - projectdeploytokens
   - projectenvironments
   - projecterrortrackingclientkeys
   - projecterrortrackingsettingses
   - projectexternalstatuschecks
   - projectfeatureflags
+  - projectfeatureflagsettingses
   - projectfeatureflaguserlists
   - projectfreezeperiods
   - projecthooks
@@ -363,9 +397,12 @@ rules:
   - projectintegrationredmines
   - projectintegrationtelegrams
   - projectintegrationyoutracks
+  - projectissueboardlists
   - projectissueboards
   - projectissuelinks
   - projectissues
+  - projectjobtokengrouppolicieses
+  - projectjobtokenprojectpolicieses
   - projectjobtokenscopes
   - projectlabels
   - projectlevelmrapprovalses
@@ -380,6 +417,7 @@ rules:
   - projectpullmirrors
   - projectpushmirrors
   - projectpushruleses
+  - projectresourcegroups
   - projectrunnerenablements
   - projects
   - projectsavedreplies
@@ -399,21 +437,25 @@ rules:
 - apiGroups: [project.gitlab.hfl.dev]
   resources:
   - projectaccesstokens/status
+  - projectaliases/status
   - projectapprovalrules/status
   - projectbadges/status
   - projectcicdcatalogs/status
+  - projectclusteragenturlconfigurations/status
   - projectclusters/status
   - projectcomplianceframeworkses/status
   - projectcontainerrepositoryprotections/status
   - projectcontainerscannings/status
   - projectcontainertagprotections/status
   - projectcustomattributes/status
+  - projectdebiandistributions/status
   - projectdeploytokens/status
   - projectenvironments/status
   - projecterrortrackingclientkeys/status
   - projecterrortrackingsettingses/status
   - projectexternalstatuschecks/status
   - projectfeatureflags/status
+  - projectfeatureflagsettingses/status
   - projectfeatureflaguserlists/status
   - projectfreezeperiods/status
   - projecthooks/status
@@ -434,9 +476,12 @@ rules:
   - projectintegrationredmines/status
   - projectintegrationtelegrams/status
   - projectintegrationyoutracks/status
+  - projectissueboardlists/status
   - projectissueboards/status
   - projectissuelinks/status
   - projectissues/status
+  - projectjobtokengrouppolicieses/status
+  - projectjobtokenprojectpolicieses/status
   - projectjobtokenscopes/status
   - projectlabels/status
   - projectlevelmrapprovalses/status
@@ -451,6 +496,7 @@ rules:
   - projectpullmirrors/status
   - projectpushmirrors/status
   - projectpushruleses/status
+  - projectresourcegroups/status
   - projectrunnerenablements/status
   - projects/status
   - projectsavedreplies/status
@@ -470,21 +516,25 @@ rules:
 - apiGroups: [project.gitlab.hfl.dev]
   resources:
   - projectaccesstokens/finalizers
+  - projectaliases/finalizers
   - projectapprovalrules/finalizers
   - projectbadges/finalizers
   - projectcicdcatalogs/finalizers
+  - projectclusteragenturlconfigurations/finalizers
   - projectclusters/finalizers
   - projectcomplianceframeworkses/finalizers
   - projectcontainerrepositoryprotections/finalizers
   - projectcontainerscannings/finalizers
   - projectcontainertagprotections/finalizers
   - projectcustomattributes/finalizers
+  - projectdebiandistributions/finalizers
   - projectdeploytokens/finalizers
   - projectenvironments/finalizers
   - projecterrortrackingclientkeys/finalizers
   - projecterrortrackingsettingses/finalizers
   - projectexternalstatuschecks/finalizers
   - projectfeatureflags/finalizers
+  - projectfeatureflagsettingses/finalizers
   - projectfeatureflaguserlists/finalizers
   - projectfreezeperiods/finalizers
   - projecthooks/finalizers
@@ -505,9 +555,12 @@ rules:
   - projectintegrationredmines/finalizers
   - projectintegrationtelegrams/finalizers
   - projectintegrationyoutracks/finalizers
+  - projectissueboardlists/finalizers
   - projectissueboards/finalizers
   - projectissuelinks/finalizers
   - projectissues/finalizers
+  - projectjobtokengrouppolicieses/finalizers
+  - projectjobtokenprojectpolicieses/finalizers
   - projectjobtokenscopes/finalizers
   - projectlabels/finalizers
   - projectlevelmrapprovalses/finalizers
@@ -522,6 +575,7 @@ rules:
   - projectpullmirrors/finalizers
   - projectpushmirrors/finalizers
   - projectpushruleses/finalizers
+  - projectresourcegroups/finalizers
   - projectrunnerenablements/finalizers
   - projects/finalizers
   - projectsavedreplies/finalizers
