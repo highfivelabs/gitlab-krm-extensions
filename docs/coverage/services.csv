@@ -5,7 +5,7 @@ application,3,0,3,100.0
 broadcast_messages,1,0,1,100.0
 geo_nodes,1,0,0,0.0
 geo_sites,1,0,1,100.0
-groups,37,0,31,83.8
+groups,37,0,36,97.3
 hooks,1,0,1,100.0
 license,1,0,1,100.0
 member_roles,1,0,1,100.0
@@ -14,7 +14,7 @@ notification_settings,1,0,1,100.0
 packages,2,0,0,0.0
 personal_access_tokens,1,0,1,100.0
 project_aliases,1,0,1,100.0
-projects,112,0,84,75.0
+projects,112,0,97,86.6
 runner_controllers,2,0,2,100.0
 runners,2,0,2,100.0
 snippets,1,0,1,100.0

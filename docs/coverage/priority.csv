@@ -1,22 +1,12 @@
 resource,tier,category,rationale
 /geo_nodes/{id},,covered-by-kind,The deprecated name of Geo sites; InstanceGeoSite manages the same records at /geo_sites/{id}.
-/groups/{id}/epics/{epic_iid}/award_emoji/{award_id},4,planned,"A kind can be made of an emoji reaction (create, read and delete by ID); next batch."
-/groups/{id}/epics/{epic_iid}/notes/{note_id}/award_emoji/{award_id},4,planned,"A kind can be made of an emoji reaction (create, read and delete by ID); next batch."
-/groups/{id}/epics/{noteable_id}/discussions/{discussion_id}/notes/{note_id},4,planned,A kind can be made (a comment with a stable ID); next batch.
-/groups/{id}/epics/{noteable_id}/notes/{note_id},4,planned,A kind can be made (a comment with a stable ID); next batch.
-/groups/{id}/uploads/{upload_id},4,planned,"A kind can be made, sending the file as secure files are and reading it from the list; next batch."
-/groups/{id}/wiki_pages/{noteable_id}/notes/{note_id},4,planned,A kind can be made (a comment with a stable ID); next batch.
+/groups/{id}/uploads/{upload_id},3,held-secret,"The link to an uploaded file has a secret part that only the create answers: it would go to a Secret where the object names one, and be lost where it does not."
+/projects/{id}/uploads/{upload_id},3,held-secret,"The link to an uploaded file has a secret part that only the create answers: it would go to a Secret where the object names one, and be lost where it does not."
 /packages/conan/v1/files/{package_name}/{package_version}/{package_username}/{package_channel}/{recipe_revision}/export/{file_name},,action,Publishes or downloads a file a build made for the package registry; the path has no delete and its read answers the file itself.
 /packages/conan/v1/files/{package_name}/{package_version}/{package_username}/{package_channel}/{recipe_revision}/package/{conan_package_reference}/{package_revision}/{file_name},,action,Publishes or downloads a file a build made for the package registry; the path has no delete and its read answers the file itself.
 /projects/{id}/deployments/{deployment_id},,runtime-data,"A deployment records that one commit was deployed once, written by whatever deployed it; only its status changes, and the current one cannot be deleted."
-/projects/{id}/issues/{issue_iid}/award_emoji/{award_id},4,planned,"A kind can be made of an emoji reaction (create, read and delete by ID); next batch."
-/projects/{id}/issues/{issue_iid}/notes/{note_id}/award_emoji/{award_id},4,planned,"A kind can be made of an emoji reaction (create, read and delete by ID); next batch."
-/projects/{id}/issues/{noteable_id}/discussions/{discussion_id}/notes/{note_id},4,planned,A kind can be made (a comment with a stable ID); next batch.
 /projects/{id}/managed_licenses/{managed_license_id},,retired,GitLab removed the feature: its reads answer an empty list and its writes answer 400.
-/projects/{id}/merge_requests/{merge_request_iid}/award_emoji/{award_id},4,planned,"A kind can be made of an emoji reaction (create, read and delete by ID); next batch."
-/projects/{id}/merge_requests/{merge_request_iid}/draft_notes/{draft_note_id},4,planned,"A kind can be made, but a draft comment is gone once its review is published, and the kind would then write it again."
-/projects/{id}/merge_requests/{merge_request_iid}/notes/{note_id}/award_emoji/{award_id},4,planned,"A kind can be made of an emoji reaction (create, read and delete by ID); next batch."
-/projects/{id}/merge_requests/{noteable_id}/discussions/{discussion_id}/notes/{note_id},4,planned,A kind can be made (a comment with a stable ID); next batch.
+/projects/{id}/merge_requests/{merge_request_iid}/draft_notes/{draft_note_id},4,needs-runtime,"A draft comment is gone once its review is published, and the runtime would then write it again: it needs a way to leave a used-up object alone."
 /projects/{id}/packages/conan/v1/files/{package_name}/{package_version}/{package_username}/{package_channel}/{recipe_revision}/export/{file_name},,action,Publishes or downloads a file a build made for the package registry; the path has no delete and its read answers the file itself.
 /projects/{id}/packages/conan/v1/files/{package_name}/{package_version}/{package_username}/{package_channel}/{recipe_revision}/package/{conan_package_reference}/{package_revision}/{file_name},,action,Publishes or downloads a file a build made for the package registry; the path has no delete and its read answers the file itself.
 /projects/{id}/packages/conan/v2/conans/{package_name}/{package_version}/{package_username}/{package_channel}/revisions/{recipe_revision}/files/{file_name},,action,Publishes or downloads a file a build made for the package registry; the path has no delete and its read answers the file itself.
@@ -28,11 +18,3 @@ resource,tier,category,rationale
 /projects/{id}/packages/ml_models/{model_version_id}/files/{path}/{file_name},,action,Publishes or downloads a file a build made for the package registry; the path has no delete and its read answers the file itself.
 /projects/{id}/packages/npm/{package_name},,action,"The write is npm publish (or deprecate) with a built package; the read is the registry metadata, and the path has no delete."
 /projects/{id}/packages/nuget/v2,,action,"The write publishes a built package; the read is the feed's service index, not that package."
-/projects/{id}/repository/commits/{noteable_id}/discussions/{discussion_id}/notes/{note_id},4,planned,A kind can be made (a comment with a stable ID); next batch.
-/projects/{id}/snippets/{noteable_id}/discussions/{discussion_id}/notes/{note_id},4,planned,A kind can be made (a comment with a stable ID); next batch.
-/projects/{id}/snippets/{noteable_id}/notes/{note_id},4,planned,A kind can be made (a comment with a stable ID); next batch.
-/projects/{id}/snippets/{snippet_id}/award_emoji/{award_id},4,planned,"A kind can be made of an emoji reaction (create, read and delete by ID); next batch."
-/projects/{id}/snippets/{snippet_id}/notes/{note_id}/award_emoji/{award_id},4,planned,"A kind can be made of an emoji reaction (create, read and delete by ID); next batch."
-/projects/{id}/uploads/{upload_id},4,planned,"A kind can be made, sending the file as secure files are and reading it from the list; next batch."
-/projects/{id}/vulnerabilities/{noteable_id}/notes/{note_id},4,planned,A kind can be made (a comment with a stable ID); next batch.
-/projects/{id}/wiki_pages/{noteable_id}/notes/{note_id},4,planned,A kind can be made (a comment with a stable ID); next batch.
