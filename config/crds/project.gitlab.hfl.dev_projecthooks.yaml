@@ -52,107 +52,81 @@ spec:
                 type: string
                 description: Fills {id} in /projects/{id}/hooks/{hook_id}.
               url:
-                description: Webhook URL.
                 nullable: true
                 type: string
               name:
-                description: Name of the project webhook. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/460887) in GitLab 17.1.
                 nullable: true
                 type: string
               description:
-                description: Description of the project webhook. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/460887) in GitLab 17.1.
                 nullable: true
                 type: string
               push_events:
-                description: If `true`, triggers the project webhook on push events.
                 nullable: true
                 type: boolean
               issues_events:
-                description: If `true`, triggers the project webhook on issue events.
                 nullable: true
                 type: boolean
               confidential_issues_events:
-                description: If `true`, triggers the project webhook on confidential issue events.
                 nullable: true
                 type: boolean
               merge_requests_events:
-                description: If `true`, triggers the project webhook on merge request events.
                 nullable: true
                 type: boolean
               tag_push_events:
-                description: If `true`, triggers the project webhook on tag push events.
                 nullable: true
                 type: boolean
               note_events:
-                description: If `true`, triggers the project webhook on note events.
                 nullable: true
                 type: boolean
               confidential_note_events:
-                description: If `true`, triggers the project webhook on confidential note events.
                 nullable: true
                 type: boolean
               job_events:
-                description: If `true`, triggers the project webhook on job events.
                 nullable: true
                 type: boolean
               pipeline_events:
-                description: If `true`, triggers the project webhook on pipeline events.
                 nullable: true
                 type: boolean
               wiki_page_events:
-                description: If `true`, triggers the project webhook on wiki page events.
                 nullable: true
                 type: boolean
               deployment_events:
-                description: If `true`, triggers the project webhook on deployment events.
                 nullable: true
                 type: boolean
               feature_flag_events:
-                description: If `true`, triggers the project webhook on feature flag events.
                 nullable: true
                 type: boolean
               releases_events:
-                description: If `true`, triggers the project webhook on release events.
                 nullable: true
                 type: boolean
               milestone_events:
-                description: If `true`, triggers the project webhook on milestone events.
                 nullable: true
                 type: boolean
               emoji_events:
-                description: If `true`, triggers the project webhook on emoji events.
                 nullable: true
                 type: boolean
               resource_access_token_events:
-                description: If `true`, triggers the project webhook on project access token expiry events.
                 nullable: true
                 type: boolean
               resource_deploy_token_events:
-                description: If `true`, triggers the project webhook on project deploy token expiry events.
                 nullable: true
                 type: boolean
               enable_ssl_verification:
-                description: If `true`, verifies the SSL certificate when the webhook is triggered.
                 nullable: true
                 type: boolean
               token:
-                description: Secret token used to validate received payloads. Not returned in the response, and changing the webhook URL resets it.
                 nullable: true
                 type: string
               signing_token:
-                description: HMAC signing token used to compute the `webhook-signature` header. Must be in `whsec_<base64>` format encoding a 32-byte key, and is not returned in the response. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/231325) in GitLab 19.0.
                 nullable: true
                 type: string
               push_events_branch_filter:
-                description: Filter push events by branch name.
                 nullable: true
                 type: string
               custom_webhook_template:
-                description: Custom template for the webhook request payload.
                 nullable: true
                 type: string
               branch_filter_strategy:
-                description: Filter push events by branch. Defaults to `wildcard`.
                 nullable: true
                 type: string
                 enum:
@@ -160,44 +134,36 @@ spec:
                 - regex
                 - all_branches
               vulnerability_events:
-                description: If `true`, triggers the project webhook on vulnerability events.
                 nullable: true
                 type: boolean
               duo_flow_callback_enabled:
-                description: If `true`, allows Duo Agent Platform flows to send lifecycle and progress events to this project webhook. A flow must reference the webhook's ID as `callback_hook_id` when it starts. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/249149) in GitLab 19.4 [with a feature flag](https://docs.gitlab.com/administration/feature_flags/) named `duo_flow_callback_hooks`. Disabled by defau
                 nullable: true
                 type: boolean
               url_variables:
-                description: URL variables for interpolation.
                 nullable: true
                 type: array
                 items:
                   type: object
                   properties:
                     key:
-                      description: Name of the variable.
                       nullable: true
                       type: string
                     value:
-                      description: Value of the variable.
                       nullable: true
                       type: string
                   required:
                   - key
                   - value
               custom_headers:
-                description: Custom headers for the hook.
                 nullable: true
                 type: array
                 items:
                   type: object
                   properties:
                     key:
-                      description: Name of the header.
                       nullable: true
                       type: string
                     value:
-                      description: Value of the header.
                       nullable: true
                       type: string
                   required:

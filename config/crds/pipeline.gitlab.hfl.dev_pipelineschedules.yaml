@@ -52,37 +52,29 @@ spec:
                 type: string
                 description: Fills {id} in /projects/{id}/pipeline_schedules/{pipeline_schedule_id}.
               description:
-                description: Description of the pipeline schedule.
                 nullable: true
                 type: string
               ref:
-                description: Branch or tag name that triggers the pipeline. Accepts either short refs (`main`) or full refs (`refs/heads/main` or `refs/tags/main`). Short refs are automatically expanded to full refs, unless the value could match either a branch or a tag.
                 nullable: true
                 type: string
               cron:
-                description: Cron schedule, for example `0 1 * * *`.
                 nullable: true
                 type: string
               cron_timezone:
-                description: Time zone supported by `ActiveSupport::TimeZone`, for example `Pacific Time (US & Canada)`, or `TZInfo::Timezone`, for example `America/Los_Angeles`.
                 type: string
               active:
-                description: If `true`, activates the pipeline schedule. If `false`, the pipeline schedule is initially deactivated.
                 type: boolean
               inputs:
-                description: Array of inputs to pass to the pipeline schedule. Each input has a `name` and a `value`, which can be a string, array, number, or boolean. To delete an existing input, include the `name` field and set `destroy` to `true`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/525504) in GitLab 17.11.
                 nullable: true
                 type: array
                 items:
                   type: object
                   properties:
                     name:
-                      description: Name of the input.
                       nullable: true
                       type: string
                     value:
                       x-kubernetes-preserve-unknown-fields: true
-                      description: Value of the input.
                   required:
                   - name
                   - value

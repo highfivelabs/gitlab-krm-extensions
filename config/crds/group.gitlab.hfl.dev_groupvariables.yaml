@@ -52,41 +52,32 @@ spec:
                 type: string
                 description: Fills {id} in /groups/{id}/variables/{key}.
               key:
-                description: Key of the group variable. Must be 255 characters or fewer and contain only `A-Z`, `a-z`, `0-9`, and `_`.
                 nullable: true
                 type: string
               value:
-                description: Value of the variable.
                 nullable: true
                 type: string
               protected:
-                description: If `true`, the variable is protected.
                 nullable: true
                 type: boolean
               masked_and_hidden:
-                description: If `true`, the variable is masked and hidden. Default is `false`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/29674) in GitLab 17.4.
                 nullable: true
                 type: boolean
               masked:
-                description: If `true`, the variable is masked.
                 nullable: true
                 type: boolean
               raw:
-                description: If `true`, the variable is treated as a raw string. If `false`, the value is [expanded](https://docs.gitlab.com/ci/variables/#allow-cicd-variable-expansion).
                 nullable: true
                 type: boolean
               variable_type:
-                description: The type of the variable.
                 type: string
                 enum:
                 - env_var
                 - file
               environment_scope:
-                description: The environment scope of the variable
                 nullable: true
                 type: string
               description:
-                description: Description of the variable. Limited to 255 characters. Default is `null`.
                 nullable: true
                 type: string
               connectionRef:

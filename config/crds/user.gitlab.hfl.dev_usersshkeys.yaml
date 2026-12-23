@@ -49,19 +49,15 @@ spec:
             type: object
             properties:
               key:
-                description: Public key value of the SSH key.
                 nullable: true
                 type: string
               title:
-                description: Title of the SSH key.
                 nullable: true
                 type: string
               expires_at:
-                description: Date when the SSH key expires.
                 nullable: true
                 type: string
               usage_type:
-                description: Usage scope for the key.
                 type: string
                 enum:
                 - auth_and_signing

@@ -52,45 +52,36 @@ spec:
                 type: string
                 description: Fills {id} in /projects/{id}/feature_flags/{feature_flag_name}.
               name:
-                description: Name of the feature flag.
                 nullable: true
                 type: string
               description:
-                description: Description of the feature flag.
                 nullable: true
                 type: string
               active:
-                description: If `true`, the feature flag is active.
                 type: boolean
               strategies:
-                description: Array of feature flag [strategies](https://docs.gitlab.com/operations/feature_flags/#feature-flag-strategies).
                 nullable: true
                 type: array
                 items:
                   type: object
                   properties:
                     name:
-                      description: Name of the strategy. Can be `default`, `gradualRolloutUserId`, `userWithId`, `gitlabUserList`, or `flexibleRollout`.
                       nullable: true
                       type: string
                     parameters:
-                      description: Strategy parameters as a JSON-formatted string, for example `{"userIds":"user1"}`.
                       nullable: true
                       type: object
                       x-kubernetes-preserve-unknown-fields: true
                     user_list_id:
-                      description: ID of the feature flag user list. Applies only if the strategy is `gitlabUserList`.
                       nullable: true
                       type: integer
                     scopes:
-                      description: Array of scopes for the strategy.
                       nullable: true
                       type: array
                       items:
                         type: object
                         properties:
                           environment_scope:
-                            description: Environment scope of the scope.
                             nullable: true
                             type: string
                         required:

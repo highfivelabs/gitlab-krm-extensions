@@ -49,27 +49,21 @@ spec:
             type: object
             properties:
               name:
-                description: The name of the group
                 nullable: true
                 type: string
               path:
-                description: The path of the group
                 nullable: true
                 type: string
               parent_id:
-                description: The parent group id for creating nested group
                 nullable: true
                 type: integer
               organization_id:
-                description: The organization id for the group. Defaults to the organization of the parent group if `parent_id` is provided, otherwise the current organization.
                 nullable: true
                 type: integer
               description:
-                description: The description of the group
                 nullable: true
                 type: string
               visibility:
-                description: The visibility of the group
                 nullable: true
                 type: string
                 enum:
@@ -77,19 +71,15 @@ spec:
                 - internal
                 - public
               share_with_group_lock:
-                description: Prevent sharing a project with another group within this group
                 nullable: true
                 type: boolean
               require_two_factor_authentication:
-                description: Require all users in this group to setup Two-factor authentication
                 nullable: true
                 type: boolean
               two_factor_grace_period:
-                description: Time before Two-factor authentication is enforced, in hours.
                 nullable: true
                 type: integer
               project_creation_level:
-                description: Determine if developers can create projects in the group
                 nullable: true
                 type: string
                 enum:
@@ -99,91 +89,72 @@ spec:
                 - developer
                 - administrator
               auto_devops_enabled:
-                description: Default to Auto DevOps pipeline for all projects within this group
                 nullable: true
                 type: boolean
               subgroup_creation_level:
-                description: Allowed to create subgroups
                 nullable: true
                 type: string
                 enum:
                 - owner
                 - maintainer
               emails_disabled:
-                description: Disable email notifications. [Deprecated](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/127899) in GitLab 16.5. Use `emails_enabled` instead.
                 nullable: true
                 type: boolean
               emails_enabled:
-                description: Enable email notifications
                 nullable: true
                 type: boolean
               show_diff_preview_in_email:
-                description: Include the code diff preview in merge request notification emails
                 nullable: true
                 type: boolean
               mentions_disabled:
-                description: Disable a group from getting mentioned
                 nullable: true
                 type: boolean
               lfs_enabled:
-                description: Enable/disable LFS for the projects in this group
                 nullable: true
                 type: boolean
               request_access_enabled:
-                description: Allow users to request member access
                 nullable: true
                 type: boolean
               default_branch:
-                description: The default branch of group's projects
                 nullable: true
                 type: string
               default_branch_protection:
-                description: "Determine if developers can push to default branch. `0`: no protection. Users with the Developer or Maintainer role can push new commits, force push, and delete the branch. `1`: partial protection. Users with the Developer or Maintainer role can push new commits. `2`: full protection. Only users with the Maintainer role can push new commits. `3`: protected against pushes. Users with the Maintainer"
                 nullable: true
                 type: integer
               default_branch_protection_defaults:
-                description: Determine if developers can push to default branch. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/408314) in GitLab 17.0.
                 nullable: true
                 type: object
                 properties:
                   allowed_to_push:
-                    description: An array of access levels allowed to push
                     nullable: true
                     type: array
                     items:
                       type: object
                       properties:
                         access_level:
-                          description: A valid access level
                           type: integer
                       required:
                       - access_level
                   allow_force_push:
-                    description: Allow force push for all users with push access.
                     nullable: true
                     type: boolean
                   allowed_to_merge:
-                    description: An array of access levels allowed to merge
                     nullable: true
                     type: array
                     items:
                       type: object
                       properties:
                         access_level:
-                          description: A valid access level
                           type: integer
                       required:
                       - access_level
                   code_owner_approval_required:
-                    description: Require approval from code owners
                     nullable: true
                     type: boolean
                   developer_can_initial_push:
-                    description: Allow developers to initial push
                     nullable: true
                     type: boolean
               enabled_git_access_protocol:
-                description: Allow only the selected protocols to be used for Git access.
                 nullable: true
                 type: string
                 enum:
@@ -191,39 +162,30 @@ spec:
                 - http
                 - all
               crm_enabled:
-                description: Enable Customer Relations Management for this group
                 nullable: true
                 type: boolean
               resource_access_token_notify_inherited:
-                description: Send access token expiry notifications to all inherited members of the group
                 nullable: true
                 type: boolean
               lock_resource_access_token_notify_inherited:
-                description: Prevent subgroups from overriding the access token expiry notification setting
                 nullable: true
                 type: boolean
               membership_lock:
-                description: Prevent adding new members to projects within this group. Premium and Ultimate only.
                 nullable: true
                 type: boolean
               ldap_cn:
-                description: LDAP Common Name. All or none of `ldap_cn`, `ldap_access` must be provided.
                 nullable: true
                 type: string
               ldap_access:
-                description: A valid access level. All or none of `ldap_cn`, `ldap_access` must be provided.
                 nullable: true
                 type: integer
               shared_runners_minutes_limit:
-                description: (admin-only) Maximum number of monthly compute minutes for this group. `nil` (default) inherits the instance default, and `0` means unlimited. GitLab Self-Managed, Premium and Ultimate only.
                 nullable: true
                 type: integer
               extra_shared_runners_minutes_limit:
-                description: (admin-only) Extra compute minutes quota for this group. GitLab Self-Managed, Premium and Ultimate only.
                 nullable: true
                 type: integer
               wiki_access_level:
-                description: Wiki access level. One of `disabled`, `private` or `enabled`. Premium and Ultimate only.
                 nullable: true
                 type: string
                 enum:
@@ -231,7 +193,6 @@ spec:
                 - private
                 - enabled
               duo_availability:
-                description: Duo availability. One of `default_on`, `default_off`, `never_on` or `always_on`. In the UI, `never_on` is displayed as Always Off.
                 nullable: true
                 type: string
                 enum:
@@ -240,31 +201,24 @@ spec:
                 - default_off
                 - never_on
               duo_remote_flows_availability:
-                description: Enable GitLab Duo remote flows for this group
                 nullable: true
                 type: boolean
               duo_foundational_flows_availability:
-                description: Enable GitLab foundational Duo flows for this group
                 nullable: true
                 type: boolean
               duo_scheduled_automations_availability:
-                description: Allow GitLab Duo flows in this group to run on a schedule
                 nullable: true
                 type: boolean
               duo_custom_agents_availability:
-                description: Enable GitLab Duo custom agents for this group
                 nullable: true
                 type: boolean
               duo_custom_flows_availability:
-                description: Enable GitLab Duo custom flows for this group
                 nullable: true
                 type: boolean
               duo_external_agents_availability:
-                description: Enable GitLab Duo external agents for this group
                 nullable: true
                 type: boolean
               tool_approval_for_session_availability:
-                description: Tool approval for session availability. One of `default_on`, `default_off` or `never_on`
                 nullable: true
                 type: string
                 enum:
@@ -272,7 +226,6 @@ spec:
                 - default_off
                 - never_on
               duo_auto_mode_availability:
-                description: Duo auto mode availability. One of `default_on`, `default_off` or `never_on`
                 nullable: true
                 type: string
                 enum:
@@ -280,70 +233,55 @@ spec:
                 - default_off
                 - never_on
               amazon_q_auto_review_enabled:
-                description: Enable Amazon Q auto review for merge request
                 nullable: true
                 type: boolean
               experiment_features_enabled:
-                description: Enable experiment features for this group
                 nullable: true
                 type: boolean
               model_prompt_cache_enabled:
-                description: Enable model prompt cache for this group
                 nullable: true
                 type: boolean
               foundational_agents_statuses:
-                description: Whether each foundational agent has been enabled or disabled.
                 nullable: true
                 type: array
                 items:
                   type: object
                   properties:
                     reference:
-                      description: Reference of the foundational agent.
                       nullable: true
                       type: string
                     enabled:
-                      description: Whether foundational agent has been enabled or disabled.
                       nullable: true
                       type: boolean
                   required:
                   - enabled
                   - reference
               ai_settings_attributes:
-                description: AI-related settings
                 nullable: true
                 type: object
                 properties:
                   duo_agent_platform_enabled:
-                    description: Whether Duo Agent Platform features are enabled
                     nullable: true
                     type: boolean
                   duo_workflow_mcp_enabled:
-                    description: Enable MCP support for Duo Agent Platform
                     nullable: true
                     type: boolean
                   ai_usage_data_collection_enabled:
-                    description: Enable AI usage data collection for this namespace. GitLab.com only.
                     nullable: true
                     type: boolean
                   ai_catalog_restricted_to_group_hierarchy:
-                    description: Confine the AI Catalog to items within this top-level group hierarchy. Can only be set on top-level groups.
                     nullable: true
                     type: boolean
                   web_search_enabled:
-                    description: Allow web search in GitLab Duo Chat for this top-level group. Can only be set on top-level groups.
                     nullable: true
                     type: boolean
                   duo_workflow_file_attachments_enabled:
-                    description: Allow file attachments in GitLab Duo Chat for this top-level group. Can only be set on top-level groups. GitLab.com only.
                     nullable: true
                     type: boolean
                   foundational_agents_default_enabled:
-                    description: Whether new foundational agents are enabled by default
                     nullable: true
                     type: boolean
                   prompt_injection_protection_level:
-                    description: Prompt injection protection level. One of `no_checks`, `log_only` or `interrupt`
                     nullable: true
                     type: string
                     enum:
@@ -351,35 +289,27 @@ spec:
                     - log_only
                     - interrupt
                   include_recommended_allowed:
-                    description: Whether to include recommended domains in the network access allowlist
                     nullable: true
                     type: boolean
                   allow_all_unix_sockets:
-                    description: Whether to allow all Unix sockets for network access
                     nullable: true
                     type: boolean
                   allow_project_extension:
-                    description: Whether to allow projects to extend the network access domain allowlist
                     nullable: true
                     type: boolean
                   require_sandbox:
-                    description: Whether flows that run on GitLab Runner fail when the execution environment sandbox is unavailable. Applies only to top-level groups on GitLab.com.
                     nullable: true
                     type: boolean
                   minimum_access_level_execute:
-                    description: The minimum access level required to execute Duo Agent Platform. Behind a feature flag named `dap_group_customizable_permissions`, disabled by default.
                     nullable: true
                     type: integer
                   minimum_access_level_execute_async:
-                    description: The minimum access level required to execute Duo Agent Platform features in CI/CD. Behind a feature flag named `dap_group_customizable_permissions`, disabled by default.
                     nullable: true
                     type: integer
                   minimum_access_level_manage:
-                    description: The minimum access level required to manage Duo Agent Platform. Behind a feature flag named `dap_group_customizable_permissions`, disabled by default.
                     nullable: true
                     type: integer
                   minimum_access_level_enable_on_projects:
-                    description: The minimum access level required to enable Duo Agent Platform. Behind a feature flag named `dap_group_customizable_permissions`, disabled by default.
                     nullable: true
                     type: integer
               connectionRef:

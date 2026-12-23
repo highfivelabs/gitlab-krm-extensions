@@ -52,15 +52,12 @@ spec:
                 type: string
                 description: Fills {id} in /projects/{id}/protected_tags/{name}.
               name:
-                description: Name of the tag or wildcard.
                 nullable: true
                 type: string
               create_access_level:
-                description: Access level allowed to create the protected tag. Defaults to `40` (Maintainer role).
                 nullable: true
                 type: integer
               allowed_to_create:
-                description: Array of users, groups, deploy keys, or access levels allowed to create protected branches
                 nullable: true
                 type: array
                 items:

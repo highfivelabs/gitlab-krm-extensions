@@ -49,11 +49,9 @@ spec:
             type: object
             properties:
               description:
-                description: Description of the runner controller.
                 nullable: true
                 type: string
               state:
-                description: State of the runner controller.
                 type: string
                 enum:
                 - disabled

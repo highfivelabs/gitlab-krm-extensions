@@ -52,7 +52,6 @@ spec:
                 type: string
                 description: Fills {runner_controller_id} in /runner_controllers/{runner_controller_id}/tokens/{id}.
               description:
-                description: Description of the runner controller token.
                 nullable: true
                 type: string
               connectionRef:

@@ -52,11 +52,9 @@ spec:
                 type: string
                 description: Fills {id} in /projects/{id}/repository/branches/{branch}.
               branch:
-                description: Name of the branch.
                 nullable: true
                 type: string
               ref:
-                description: Branch name or commit SHA to create the branch from.
                 nullable: true
                 type: string
               connectionRef:

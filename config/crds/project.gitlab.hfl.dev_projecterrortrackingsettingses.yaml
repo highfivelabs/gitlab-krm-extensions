@@ -52,11 +52,9 @@ spec:
                 type: string
                 description: Fills {id} in /projects/{id}/error_tracking/settings.
               active:
-                description: If `true`, enables the already configured error tracking settings. If `false`, disables them.
                 nullable: true
                 type: boolean
               integrated:
-                description: If `true`, enables the integrated error tracking backend.
                 nullable: true
                 type: boolean
               connectionRef:

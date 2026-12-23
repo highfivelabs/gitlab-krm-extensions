@@ -49,31 +49,24 @@ spec:
             type: object
             properties:
               key:
-                description: Key of the instance variable. Must be 255 characters or fewer and contain only `A-Z`, `a-z`, `0-9`, and `_`.
                 nullable: true
                 type: string
               description:
-                description: Description of the variable. Limited to 255 characters.
                 nullable: true
                 type: string
               value:
-                description: Value of the variable. Limited to 10,000 characters, or 50,000 characters for `file` variables.
                 nullable: true
                 type: string
               protected:
-                description: If `true`, the variable is protected.
                 nullable: true
                 type: boolean
               masked:
-                description: If `true`, the variable is masked.
                 nullable: true
                 type: boolean
               raw:
-                description: If `true`, the variable is treated as a raw string. If `false`, the value is [expanded](https://docs.gitlab.com/ci/variables/#allow-cicd-variable-expansion).
                 nullable: true
                 type: boolean
               variable_type:
-                description: The type of a variable.
                 type: string
                 enum:
                 - env_var

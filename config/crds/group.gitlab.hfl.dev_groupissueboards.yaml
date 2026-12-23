@@ -52,7 +52,6 @@ spec:
                 type: string
                 description: Fills {id} in /groups/{id}/boards/{board_id}.
               name:
-                description: Name of the board.
                 nullable: true
                 type: string
               connectionRef:
