@@ -25,7 +25,9 @@ The kinds are generated, not hand-written. `hack/gen/vendor.yaml` pins
 GitLab's OpenAPI spec; [krm-rest-runtime](https://github.com/highfivelabs/krm-rest-runtime)'s
 generator finds every resource the API exposes in a create/read/update/delete
 shape, keeps those that stand in for a Terraform resource in the gap list
-(`hack/gen/terraform-gaps.json`), and writes:
+(`hack/gen/terraform-gaps.json`) or are listed in `vendor.yaml`'s
+`overrides.apiKinds` because Terraform has none (`hack/gen/api-kinds.patch`
+adds that to the generator until it ships there, HFL-1640), and writes:
 
 - `types.yaml`: per kind, its API calls, path parameters and Terraform equivalents
 - `config/crds/`: one CRD per kind, its spec the API's request body
@@ -344,8 +346,9 @@ and pass `--groups` to the manager.
   settings, and GitLab reads its events back in another form, so they are
   written when the spec changes and not compared.
 - Deleting an `InstanceLicense` removes the license from GitLab, and
-  deleting an `InstanceGeoSite` removes the site from Geo. To let go of one
-  and keep it, set `krm.hfl.dev/deletion-policy: abandon` first.
+  deleting an `InstanceGeoSite` removes the site from Geo. Both wait until
+  the object says which it means: `krm.hfl.dev/deletion-policy: delete` to
+  remove it there too, or `abandon` to keep it.
 - Many kinds need GitLab Premium or Ultimate, or an administrator's token;
   they are proven on the fake only (readiness `fake`).
 

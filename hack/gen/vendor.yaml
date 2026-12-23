@@ -142,6 +142,8 @@ overrides:
     "/projects/{id}/boards/{board_id}/lists/{list_id}": {label_id: 7}
     "/groups/{id}/notification_settings": {level: watch}
     "/projects/{id}/resource_groups/{key}": {process_mode: oldest_first}
+    "/groups/{id}/-/debian_distributions/{codename}": {description: Internal packages}
+    "/projects/{id}/debian_distributions/{codename}": {description: Internal packages}
     "/geo_sites/{id}": {name: eu, url: "https://eu.gitlab.example.com/"}
     "/projects/{id}/cluster_agents/{agent_id}/url_configurations/{url_configuration_id}": {url: "grpcs://agent.example.com:4242"}
   kindNames:
@@ -188,7 +190,14 @@ overrides:
     - require_reauthentication_to_approve
     /projects/{id}/merge_request_approval_setting: *mrApprovalSettings
   # PUT /runners/{id} takes none of these.
+  # Deleting these takes an explicit krm.hfl.dev/deletion-policy: delete.
+  protect:
+    "/license/{id}": Deleting the license takes the instance out of its paid tier.
+    "/geo_sites/{id}": Deleting the site removes it from Geo and stops replication to it.
   createOnly:
+    # A distribution's update takes its codename in the path only.
+    "/groups/{id}/-/debian_distributions/{codename}": [codename]
+    "/projects/{id}/debian_distributions/{codename}": [codename]
     # A board list's update takes its position only.
     "/groups/{id}/boards/{board_id}/lists/{list_id}": &boardList [label_id, milestone_id, iteration_id, assignee_id, status_id]
     "/projects/{id}/boards/{board_id}/lists/{list_id}": *boardList

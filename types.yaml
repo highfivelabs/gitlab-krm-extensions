@@ -4957,10 +4957,13 @@ kinds:
   id:
     param: codename
     from: codename
+  createOnly:
+  - codename
   terraform: []
   sample:
     groupID: example-id
     codename: sid
+    description: Internal packages
   serverFields:
     id: 1
     version: '12'
@@ -5192,6 +5195,7 @@ kinds:
   id:
     param: id
     from: id
+  protect: Deleting the site removes it from Geo and stops replication to it.
   createOnly:
   - primary
   terraform: []
@@ -5223,6 +5227,7 @@ kinds:
     from: id
   writeOnly:
   - license
+  protect: Deleting the license takes the instance out of its paid tier.
   terraform: []
   sample:
     license: example-license
@@ -5344,10 +5349,13 @@ kinds:
   id:
     param: codename
     from: codename
+  createOnly:
+  - codename
   terraform: []
   sample:
     projectID: example-id
     codename: sid
+    description: Internal packages
   serverFields:
     id: 1
     version: '12'

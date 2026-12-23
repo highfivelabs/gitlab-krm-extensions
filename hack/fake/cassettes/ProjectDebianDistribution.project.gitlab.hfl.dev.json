@@ -23,69 +23,69 @@
     {
       "method": "POST",
       "path": "/projects/example-id/debian_distributions",
-      "body": "{\"codename\":\"sid\"}",
+      "body": "{\"codename\":\"sid\",\"description\":\"Internal packages\"}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"codename\":\"sid\",\"id\":1,\"version\":\"12\"}\n"
+      "response": "{\"codename\":\"sid\",\"description\":\"Internal packages\",\"id\":1,\"version\":\"12\"}\n"
     },
     {
       "method": "GET",
       "path": "/projects/example-id/debian_distributions/sid",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"codename\":\"sid\",\"id\":1,\"version\":\"12\"}\n"
+      "response": "{\"codename\":\"sid\",\"description\":\"Internal packages\",\"id\":1,\"version\":\"12\"}\n"
     },
     {
       "method": "GET",
       "path": "/projects/example-id/debian_distributions/sid",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"codename\":\"sid\",\"id\":1,\"version\":\"12\"}\n"
+      "response": "{\"codename\":\"sid\",\"description\":\"Internal packages\",\"id\":1,\"version\":\"12\"}\n"
     },
     {
       "method": "PUT",
       "path": "/projects/example-id/debian_distributions/sid",
-      "body": "{\"codename\":\"changed-codename\"}",
+      "body": "{\"description\":\"changed-description\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"codename\":\"changed-codename\",\"id\":1,\"version\":\"12\"}\n"
+      "response": "{\"codename\":\"sid\",\"description\":\"changed-description\",\"id\":1,\"version\":\"12\"}\n"
     },
     {
       "method": "GET",
       "path": "/projects/example-id/debian_distributions/sid",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"codename\":\"changed-codename\",\"id\":1,\"version\":\"12\"}\n"
+      "response": "{\"codename\":\"sid\",\"description\":\"changed-description\",\"id\":1,\"version\":\"12\"}\n"
     },
     {
       "method": "PUT",
       "path": "/projects/example-id/debian_distributions/sid",
-      "body": "{\"codename\":\"hfl-live-drift\"}",
+      "body": "{\"description\":\"hfl-live-drift\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"codename\":\"hfl-live-drift\",\"id\":1,\"version\":\"12\"}\n"
+      "response": "{\"codename\":\"sid\",\"description\":\"hfl-live-drift\",\"id\":1,\"version\":\"12\"}\n"
     },
     {
       "method": "GET",
       "path": "/projects/example-id/debian_distributions/sid",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"codename\":\"hfl-live-drift\",\"id\":1,\"version\":\"12\"}\n"
+      "response": "{\"codename\":\"sid\",\"description\":\"hfl-live-drift\",\"id\":1,\"version\":\"12\"}\n"
     },
     {
       "method": "PUT",
       "path": "/projects/example-id/debian_distributions/sid",
-      "body": "{\"codename\":\"changed-codename\"}",
+      "body": "{\"description\":\"changed-description\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"codename\":\"changed-codename\",\"id\":1,\"version\":\"12\"}\n"
+      "response": "{\"codename\":\"sid\",\"description\":\"changed-description\",\"id\":1,\"version\":\"12\"}\n"
     },
     {
       "method": "GET",
       "path": "/projects/example-id/debian_distributions/sid",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"codename\":\"changed-codename\",\"id\":1,\"version\":\"12\"}\n"
+      "response": "{\"codename\":\"sid\",\"description\":\"changed-description\",\"id\":1,\"version\":\"12\"}\n"
     },
     {
       "method": "DELETE",
