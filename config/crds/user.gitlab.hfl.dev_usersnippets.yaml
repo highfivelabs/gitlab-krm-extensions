@@ -53,6 +53,7 @@ spec:
                 type: string
               content:
                 type: string
+                description: The file's text. GitLab answers it on a separate path, so a change made outside is not seen.
               description:
                 type: string
               visibility:

@@ -5260,7 +5260,9 @@ kinds:
   - name: id
     field: namespaceID
   writeOnly:
+  - extra_shared_runners_minutes_limit
   - gitlab_subscription_attributes
+  - shared_runners_minutes_limit
   terraform: []
   sample:
     namespaceID: example-id

@@ -199,7 +199,7 @@ overrides:
     # The override is read back as override_limit and override_ttl.
     "/admin/sidekiq/concurrency_limits/{worker_class}": [limit, ttl]
     # No read of a namespace answers its subscription's attributes as sent.
-    "/namespaces/{id}": [gitlab_subscription_attributes]
+    "/namespaces/{id}": [shared_runners_minutes_limit, extra_shared_runners_minutes_limit, gitlab_subscription_attributes]
     # Written as IDs or actions and read back as whole objects, another
     # field, or not at all.
     "/projects/{id}/merge_requests/{merge_request_iid}": [add_labels, remove_labels, assignee_id, assignee_ids, reviewer_ids, milestone, milestone_id, remove_source_branch, approvals_before_merge, allow_collaboration, allow_maintainer_to_push]
@@ -352,6 +352,10 @@ hardBlocks:
 # CRD descriptions in our own words, for behaviour a schema can't say
 # (krm-rest-runtime's describe:). Never a vendor's text (HFL-1167).
 describe:
+  ProjectSnippet:
+    spec.content: The file's text. GitLab answers it on a separate path, so a change made outside is not seen.
+  UserSnippet:
+    spec.content: The file's text. GitLab answers it on a separate path, so a change made outside is not seen.
   InstanceSidekiqConcurrencyLimit:
     spec.limit: How many jobs of the worker may run at once, overriding what GitLab works out. Not compared with what GitLab holds.
     spec.ttl: How many seconds the override lasts. The manager sets it again when it has run out.
