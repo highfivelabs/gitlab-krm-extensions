@@ -5,12 +5,12 @@ Kubernetes kinds for the GitLab configuration that Terraform's
 
 By the numbers: `gitlabhq/gitlab` is the #29 Terraform provider by downloads
 (206,030,762). Of its version 19.5.0 resources and selected newer ones,
-152 in all, operators cover 0. This repository has **180 kinds**: 152 stand
-in for **150** of them, and 28 cover API resources Terraform has no resource for.
+152 in all, operators cover 0. This repository has **198 kinds**: 152 stand
+in for **150** of them, and 46 cover API resources Terraform has no resource for.
 Each kind is listed below with its Terraform equivalent.
 
-**Readiness: 104 of 180 kinds also proven against the real API** (GitLab CE 19.5.5). The
-other 76 have not passed there. Twelve new ones have not been run; the rest are skipped in `live.yaml`, each with its reason: most need GitLab Premium or Ultimate
+**Readiness: 104 of 198 kinds also proven against the real API** (GitLab CE 19.5.5). The
+other 94 have not passed there. Thirty new ones have not been run; the rest are skipped in `live.yaml`, each with its reason: most need GitLab Premium or Ultimate
 (runner controllers included; group LDAP sync also needs an LDAP server, and container scanning a
 container registry). Every kind passes
 create, update, drift repair and delete against a fake built from the same
@@ -105,7 +105,11 @@ and pass `--groups` to the manager.
 | `group.gitlab.hfl.dev/v1alpha1` `GroupDependencyProxy` | `gitlab_group_dependency_proxy` | settings | GraphQL `GroupDependencyProxySetting` |
 | `group.gitlab.hfl.dev/v1alpha1` `GroupDependencyProxyImageTtlPolicy` | `gitlab_group_dependency_proxy_image_ttl_policy` | settings | GraphQL `GroupDependencyProxyImageTtlPolicy` |
 | `group.gitlab.hfl.dev/v1alpha1` `GroupDeployToken` | `gitlab_group_deploy_token` | crud | `GET /groups/{id}/deploy_tokens/{token_id}` |
+| `group.gitlab.hfl.dev/v1alpha1` `GroupEpicAwardEmoji` | — | crud | `GET /groups/{id}/epics/{epic_iid}/award_emoji/{award_id}` |
 | `group.gitlab.hfl.dev/v1alpha1` `GroupEpicBoard` | `gitlab_group_epic_board` | crud | `GET /groups/{groupPath}/epic_boards/{id}` (made and changed over GraphQL) |
+| `group.gitlab.hfl.dev/v1alpha1` `GroupEpicDiscussionNote` | — | crud | `GET /groups/{id}/epics/{noteable_id}/discussions/{discussion_id}/notes/{note_id}` |
+| `group.gitlab.hfl.dev/v1alpha1` `GroupEpicNote` | — | crud | `GET /groups/{id}/epics/{noteable_id}/notes/{note_id}` |
+| `group.gitlab.hfl.dev/v1alpha1` `GroupEpicNoteAwardEmoji` | — | crud | `GET /groups/{id}/epics/{epic_iid}/notes/{note_id}/award_emoji/{award_id}` |
 | `group.gitlab.hfl.dev/v1alpha1` `GroupHook` | `gitlab_group_hook` | crud | `GET /groups/{id}/hooks/{hook_id}` |
 | `group.gitlab.hfl.dev/v1alpha1` `GroupIntegrationDatadog` | `gitlab_group_integration_datadog` | upsert | `GET /groups/{id}/integrations/datadog` |
 | `group.gitlab.hfl.dev/v1alpha1` `GroupIntegrationHarbor` | `gitlab_group_integration_harbor` | upsert | `GET /groups/{id}/integrations/harbor` |
@@ -133,6 +137,7 @@ and pass `--groups` to the manager.
 | `group.gitlab.hfl.dev/v1alpha1` `GroupSubscriptionBudgetCapUserOverride` | `gitlab_subscription_budget_cap_user_override` | settings | GraphQL `GroupSubscriptionBudgetCapUserOverride` |
 | `group.gitlab.hfl.dev/v1alpha1` `GroupVariable` | `gitlab_group_variable` | crud | `GET /groups/{id}/variables/{key}` |
 | `group.gitlab.hfl.dev/v1alpha1` `GroupWikiPage` | — | crud | `GET /groups/{id}/wikis/{slug}` |
+| `group.gitlab.hfl.dev/v1alpha1` `GroupWikiPageNote` | — | crud | `GET /groups/{id}/wiki_pages/{noteable_id}/notes/{note_id}` |
 | `group.gitlab.hfl.dev/v1alpha1` `SecurityAttributeCategory` | `gitlab_security_attribute_category` | crud | GraphQL `SecurityAttributeCategory` |
 | `instance.gitlab.hfl.dev/v1alpha1` `InstanceBroadcastMessage` | — | crud | `GET /broadcast_messages/{id}` |
 | `instance.gitlab.hfl.dev/v1alpha1` `InstanceCluster` | `gitlab_instance_cluster` | crud | `GET /admin/clusters/{cluster_id}` |
@@ -162,6 +167,7 @@ and pass `--groups` to the manager.
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectCicdCatalog` | `gitlab_project_cicd_catalog` | upsert | GraphQL `ProjectCatalogResource` |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectCluster` | `gitlab_project_cluster` | crud | `GET /projects/{id}/clusters/{cluster_id}` |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectClusterAgentUrlConfiguration` | — | crud | `GET /projects/{id}/cluster_agents/{agent_id}/url_configurations/{url_configuration_id}` |
+| `project.gitlab.hfl.dev/v1alpha1` `ProjectCommitDiscussionNote` | — | crud | `GET /projects/{id}/repository/commits/{noteable_id}/discussions/{discussion_id}/notes/{note_id}` |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectComplianceFrameworks` | `gitlab_project_compliance_frameworks` | upsert | GraphQL `ProjectComplianceFrameworks` |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectContainerRepositoryProtection` | `gitlab_project_container_repository_protection` | crud | `GET /projects/{id}/registry/protection/repository/rules` (finds `id`) |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectContainerScanning` | `gitlab_project_container_scanning` | settings | GraphQL `GetContainerScanningForRegistry` |
@@ -196,10 +202,13 @@ and pass `--groups` to the manager.
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectIntegrationTelegram` | `gitlab_project_integration_telegram` | upsert | `GET /projects/{id}/integrations/telegram` |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectIntegrationYoutrack` | `gitlab_project_integration_youtrack` | upsert | `GET /projects/{id}/integrations/youtrack` |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectIssue` | `gitlab_project_issue` | crud | `GET /projects/{id}/issues/{issue_iid}` |
+| `project.gitlab.hfl.dev/v1alpha1` `ProjectIssueAwardEmoji` | — | crud | `GET /projects/{id}/issues/{issue_iid}/award_emoji/{award_id}` |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectIssueBoard` | `gitlab_project_issue_board` | crud | `GET /projects/{id}/boards/{board_id}` |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectIssueBoardList` | — | crud | `GET /projects/{id}/boards/{board_id}/lists/{list_id}` |
+| `project.gitlab.hfl.dev/v1alpha1` `ProjectIssueDiscussionNote` | — | crud | `GET /projects/{id}/issues/{noteable_id}/discussions/{discussion_id}/notes/{note_id}` |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectIssueLink` | `gitlab_project_issue_link` | crud | `GET /projects/{id}/issues/{issue_iid}/links/{issue_link_id}` |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectIssueNote` | — | crud | `GET /projects/{id}/issues/{noteable_id}/notes/{note_id}` |
+| `project.gitlab.hfl.dev/v1alpha1` `ProjectIssueNoteAwardEmoji` | — | crud | `GET /projects/{id}/issues/{issue_iid}/notes/{note_id}/award_emoji/{award_id}` |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectJobTokenGroupPolicies` | `gitlab_project_fine_grained_token_scope` | crud | GraphQL `ProjectJobTokenGroupPolicies` |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectJobTokenProjectPolicies` | `gitlab_project_fine_grained_token_scope` | crud | GraphQL `ProjectJobTokenProjectPolicies` |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectJobTokenScope` | `gitlab_project_job_token_scope`, `gitlab_project_job_token_scopes` | settings | `GET /projects/{id}/job_token_scope` |
@@ -209,8 +218,11 @@ and pass `--groups` to the manager.
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectMembership` | `gitlab_project_membership` | crud | `GET /projects/{id}/members/{user_id}` |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectMergeRequest` | — | crud | `GET /projects/{id}/merge_requests/{merge_request_iid}` |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectMergeRequestApprovalRule` | — | crud | `GET /projects/{id}/merge_requests/{merge_request_iid}/approval_rules/{approval_rule_id}` |
+| `project.gitlab.hfl.dev/v1alpha1` `ProjectMergeRequestAwardEmoji` | — | crud | `GET /projects/{id}/merge_requests/{merge_request_iid}/award_emoji/{award_id}` |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectMergeRequestBlock` | — | crud | `GET /projects/{id}/merge_requests/{merge_request_iid}/blocks/{block_id}` |
+| `project.gitlab.hfl.dev/v1alpha1` `ProjectMergeRequestDiscussionNote` | — | crud | `GET /projects/{id}/merge_requests/{noteable_id}/discussions/{discussion_id}/notes/{note_id}` |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectMergeRequestNote` | `gitlab_project_merge_request_note` | crud | `GET /projects/{id}/merge_requests/{noteable_id}/notes/{note_id}` |
+| `project.gitlab.hfl.dev/v1alpha1` `ProjectMergeRequestNoteAwardEmoji` | — | crud | `GET /projects/{id}/merge_requests/{merge_request_iid}/notes/{note_id}/award_emoji/{award_id}` |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectMilestone` | `gitlab_project_milestone` | crud | `GET /projects/{id}/milestones/{milestone_id}` |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectPackageDependencyProxy` | `gitlab_project_package_dependency_proxy` | settings | GraphQL `ProjectDependencyProxyPackagesSetting` |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectPackageProtectionRule` | `gitlab_project_package_protection_rule` | crud | `GET /projects/{id}/packages/protection/rules` (finds `id`) |
@@ -230,10 +242,16 @@ and pass `--groups` to the manager.
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectServiceAccountAccessToken` | `gitlab_project_service_account_access_token` | crud | `GET /projects/{id}/service_accounts/{user_id}/personal_access_tokens` (finds `id`) |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectShareGroup` | `gitlab_project_share_group` | crud | `GET /projects/{id}` (finds `group_id`) |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectSnippet` | — | crud | `GET /projects/{id}/snippets/{snippet_id}` |
+| `project.gitlab.hfl.dev/v1alpha1` `ProjectSnippetAwardEmoji` | — | crud | `GET /projects/{id}/snippets/{snippet_id}/award_emoji/{award_id}` |
+| `project.gitlab.hfl.dev/v1alpha1` `ProjectSnippetDiscussionNote` | — | crud | `GET /projects/{id}/snippets/{noteable_id}/discussions/{discussion_id}/notes/{note_id}` |
+| `project.gitlab.hfl.dev/v1alpha1` `ProjectSnippetNote` | — | crud | `GET /projects/{id}/snippets/{noteable_id}/notes/{note_id}` |
+| `project.gitlab.hfl.dev/v1alpha1` `ProjectSnippetNoteAwardEmoji` | — | crud | `GET /projects/{id}/snippets/{snippet_id}/notes/{note_id}/award_emoji/{award_id}` |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectTag` | `gitlab_project_tag` | crud | `GET /projects/{id}/repository/tags/{tag_name}` |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectTargetBranchRule` | `gitlab_project_target_branch_rule` | crud | GraphQL `ProjectTargetBranchRules` (finds `id`) |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectVariable` | `gitlab_project_variable` | crud | `GET /projects/{id}/variables/{key}` |
+| `project.gitlab.hfl.dev/v1alpha1` `ProjectVulnerabilityNote` | — | crud | `GET /projects/{id}/vulnerabilities/{noteable_id}/notes/{note_id}` |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectWikiPage` | `gitlab_project_wiki_page` | crud | `GET /projects/{id}/wikis/{slug}` |
+| `project.gitlab.hfl.dev/v1alpha1` `ProjectWikiPageNote` | — | crud | `GET /projects/{id}/wiki_pages/{noteable_id}/notes/{note_id}` |
 | `project.gitlab.hfl.dev/v1alpha1` `ProjectWorkItemSavedView` | `gitlab_project_work_item_saved_view` | crud | GraphQL `ProjectWorkItemSavedView` |
 | `release.gitlab.hfl.dev/v1alpha1` `Release` | `gitlab_release` | crud | `GET /projects/{id}/releases/{tag_name}` |
 | `release.gitlab.hfl.dev/v1alpha1` `ReleaseLink` | `gitlab_release_link` | crud | `GET /projects/{id}/releases/{tag_name}/assets/links/{link_id}` |
@@ -263,8 +281,8 @@ and pass `--groups` to the manager.
 
 ## Notes on some kinds
 
-- Kinds whose read is "finds" (GitLab lists them but cannot get one) read
-  the first 100 of the list. Those GitLab cannot change (error tracking
+- Kinds whose read is "finds" (GitLab lists them but cannot get one) look
+  through the list, 100 a page, for up to 50 pages. Those GitLab cannot change (error tracking
   client keys, runner enablements, service account tokens, custom roles)
   and container tag protection rules (Terraform re-creates one on any
   change) have no update: a changed spec is reported as drift (delete and
@@ -391,6 +409,27 @@ and pass `--groups` to the manager.
 - `InstanceNamespaceQuota` sets a namespace's compute minutes, purchased
   storage and subscription attributes (an administrator's token). GitLab has
   deprecated this call since 17.8. Deleting the object leaves the values.
+- Comment kinds (`...Note`): write `body` without a trailing newline (`|-`
+  in YAML). On issues, merge requests, epics and commits GitLab strips
+  trailing whitespace, so such a body never matches and is sent again at
+  every sync. Don't put quick actions (lines starting with `/`) in a body:
+  GitLab runs them and takes them out, so they run again at every sync, and
+  a body of only quick actions makes no comment at all.
+- `...DiscussionNote` kinds reply in a thread that must already exist
+  (`discussionID`). They do not resolve threads. `ProjectCommitDiscussionNote`
+  takes the commit's SHA as `noteableID`.
+- `ProjectWikiPageNote` and `GroupWikiPageNote` take the page's meta ID, not
+  its slug (`status.atProvider.wiki_page_meta_id` of the page's object).
+- `GroupEpicNote` and `GroupEpicDiscussionNote` take the epic's ID, and
+  `GroupEpicAwardEmoji` its IID. GitLab has deprecated
+  the epics REST API since 17.0, in favour of work items, and plans to
+  remove it in API v5.
+- `...AwardEmoji` kinds are the token owner's reaction to an issue, merge
+  request, epic or snippet, or (`...NoteAwardEmoji`) to a comment on one. GitLab refuses a second one of the same name, so if the
+  owner has already reacted the object stays unready
+  (`krm.hfl.dev/adopt-id` takes over the existing one). Only its owner or an
+  administrator can remove it. Use the name GitLab stores (`thumbsup`, not
+  `+1`): another form is reported as drift.
 - Many kinds need GitLab Premium or Ultimate, or an administrator's token;
   they are proven on the fake only (readiness `fake`).
 

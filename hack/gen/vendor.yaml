@@ -147,6 +147,24 @@ overrides:
     "/user/preferences": UserPreferences
     "/user/status": UserStatus
     "/users/{id}/gpg_keys/{key_id}": InstanceUserGpgkey
+    "/projects/{id}/snippets/{noteable_id}/notes/{note_id}": ProjectSnippetNote
+    "/groups/{id}/epics/{noteable_id}/notes/{note_id}": GroupEpicNote
+    "/projects/{id}/merge_requests/{noteable_id}/discussions/{discussion_id}/notes/{note_id}": ProjectMergeRequestDiscussionNote
+    "/projects/{id}/issues/{noteable_id}/discussions/{discussion_id}/notes/{note_id}": ProjectIssueDiscussionNote
+    "/groups/{id}/epics/{noteable_id}/discussions/{discussion_id}/notes/{note_id}": GroupEpicDiscussionNote
+    "/projects/{id}/snippets/{noteable_id}/discussions/{discussion_id}/notes/{note_id}": ProjectSnippetDiscussionNote
+    "/projects/{id}/repository/commits/{noteable_id}/discussions/{discussion_id}/notes/{note_id}": ProjectCommitDiscussionNote
+    "/projects/{id}/wiki_pages/{noteable_id}/notes/{note_id}": ProjectWikiPageNote
+    "/groups/{id}/wiki_pages/{noteable_id}/notes/{note_id}": GroupWikiPageNote
+    "/projects/{id}/vulnerabilities/{noteable_id}/notes/{note_id}": ProjectVulnerabilityNote
+    "/projects/{id}/issues/{issue_iid}/award_emoji/{award_id}": ProjectIssueAwardEmoji
+    "/groups/{id}/epics/{epic_iid}/award_emoji/{award_id}": GroupEpicAwardEmoji
+    "/projects/{id}/snippets/{snippet_id}/award_emoji/{award_id}": ProjectSnippetAwardEmoji
+    "/groups/{id}/epics/{epic_iid}/notes/{note_id}/award_emoji/{award_id}": GroupEpicNoteAwardEmoji
+    "/projects/{id}/issues/{issue_iid}/notes/{note_id}/award_emoji/{award_id}": ProjectIssueNoteAwardEmoji
+    "/projects/{id}/merge_requests/{merge_request_iid}/notes/{note_id}/award_emoji/{award_id}": ProjectMergeRequestNoteAwardEmoji
+    "/projects/{id}/snippets/{snippet_id}/notes/{note_id}/award_emoji/{award_id}": ProjectSnippetNoteAwardEmoji
+    "/projects/{id}/merge_requests/{merge_request_iid}/award_emoji/{award_id}": ProjectMergeRequestAwardEmoji
   # A valid value for a field the sample would leave out or get wrong.
   apiSamples:
     /application/plan_limits: {ci_active_jobs: 500}
@@ -165,6 +183,24 @@ overrides:
     "/user/preferences": {view_diffs_file_by_file: true, emoji_skin_tone: medium}
     "/user/status": {message: On call, emoji: pager}
     "/projects/{id}/cluster_agents/{agent_id}/url_configurations/{url_configuration_id}": {url: "grpcs://agent.example.com:4242"}
+    "/projects/{id}/snippets/{noteable_id}/notes/{note_id}": {body: Tracked in the runbook.}
+    "/groups/{id}/epics/{noteable_id}/notes/{note_id}": {body: Tracked in the runbook.}
+    "/projects/{id}/wiki_pages/{noteable_id}/notes/{note_id}": {body: Tracked in the runbook.}
+    "/groups/{id}/wiki_pages/{noteable_id}/notes/{note_id}": {body: Tracked in the runbook.}
+    "/projects/{id}/vulnerabilities/{noteable_id}/notes/{note_id}": {body: Tracked in the runbook.}
+    "/projects/{id}/issues/{noteable_id}/discussions/{discussion_id}/notes/{note_id}": {body: Tracked in the runbook.}
+    "/groups/{id}/epics/{noteable_id}/discussions/{discussion_id}/notes/{note_id}": {body: Tracked in the runbook.}
+    "/projects/{id}/snippets/{noteable_id}/discussions/{discussion_id}/notes/{note_id}": {body: Tracked in the runbook.}
+    "/projects/{id}/merge_requests/{noteable_id}/discussions/{discussion_id}/notes/{note_id}": {body: Tracked in the runbook.}
+    "/projects/{id}/repository/commits/{noteable_id}/discussions/{discussion_id}/notes/{note_id}": {body: Tracked in the runbook.}
+    "/projects/{id}/issues/{issue_iid}/award_emoji/{award_id}": {name: eyes}
+    "/groups/{id}/epics/{epic_iid}/award_emoji/{award_id}": {name: eyes}
+    "/projects/{id}/snippets/{snippet_id}/award_emoji/{award_id}": {name: eyes}
+    "/groups/{id}/epics/{epic_iid}/notes/{note_id}/award_emoji/{award_id}": {name: eyes}
+    "/projects/{id}/issues/{issue_iid}/notes/{note_id}/award_emoji/{award_id}": {name: eyes}
+    "/projects/{id}/merge_requests/{merge_request_iid}/notes/{note_id}/award_emoji/{award_id}": {name: eyes}
+    "/projects/{id}/snippets/{snippet_id}/notes/{note_id}/award_emoji/{award_id}": {name: eyes}
+    "/projects/{id}/merge_requests/{merge_request_iid}/award_emoji/{award_id}": {name: eyes}
   kindNames:
     /projects/{id}/repository/files/{file_path}: RepositoryFile
     /groups/{id}/push_rule: GroupPushRules
@@ -211,6 +247,16 @@ overrides:
     "/projects/{id}/merge_requests/{merge_request_iid}/blocks/{block_id}": [blocking_merge_request_id, blocking_merge_request_iid, blocking_project_id]
     # Read back in GitLab's own time format, or not at all.
     "/projects/{id}/issues/{noteable_id}/notes/{note_id}": [created_at, merge_request_diff_head_sha]
+    "/projects/{id}/snippets/{noteable_id}/notes/{note_id}": [created_at, merge_request_diff_head_sha]
+    "/groups/{id}/epics/{noteable_id}/notes/{note_id}": [created_at, merge_request_diff_head_sha]
+    "/projects/{id}/wiki_pages/{noteable_id}/notes/{note_id}": [created_at, merge_request_diff_head_sha]
+    "/groups/{id}/wiki_pages/{noteable_id}/notes/{note_id}": [created_at, merge_request_diff_head_sha]
+    "/projects/{id}/vulnerabilities/{noteable_id}/notes/{note_id}": [created_at, merge_request_diff_head_sha]
+    "/projects/{id}/issues/{noteable_id}/discussions/{discussion_id}/notes/{note_id}": [created_at]
+    "/groups/{id}/epics/{noteable_id}/discussions/{discussion_id}/notes/{note_id}": [created_at]
+    "/projects/{id}/snippets/{noteable_id}/discussions/{discussion_id}/notes/{note_id}": [created_at]
+    "/projects/{id}/merge_requests/{noteable_id}/discussions/{discussion_id}/notes/{note_id}": [created_at]
+    "/projects/{id}/repository/commits/{noteable_id}/discussions/{discussion_id}/notes/{note_id}": [created_at]
     # A snippet's read answers no content (it is served raw, on its own path).
     "/projects/{id}/snippets/{snippet_id}": [content, files]
     "/snippets/{id}": [content, files]
@@ -239,6 +285,16 @@ overrides:
     "/projects/{id}/merge_requests/{merge_request_iid}": [source_branch, target_project_id]
     "/projects/{id}/merge_requests/{merge_request_iid}/approval_rules/{approval_rule_id}": [approval_project_rule_id]
     "/projects/{id}/issues/{noteable_id}/notes/{note_id}": [internal, created_at, merge_request_diff_head_sha]
+    "/projects/{id}/snippets/{noteable_id}/notes/{note_id}": [internal, created_at, merge_request_diff_head_sha]
+    "/groups/{id}/epics/{noteable_id}/notes/{note_id}": [internal, created_at, merge_request_diff_head_sha]
+    "/projects/{id}/wiki_pages/{noteable_id}/notes/{note_id}": [internal, created_at, merge_request_diff_head_sha]
+    "/groups/{id}/wiki_pages/{noteable_id}/notes/{note_id}": [internal, created_at, merge_request_diff_head_sha]
+    "/projects/{id}/vulnerabilities/{noteable_id}/notes/{note_id}": [internal, created_at, merge_request_diff_head_sha]
+    "/projects/{id}/issues/{noteable_id}/discussions/{discussion_id}/notes/{note_id}": [created_at]
+    "/groups/{id}/epics/{noteable_id}/discussions/{discussion_id}/notes/{note_id}": [created_at]
+    "/projects/{id}/snippets/{noteable_id}/discussions/{discussion_id}/notes/{note_id}": [created_at]
+    "/projects/{id}/merge_requests/{noteable_id}/discussions/{discussion_id}/notes/{note_id}": [created_at]
+    "/projects/{id}/repository/commits/{noteable_id}/discussions/{discussion_id}/notes/{note_id}": [created_at]
     # An update names a snippet's files as actions, which this field is not.
     "/projects/{id}/snippets/{snippet_id}": [files]
     "/snippets/{id}": [files]
@@ -279,7 +335,7 @@ overrides:
     # An admin makes a user's token; it is read and revoked by its ID.
     /personal_access_tokens/{id}: /users/{user_id}/personal_access_tokens
   # Listed, not got: read finds the item in its collection (100 a page, the
-  # most GitLab returns; the runtime reads only the first page). These
+  # most GitLab returns; the runtime follows the pages). These
   # kinds have no update (the API has none, or Terraform replaces on every
   # change: container tag rules), and a changed spec is reported as drift.
   listReads:
@@ -353,8 +409,6 @@ overrides:
         required: true
       encoding:
         type: string
-  excludePaths:
-  - /projects/{id}/wiki_pages/{noteable_id}/notes/{note_id}
 # Gap types that are not built, with why.
 hardBlocks:
   gitlab_security_attribute: 'GitLab answers a security attribute only inside its category (a GraphQL list in a list), and krm-rest-runtime finds an object in one list, not in nested ones. SecurityAttributeCategory manages the category.'
@@ -369,6 +423,62 @@ describe:
     spec.namespaceID: The namespace, by ID or full path. Deleting this object leaves the values as they are.
   ProjectIssueNote:
     spec.noteableID: The issue's number in the project (its IID).
+  GroupEpicNote:
+    spec.body: "Write it without a trailing newline (|- in YAML): GitLab strips trailing whitespace, and a body that ends in one is sent again at every sync. No quick actions (lines starting with /): GitLab runs them and takes them out, so they run again at every sync."
+    spec.groupID: "The group of the epic."
+    spec.noteableID: "The epic's ID, not its number in the group (IID): an IID finds no epic or another one."
+  ProjectIssueDiscussionNote:
+    spec.body: "The reply. Write it without a trailing newline (|- in YAML): GitLab strips trailing whitespace, and a body that ends in one is sent again at every sync. No quick actions (lines starting with /): GitLab runs them and takes them out, so they run again at every sync."
+    spec.noteableID: "The issue's number in the project (its IID)."
+    spec.discussionID: "The thread replied to, which must exist: the id that GitLab lists under the discussions of the issue, merge request or commit."
+  ProjectMergeRequestDiscussionNote:
+    spec.body: "The reply. Write it without a trailing newline (|- in YAML): GitLab strips trailing whitespace, and a body that ends in one is sent again at every sync. No quick actions (lines starting with /): GitLab runs them and takes them out, so they run again at every sync."
+    spec.noteableID: "The merge request's number in the project (its IID)."
+    spec.discussionID: "The thread replied to, which must exist: the id that GitLab lists under the discussions of the issue, merge request or commit."
+  ProjectCommitDiscussionNote:
+    spec.body: "The reply. Write it without a trailing newline (|- in YAML): GitLab strips trailing whitespace, and a body that ends in one is sent again at every sync. No quick actions (lines starting with /): GitLab runs them and takes them out, so they run again at every sync."
+    spec.noteableID: "The commit's SHA."
+    spec.discussionID: "The thread replied to, which must exist: the id that GitLab lists under the discussions of the issue, merge request or commit."
+  ProjectSnippetNote:
+    spec.noteableID: "The snippet's ID (status.id of a ProjectSnippet)."
+  ProjectWikiPageNote:
+    spec.noteableID: "The page's meta ID, not its slug: status.atProvider.wiki_page_meta_id of a ProjectWikiPage."
+  GroupWikiPageNote:
+    spec.noteableID: "The page's meta ID, not its slug: status.atProvider.wiki_page_meta_id of a GroupWikiPage."
+  ProjectVulnerabilityNote:
+    spec.noteableID: "The vulnerability's ID."
+    spec.body: "Write it without a trailing newline or quick actions."
+  ProjectIssueAwardEmoji:
+    spec.name: "The emoji's name without colons, as GitLab stores it (thumbsup, not +1). The reaction belongs to the token's user, and GitLab refuses a second one of the same name."
+    spec.issueIid: "The issue's number in the project (its IID)."
+  ProjectMergeRequestAwardEmoji:
+    spec.name: "The emoji's name without colons, as GitLab stores it (thumbsup, not +1). The reaction belongs to the token's user, and GitLab refuses a second one of the same name."
+    spec.mergeRequestIid: "The merge request's number in the project (its IID)."
+  GroupEpicAwardEmoji:
+    spec.name: "The emoji's name without colons, as GitLab stores it (thumbsup, not +1). The reaction belongs to the token's user, and GitLab refuses a second one of the same name."
+    spec.epicIid: "The epic's number in the group (its IID)."
+  ProjectSnippetAwardEmoji:
+    spec.name: "The emoji's name without colons, as GitLab stores it (thumbsup, not +1). The reaction belongs to the token's user, and GitLab refuses a second one of the same name."
+    spec.snippetID: "The snippet's ID (status.id of a ProjectSnippet)."
+  GroupEpicNoteAwardEmoji:
+    spec.name: "The emoji's name without colons, as GitLab stores it (thumbsup, not +1). The reaction belongs to the token's user, and GitLab refuses a second one of the same name."
+    spec.noteID: "The comment's ID (status.id of a GroupEpicNote)."
+  ProjectIssueNoteAwardEmoji:
+    spec.name: "The emoji's name without colons, as GitLab stores it (thumbsup, not +1). The reaction belongs to the token's user, and GitLab refuses a second one of the same name."
+    spec.noteID: "The comment's ID (status.id of a ProjectIssueNote)."
+  ProjectMergeRequestNoteAwardEmoji:
+    spec.name: "The emoji's name without colons, as GitLab stores it (thumbsup, not +1). The reaction belongs to the token's user, and GitLab refuses a second one of the same name."
+    spec.noteID: "The comment's ID (status.id of a ProjectMergeRequestNote)."
+  ProjectSnippetNoteAwardEmoji:
+    spec.name: "The emoji's name without colons, as GitLab stores it (thumbsup, not +1). The reaction belongs to the token's user, and GitLab refuses a second one of the same name."
+    spec.noteID: "The comment's ID (status.id of a ProjectSnippetNote)."
+  GroupEpicDiscussionNote:
+    spec.body: "The reply. Write it without a trailing newline (|- in YAML): GitLab strips trailing whitespace, and a body that ends in one is sent again at every sync. No quick actions (lines starting with /): GitLab runs them and takes them out, so they run again at every sync."
+    spec.noteableID: "The epic's ID, not its number in the group (IID)."
+    spec.discussionID: "The thread replied to, which must exist: the id that GitLab lists under the epic's discussions."
+  ProjectSnippetDiscussionNote:
+    spec.noteableID: "The snippet's ID (status.id of a ProjectSnippet)."
+    spec.discussionID: "The thread replied to, which must exist: the id that GitLab lists under the snippet's discussions."
   ProjectMergeRequestApprovalRule:
     spec.user_ids: The approvers. An update removes every approver and group not listed in user_ids, group_ids or usernames. Not compared with what GitLab holds.
   ProjectMergeRequestBlock:

@@ -4968,6 +4968,195 @@ kinds:
     id: 1
     version: '12'
   readiness: fake
+- kind: GroupEpicAwardEmoji
+  group: group.gitlab.hfl.dev
+  version: v1alpha1
+  plural: groupepicawardemojis
+  shape: crud
+  create:
+    method: POST
+    path: /groups/{id}/epics/{epic_iid}/award_emoji
+  read:
+    method: GET
+    path: /groups/{id}/epics/{epic_iid}/award_emoji/{award_id}
+  delete:
+    method: DELETE
+    path: /groups/{id}/epics/{epic_iid}/award_emoji/{award_id}
+  params:
+  - name: id
+    field: groupID
+  - name: epic_iid
+    field: epicIid
+  id:
+    param: award_id
+    from: id
+  terraform: []
+  sample:
+    groupID: example-id
+    epicIid: example-epic-iid
+    name: eyes
+  serverFields:
+    awardable_id: 42
+    awardable_type: Issue
+    created_at: '2019-01-10T13:39:08Z'
+    updated_at: '2020-06-28T10:52:04Z'
+    url: https://example.com/emojis/example.gif
+    user: {}
+  readiness: fake
+- kind: GroupEpicDiscussionNote
+  group: group.gitlab.hfl.dev
+  version: v1alpha1
+  plural: groupepicdiscussionnotes
+  shape: crud
+  create:
+    method: POST
+    path: /groups/{id}/epics/{noteable_id}/discussions/{discussion_id}/notes
+  read:
+    method: GET
+    path: /groups/{id}/epics/{noteable_id}/discussions/{discussion_id}/notes/{note_id}
+  update:
+    method: PUT
+    path: /groups/{id}/epics/{noteable_id}/discussions/{discussion_id}/notes/{note_id}
+  delete:
+    method: DELETE
+    path: /groups/{id}/epics/{noteable_id}/discussions/{discussion_id}/notes/{note_id}
+  params:
+  - name: id
+    field: groupID
+  - name: noteable_id
+    field: noteableID
+  - name: discussion_id
+    field: discussionID
+  id:
+    param: note_id
+    from: id
+  writeOnly:
+  - created_at
+  createOnly:
+  - created_at
+  terraform: []
+  sample:
+    groupID: example-id
+    noteableID: example-noteable-id
+    discussionID: example-discussion-id
+    body: Tracked in the runbook.
+  serverFields:
+    author: {}
+    commands_changes: {}
+    commit_id: 7b09ce7e6f80347baf0316c8c94cdba9a0a7e91d
+    confidential: false
+    imported: false
+    imported_from: github
+    internal: false
+    noteable_id: 1
+    noteable_iid: 1
+    noteable_type: Issue
+    position: {}
+    project_id: 1
+    resolvable: false
+    resolved: false
+    resolved_at: '2022-01-31T15:10:44.988Z'
+    resolved_by: {}
+    suggestions: []
+    system: false
+    type: DiscussionNote
+    updated_at: '2022-01-31T15:10:44.988Z'
+  readiness: fake
+- kind: GroupEpicNote
+  group: group.gitlab.hfl.dev
+  version: v1alpha1
+  plural: groupepicnotes
+  shape: crud
+  create:
+    method: POST
+    path: /groups/{id}/epics/{noteable_id}/notes
+  read:
+    method: GET
+    path: /groups/{id}/epics/{noteable_id}/notes/{note_id}
+  update:
+    method: PUT
+    path: /groups/{id}/epics/{noteable_id}/notes/{note_id}
+  delete:
+    method: DELETE
+    path: /groups/{id}/epics/{noteable_id}/notes/{note_id}
+  params:
+  - name: id
+    field: groupID
+  - name: noteable_id
+    field: noteableID
+  id:
+    param: note_id
+    from: id
+  writeOnly:
+  - created_at
+  - merge_request_diff_head_sha
+  createOnly:
+  - created_at
+  - internal
+  - merge_request_diff_head_sha
+  terraform: []
+  sample:
+    groupID: example-id
+    noteableID: example-noteable-id
+    body: Tracked in the runbook.
+  serverFields:
+    author: {}
+    commands_changes: {}
+    commit_id: 7b09ce7e6f80347baf0316c8c94cdba9a0a7e91d
+    imported: false
+    imported_from: github
+    noteable_id: 1
+    noteable_iid: 1
+    noteable_type: Issue
+    position: {}
+    project_id: 1
+    resolvable: false
+    resolved: false
+    resolved_at: '2022-01-31T15:10:44.988Z'
+    resolved_by: {}
+    suggestions: []
+    system: false
+    type: DiscussionNote
+    updated_at: '2022-01-31T15:10:44.988Z'
+  readiness: fake
+- kind: GroupEpicNoteAwardEmoji
+  group: group.gitlab.hfl.dev
+  version: v1alpha1
+  plural: groupepicnoteawardemojis
+  shape: crud
+  create:
+    method: POST
+    path: /groups/{id}/epics/{epic_iid}/notes/{note_id}/award_emoji
+  read:
+    method: GET
+    path: /groups/{id}/epics/{epic_iid}/notes/{note_id}/award_emoji/{award_id}
+  delete:
+    method: DELETE
+    path: /groups/{id}/epics/{epic_iid}/notes/{note_id}/award_emoji/{award_id}
+  params:
+  - name: id
+    field: groupID
+  - name: epic_iid
+    field: epicIid
+  - name: note_id
+    field: noteID
+  id:
+    param: award_id
+    from: id
+  terraform: []
+  sample:
+    groupID: example-id
+    epicIid: example-epic-iid
+    noteID: example-note-id
+    name: eyes
+  serverFields:
+    awardable_id: 42
+    awardable_type: Issue
+    created_at: '2019-01-10T13:39:08Z'
+    updated_at: '2020-06-28T10:52:04Z'
+    url: https://example.com/emojis/example.gif
+    user: {}
+  readiness: fake
 - kind: GroupIssueBoardList
   group: group.gitlab.hfl.dev
   version: v1alpha1
@@ -5133,6 +5322,63 @@ kinds:
   serverFields:
     encoding: UTF-8
     wiki_page_meta_id: 123
+  readiness: fake
+- kind: GroupWikiPageNote
+  group: group.gitlab.hfl.dev
+  version: v1alpha1
+  plural: groupwikipagenotes
+  shape: crud
+  create:
+    method: POST
+    path: /groups/{id}/wiki_pages/{noteable_id}/notes
+  read:
+    method: GET
+    path: /groups/{id}/wiki_pages/{noteable_id}/notes/{note_id}
+  update:
+    method: PUT
+    path: /groups/{id}/wiki_pages/{noteable_id}/notes/{note_id}
+  delete:
+    method: DELETE
+    path: /groups/{id}/wiki_pages/{noteable_id}/notes/{note_id}
+  params:
+  - name: id
+    field: groupID
+  - name: noteable_id
+    field: noteableID
+  id:
+    param: note_id
+    from: id
+  writeOnly:
+  - created_at
+  - merge_request_diff_head_sha
+  createOnly:
+  - created_at
+  - internal
+  - merge_request_diff_head_sha
+  terraform: []
+  sample:
+    groupID: example-id
+    noteableID: example-noteable-id
+    body: Tracked in the runbook.
+  serverFields:
+    author: {}
+    commands_changes: {}
+    commit_id: 7b09ce7e6f80347baf0316c8c94cdba9a0a7e91d
+    imported: false
+    imported_from: github
+    noteable_id: 1
+    noteable_iid: 1
+    noteable_type: Issue
+    position: {}
+    project_id: 1
+    resolvable: false
+    resolved: false
+    resolved_at: '2022-01-31T15:10:44.988Z'
+    resolved_by: {}
+    suggestions: []
+    system: false
+    type: DiscussionNote
+    updated_at: '2022-01-31T15:10:44.988Z'
   readiness: fake
 - kind: InstanceBroadcastMessage
   group: instance.gitlab.hfl.dev
@@ -5434,6 +5680,65 @@ kinds:
     agent_id: 1
     public_key: example-public-key
   readiness: fake
+- kind: ProjectCommitDiscussionNote
+  group: project.gitlab.hfl.dev
+  version: v1alpha1
+  plural: projectcommitdiscussionnotes
+  shape: crud
+  create:
+    method: POST
+    path: /projects/{id}/repository/commits/{noteable_id}/discussions/{discussion_id}/notes
+  read:
+    method: GET
+    path: /projects/{id}/repository/commits/{noteable_id}/discussions/{discussion_id}/notes/{note_id}
+  update:
+    method: PUT
+    path: /projects/{id}/repository/commits/{noteable_id}/discussions/{discussion_id}/notes/{note_id}
+  delete:
+    method: DELETE
+    path: /projects/{id}/repository/commits/{noteable_id}/discussions/{discussion_id}/notes/{note_id}
+  params:
+  - name: id
+    field: projectID
+  - name: noteable_id
+    field: noteableID
+  - name: discussion_id
+    field: discussionID
+  id:
+    param: note_id
+    from: id
+  writeOnly:
+  - created_at
+  createOnly:
+  - created_at
+  terraform: []
+  sample:
+    projectID: example-id
+    noteableID: example-noteable-id
+    discussionID: example-discussion-id
+    body: Tracked in the runbook.
+  serverFields:
+    author: {}
+    commands_changes: {}
+    commit_id: 7b09ce7e6f80347baf0316c8c94cdba9a0a7e91d
+    confidential: false
+    imported: false
+    imported_from: github
+    internal: false
+    noteable_id: 1
+    noteable_iid: 1
+    noteable_type: Issue
+    position: {}
+    project_id: 1
+    resolvable: false
+    resolved: false
+    resolved_at: '2022-01-31T15:10:44.988Z'
+    resolved_by: {}
+    suggestions: []
+    system: false
+    type: DiscussionNote
+    updated_at: '2022-01-31T15:10:44.988Z'
+  readiness: fake
 - kind: ProjectDebianDistribution
   group: project.gitlab.hfl.dev
   version: v1alpha1
@@ -5487,6 +5792,41 @@ kinds:
     projectID: example-id
     minimum_role: no_one_allowed
   readiness: fake
+- kind: ProjectIssueAwardEmoji
+  group: project.gitlab.hfl.dev
+  version: v1alpha1
+  plural: projectissueawardemojis
+  shape: crud
+  create:
+    method: POST
+    path: /projects/{id}/issues/{issue_iid}/award_emoji
+  read:
+    method: GET
+    path: /projects/{id}/issues/{issue_iid}/award_emoji/{award_id}
+  delete:
+    method: DELETE
+    path: /projects/{id}/issues/{issue_iid}/award_emoji/{award_id}
+  params:
+  - name: id
+    field: projectID
+  - name: issue_iid
+    field: issueIid
+  id:
+    param: award_id
+    from: id
+  terraform: []
+  sample:
+    projectID: example-id
+    issueIid: example-issue-iid
+    name: eyes
+  serverFields:
+    awardable_id: 42
+    awardable_type: Issue
+    created_at: '2019-01-10T13:39:08Z'
+    updated_at: '2020-06-28T10:52:04Z'
+    url: https://example.com/emojis/example.gif
+    user: {}
+  readiness: fake
 - kind: ProjectIssueBoardList
   group: project.gitlab.hfl.dev
   version: v1alpha1
@@ -5538,6 +5878,65 @@ kinds:
     max_issue_weight: 0
     milestone: {}
     status: {}
+  readiness: fake
+- kind: ProjectIssueDiscussionNote
+  group: project.gitlab.hfl.dev
+  version: v1alpha1
+  plural: projectissuediscussionnotes
+  shape: crud
+  create:
+    method: POST
+    path: /projects/{id}/issues/{noteable_id}/discussions/{discussion_id}/notes
+  read:
+    method: GET
+    path: /projects/{id}/issues/{noteable_id}/discussions/{discussion_id}/notes/{note_id}
+  update:
+    method: PUT
+    path: /projects/{id}/issues/{noteable_id}/discussions/{discussion_id}/notes/{note_id}
+  delete:
+    method: DELETE
+    path: /projects/{id}/issues/{noteable_id}/discussions/{discussion_id}/notes/{note_id}
+  params:
+  - name: id
+    field: projectID
+  - name: noteable_id
+    field: noteableID
+  - name: discussion_id
+    field: discussionID
+  id:
+    param: note_id
+    from: id
+  writeOnly:
+  - created_at
+  createOnly:
+  - created_at
+  terraform: []
+  sample:
+    projectID: example-id
+    noteableID: example-noteable-id
+    discussionID: example-discussion-id
+    body: Tracked in the runbook.
+  serverFields:
+    author: {}
+    commands_changes: {}
+    commit_id: 7b09ce7e6f80347baf0316c8c94cdba9a0a7e91d
+    confidential: false
+    imported: false
+    imported_from: github
+    internal: false
+    noteable_id: 1
+    noteable_iid: 1
+    noteable_type: Issue
+    position: {}
+    project_id: 1
+    resolvable: false
+    resolved: false
+    resolved_at: '2022-01-31T15:10:44.988Z'
+    resolved_by: {}
+    suggestions: []
+    system: false
+    type: DiscussionNote
+    updated_at: '2022-01-31T15:10:44.988Z'
   readiness: fake
 - kind: ProjectIssueNote
   group: project.gitlab.hfl.dev
@@ -5595,6 +5994,44 @@ kinds:
     system: false
     type: DiscussionNote
     updated_at: '2022-01-31T15:10:44.988Z'
+  readiness: fake
+- kind: ProjectIssueNoteAwardEmoji
+  group: project.gitlab.hfl.dev
+  version: v1alpha1
+  plural: projectissuenoteawardemojis
+  shape: crud
+  create:
+    method: POST
+    path: /projects/{id}/issues/{issue_iid}/notes/{note_id}/award_emoji
+  read:
+    method: GET
+    path: /projects/{id}/issues/{issue_iid}/notes/{note_id}/award_emoji/{award_id}
+  delete:
+    method: DELETE
+    path: /projects/{id}/issues/{issue_iid}/notes/{note_id}/award_emoji/{award_id}
+  params:
+  - name: id
+    field: projectID
+  - name: issue_iid
+    field: issueIid
+  - name: note_id
+    field: noteID
+  id:
+    param: award_id
+    from: id
+  terraform: []
+  sample:
+    projectID: example-id
+    issueIid: example-issue-iid
+    noteID: example-note-id
+    name: eyes
+  serverFields:
+    awardable_id: 42
+    awardable_type: Issue
+    created_at: '2019-01-10T13:39:08Z'
+    updated_at: '2020-06-28T10:52:04Z'
+    url: https://example.com/emojis/example.gif
+    user: {}
   readiness: fake
 - kind: ProjectMergeRequest
   group: project.gitlab.hfl.dev
@@ -5747,6 +6184,41 @@ kinds:
     source_rule: {}
     users: []
   readiness: fake
+- kind: ProjectMergeRequestAwardEmoji
+  group: project.gitlab.hfl.dev
+  version: v1alpha1
+  plural: projectmergerequestawardemojis
+  shape: crud
+  create:
+    method: POST
+    path: /projects/{id}/merge_requests/{merge_request_iid}/award_emoji
+  read:
+    method: GET
+    path: /projects/{id}/merge_requests/{merge_request_iid}/award_emoji/{award_id}
+  delete:
+    method: DELETE
+    path: /projects/{id}/merge_requests/{merge_request_iid}/award_emoji/{award_id}
+  params:
+  - name: id
+    field: projectID
+  - name: merge_request_iid
+    field: mergeRequestIid
+  id:
+    param: award_id
+    from: id
+  terraform: []
+  sample:
+    projectID: example-id
+    mergeRequestIid: example-merge-request-iid
+    name: eyes
+  serverFields:
+    awardable_id: 42
+    awardable_type: Issue
+    created_at: '2019-01-10T13:39:08Z'
+    updated_at: '2020-06-28T10:52:04Z'
+    url: https://example.com/emojis/example.gif
+    user: {}
+  readiness: fake
 - kind: ProjectMergeRequestBlock
   group: project.gitlab.hfl.dev
   version: v1alpha1
@@ -5778,6 +6250,103 @@ kinds:
   sample:
     projectID: example-id
     mergeRequestIid: example-merge-request-iid
+  readiness: fake
+- kind: ProjectMergeRequestDiscussionNote
+  group: project.gitlab.hfl.dev
+  version: v1alpha1
+  plural: projectmergerequestdiscussionnotes
+  shape: crud
+  create:
+    method: POST
+    path: /projects/{id}/merge_requests/{noteable_id}/discussions/{discussion_id}/notes
+  read:
+    method: GET
+    path: /projects/{id}/merge_requests/{noteable_id}/discussions/{discussion_id}/notes/{note_id}
+  update:
+    method: PUT
+    path: /projects/{id}/merge_requests/{noteable_id}/discussions/{discussion_id}/notes/{note_id}
+  delete:
+    method: DELETE
+    path: /projects/{id}/merge_requests/{noteable_id}/discussions/{discussion_id}/notes/{note_id}
+  params:
+  - name: id
+    field: projectID
+  - name: noteable_id
+    field: noteableID
+  - name: discussion_id
+    field: discussionID
+  id:
+    param: note_id
+    from: id
+  writeOnly:
+  - created_at
+  createOnly:
+  - created_at
+  terraform: []
+  sample:
+    projectID: example-id
+    noteableID: example-noteable-id
+    discussionID: example-discussion-id
+    body: Tracked in the runbook.
+  serverFields:
+    author: {}
+    commands_changes: {}
+    commit_id: 7b09ce7e6f80347baf0316c8c94cdba9a0a7e91d
+    confidential: false
+    imported: false
+    imported_from: github
+    internal: false
+    noteable_id: 1
+    noteable_iid: 1
+    noteable_type: Issue
+    position: {}
+    project_id: 1
+    resolvable: false
+    resolved: false
+    resolved_at: '2022-01-31T15:10:44.988Z'
+    resolved_by: {}
+    suggestions: []
+    system: false
+    type: DiscussionNote
+    updated_at: '2022-01-31T15:10:44.988Z'
+  readiness: fake
+- kind: ProjectMergeRequestNoteAwardEmoji
+  group: project.gitlab.hfl.dev
+  version: v1alpha1
+  plural: projectmergerequestnoteawardemojis
+  shape: crud
+  create:
+    method: POST
+    path: /projects/{id}/merge_requests/{merge_request_iid}/notes/{note_id}/award_emoji
+  read:
+    method: GET
+    path: /projects/{id}/merge_requests/{merge_request_iid}/notes/{note_id}/award_emoji/{award_id}
+  delete:
+    method: DELETE
+    path: /projects/{id}/merge_requests/{merge_request_iid}/notes/{note_id}/award_emoji/{award_id}
+  params:
+  - name: id
+    field: projectID
+  - name: merge_request_iid
+    field: mergeRequestIid
+  - name: note_id
+    field: noteID
+  id:
+    param: award_id
+    from: id
+  terraform: []
+  sample:
+    projectID: example-id
+    mergeRequestIid: example-merge-request-iid
+    noteID: example-note-id
+    name: eyes
+  serverFields:
+    awardable_id: 42
+    awardable_type: Issue
+    created_at: '2019-01-10T13:39:08Z'
+    updated_at: '2020-06-28T10:52:04Z'
+    url: https://example.com/emojis/example.gif
+    user: {}
   readiness: fake
 - kind: ProjectResourceGroup
   group: project.gitlab.hfl.dev
@@ -5851,6 +6420,309 @@ kinds:
     ssh_url_to_repo: ssh://user@gitlab.example.com/snippets/65.git
     updated_at: '2012-06-28T10:52:04Z'
     web_url: http://example.com/example/example/snippets/1
+  readiness: fake
+- kind: ProjectSnippetAwardEmoji
+  group: project.gitlab.hfl.dev
+  version: v1alpha1
+  plural: projectsnippetawardemojis
+  shape: crud
+  create:
+    method: POST
+    path: /projects/{id}/snippets/{snippet_id}/award_emoji
+  read:
+    method: GET
+    path: /projects/{id}/snippets/{snippet_id}/award_emoji/{award_id}
+  delete:
+    method: DELETE
+    path: /projects/{id}/snippets/{snippet_id}/award_emoji/{award_id}
+  params:
+  - name: id
+    field: projectID
+  - name: snippet_id
+    field: snippetID
+  id:
+    param: award_id
+    from: id
+  terraform: []
+  sample:
+    projectID: example-id
+    snippetID: example-snippet-id
+    name: eyes
+  serverFields:
+    awardable_id: 42
+    awardable_type: Issue
+    created_at: '2019-01-10T13:39:08Z'
+    updated_at: '2020-06-28T10:52:04Z'
+    url: https://example.com/emojis/example.gif
+    user: {}
+  readiness: fake
+- kind: ProjectSnippetDiscussionNote
+  group: project.gitlab.hfl.dev
+  version: v1alpha1
+  plural: projectsnippetdiscussionnotes
+  shape: crud
+  create:
+    method: POST
+    path: /projects/{id}/snippets/{noteable_id}/discussions/{discussion_id}/notes
+  read:
+    method: GET
+    path: /projects/{id}/snippets/{noteable_id}/discussions/{discussion_id}/notes/{note_id}
+  update:
+    method: PUT
+    path: /projects/{id}/snippets/{noteable_id}/discussions/{discussion_id}/notes/{note_id}
+  delete:
+    method: DELETE
+    path: /projects/{id}/snippets/{noteable_id}/discussions/{discussion_id}/notes/{note_id}
+  params:
+  - name: id
+    field: projectID
+  - name: noteable_id
+    field: noteableID
+  - name: discussion_id
+    field: discussionID
+  id:
+    param: note_id
+    from: id
+  writeOnly:
+  - created_at
+  createOnly:
+  - created_at
+  terraform: []
+  sample:
+    projectID: example-id
+    noteableID: example-noteable-id
+    discussionID: example-discussion-id
+    body: Tracked in the runbook.
+  serverFields:
+    author: {}
+    commands_changes: {}
+    commit_id: 7b09ce7e6f80347baf0316c8c94cdba9a0a7e91d
+    confidential: false
+    imported: false
+    imported_from: github
+    internal: false
+    noteable_id: 1
+    noteable_iid: 1
+    noteable_type: Issue
+    position: {}
+    project_id: 1
+    resolvable: false
+    resolved: false
+    resolved_at: '2022-01-31T15:10:44.988Z'
+    resolved_by: {}
+    suggestions: []
+    system: false
+    type: DiscussionNote
+    updated_at: '2022-01-31T15:10:44.988Z'
+  readiness: fake
+- kind: ProjectSnippetNote
+  group: project.gitlab.hfl.dev
+  version: v1alpha1
+  plural: projectsnippetnotes
+  shape: crud
+  create:
+    method: POST
+    path: /projects/{id}/snippets/{noteable_id}/notes
+  read:
+    method: GET
+    path: /projects/{id}/snippets/{noteable_id}/notes/{note_id}
+  update:
+    method: PUT
+    path: /projects/{id}/snippets/{noteable_id}/notes/{note_id}
+  delete:
+    method: DELETE
+    path: /projects/{id}/snippets/{noteable_id}/notes/{note_id}
+  params:
+  - name: id
+    field: projectID
+  - name: noteable_id
+    field: noteableID
+  id:
+    param: note_id
+    from: id
+  writeOnly:
+  - created_at
+  - merge_request_diff_head_sha
+  createOnly:
+  - created_at
+  - internal
+  - merge_request_diff_head_sha
+  terraform: []
+  sample:
+    projectID: example-id
+    noteableID: example-noteable-id
+    body: Tracked in the runbook.
+  serverFields:
+    author: {}
+    commands_changes: {}
+    commit_id: 7b09ce7e6f80347baf0316c8c94cdba9a0a7e91d
+    imported: false
+    imported_from: github
+    noteable_id: 1
+    noteable_iid: 1
+    noteable_type: Issue
+    position: {}
+    project_id: 1
+    resolvable: false
+    resolved: false
+    resolved_at: '2022-01-31T15:10:44.988Z'
+    resolved_by: {}
+    suggestions: []
+    system: false
+    type: DiscussionNote
+    updated_at: '2022-01-31T15:10:44.988Z'
+  readiness: fake
+- kind: ProjectSnippetNoteAwardEmoji
+  group: project.gitlab.hfl.dev
+  version: v1alpha1
+  plural: projectsnippetnoteawardemojis
+  shape: crud
+  create:
+    method: POST
+    path: /projects/{id}/snippets/{snippet_id}/notes/{note_id}/award_emoji
+  read:
+    method: GET
+    path: /projects/{id}/snippets/{snippet_id}/notes/{note_id}/award_emoji/{award_id}
+  delete:
+    method: DELETE
+    path: /projects/{id}/snippets/{snippet_id}/notes/{note_id}/award_emoji/{award_id}
+  params:
+  - name: id
+    field: projectID
+  - name: snippet_id
+    field: snippetID
+  - name: note_id
+    field: noteID
+  id:
+    param: award_id
+    from: id
+  terraform: []
+  sample:
+    projectID: example-id
+    snippetID: example-snippet-id
+    noteID: example-note-id
+    name: eyes
+  serverFields:
+    awardable_id: 42
+    awardable_type: Issue
+    created_at: '2019-01-10T13:39:08Z'
+    updated_at: '2020-06-28T10:52:04Z'
+    url: https://example.com/emojis/example.gif
+    user: {}
+  readiness: fake
+- kind: ProjectVulnerabilityNote
+  group: project.gitlab.hfl.dev
+  version: v1alpha1
+  plural: projectvulnerabilitynotes
+  shape: crud
+  create:
+    method: POST
+    path: /projects/{id}/vulnerabilities/{noteable_id}/notes
+  read:
+    method: GET
+    path: /projects/{id}/vulnerabilities/{noteable_id}/notes/{note_id}
+  update:
+    method: PUT
+    path: /projects/{id}/vulnerabilities/{noteable_id}/notes/{note_id}
+  delete:
+    method: DELETE
+    path: /projects/{id}/vulnerabilities/{noteable_id}/notes/{note_id}
+  params:
+  - name: id
+    field: projectID
+  - name: noteable_id
+    field: noteableID
+  id:
+    param: note_id
+    from: id
+  writeOnly:
+  - created_at
+  - merge_request_diff_head_sha
+  createOnly:
+  - created_at
+  - internal
+  - merge_request_diff_head_sha
+  terraform: []
+  sample:
+    projectID: example-id
+    noteableID: example-noteable-id
+    body: Tracked in the runbook.
+  serverFields:
+    author: {}
+    commands_changes: {}
+    commit_id: 7b09ce7e6f80347baf0316c8c94cdba9a0a7e91d
+    imported: false
+    imported_from: github
+    noteable_id: 1
+    noteable_iid: 1
+    noteable_type: Issue
+    position: {}
+    project_id: 1
+    resolvable: false
+    resolved: false
+    resolved_at: '2022-01-31T15:10:44.988Z'
+    resolved_by: {}
+    suggestions: []
+    system: false
+    type: DiscussionNote
+    updated_at: '2022-01-31T15:10:44.988Z'
+  readiness: fake
+- kind: ProjectWikiPageNote
+  group: project.gitlab.hfl.dev
+  version: v1alpha1
+  plural: projectwikipagenotes
+  shape: crud
+  create:
+    method: POST
+    path: /projects/{id}/wiki_pages/{noteable_id}/notes
+  read:
+    method: GET
+    path: /projects/{id}/wiki_pages/{noteable_id}/notes/{note_id}
+  update:
+    method: PUT
+    path: /projects/{id}/wiki_pages/{noteable_id}/notes/{note_id}
+  delete:
+    method: DELETE
+    path: /projects/{id}/wiki_pages/{noteable_id}/notes/{note_id}
+  params:
+  - name: id
+    field: projectID
+  - name: noteable_id
+    field: noteableID
+  id:
+    param: note_id
+    from: id
+  writeOnly:
+  - created_at
+  - merge_request_diff_head_sha
+  createOnly:
+  - created_at
+  - internal
+  - merge_request_diff_head_sha
+  terraform: []
+  sample:
+    projectID: example-id
+    noteableID: example-noteable-id
+    body: Tracked in the runbook.
+  serverFields:
+    author: {}
+    commands_changes: {}
+    commit_id: 7b09ce7e6f80347baf0316c8c94cdba9a0a7e91d
+    imported: false
+    imported_from: github
+    noteable_id: 1
+    noteable_iid: 1
+    noteable_type: Issue
+    position: {}
+    project_id: 1
+    resolvable: false
+    resolved: false
+    resolved_at: '2022-01-31T15:10:44.988Z'
+    resolved_by: {}
+    suggestions: []
+    system: false
+    type: DiscussionNote
+    updated_at: '2022-01-31T15:10:44.988Z'
   readiness: fake
 - kind: UserEmail
   group: user.gitlab.hfl.dev

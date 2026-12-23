@@ -133,7 +133,11 @@ rules:
   - groupdependencyproxies
   - groupdependencyproxyimagettlpolicies
   - groupdeploytokens
+  - groupepicawardemojis
   - groupepicboards
+  - groupepicdiscussionnotes
+  - groupepicnoteawardemojis
+  - groupepicnotes
   - grouphooks
   - groupintegrationdatadogs
   - groupintegrationharbors
@@ -161,6 +165,7 @@ rules:
   - groupsubscriptionbudgetcaps
   - groupsubscriptionbudgetcapuseroverrides
   - groupvariables
+  - groupwikipagenotes
   - groupwikipages
   - securityattributecategories
   verbs: [get, list, watch, update, patch]
@@ -176,7 +181,11 @@ rules:
   - groupdependencyproxies/status
   - groupdependencyproxyimagettlpolicies/status
   - groupdeploytokens/status
+  - groupepicawardemojis/status
   - groupepicboards/status
+  - groupepicdiscussionnotes/status
+  - groupepicnoteawardemojis/status
+  - groupepicnotes/status
   - grouphooks/status
   - groupintegrationdatadogs/status
   - groupintegrationharbors/status
@@ -204,6 +213,7 @@ rules:
   - groupsubscriptionbudgetcaps/status
   - groupsubscriptionbudgetcapuseroverrides/status
   - groupvariables/status
+  - groupwikipagenotes/status
   - groupwikipages/status
   - securityattributecategories/status
   verbs: [get, update, patch]
@@ -219,7 +229,11 @@ rules:
   - groupdependencyproxies/finalizers
   - groupdependencyproxyimagettlpolicies/finalizers
   - groupdeploytokens/finalizers
+  - groupepicawardemojis/finalizers
   - groupepicboards/finalizers
+  - groupepicdiscussionnotes/finalizers
+  - groupepicnoteawardemojis/finalizers
+  - groupepicnotes/finalizers
   - grouphooks/finalizers
   - groupintegrationdatadogs/finalizers
   - groupintegrationharbors/finalizers
@@ -247,6 +261,7 @@ rules:
   - groupsubscriptionbudgetcaps/finalizers
   - groupsubscriptionbudgetcapuseroverrides/finalizers
   - groupvariables/finalizers
+  - groupwikipagenotes/finalizers
   - groupwikipages/finalizers
   - securityattributecategories/finalizers
   verbs: [update]
@@ -373,6 +388,7 @@ rules:
   - projectcicdcatalogs
   - projectclusteragenturlconfigurations
   - projectclusters
+  - projectcommitdiscussionnotes
   - projectcomplianceframeworkses
   - projectcontainerrepositoryprotections
   - projectcontainerscannings
@@ -406,9 +422,12 @@ rules:
   - projectintegrationredmines
   - projectintegrationtelegrams
   - projectintegrationyoutracks
+  - projectissueawardemojis
   - projectissueboardlists
   - projectissueboards
+  - projectissuediscussionnotes
   - projectissuelinks
+  - projectissuenoteawardemojis
   - projectissuenotes
   - projectissues
   - projectjobtokengrouppolicieses
@@ -419,7 +438,10 @@ rules:
   - projectlevelnotificationses
   - projectmemberships
   - projectmergerequestapprovalrules
+  - projectmergerequestawardemojis
   - projectmergerequestblocks
+  - projectmergerequestdiscussionnotes
+  - projectmergerequestnoteawardemojis
   - projectmergerequestnotes
   - projectmergerequests
   - projectmilestones
@@ -441,10 +463,16 @@ rules:
   - projectserviceaccountaccesstokens
   - projectserviceaccounts
   - projectsharegroups
+  - projectsnippetawardemojis
+  - projectsnippetdiscussionnotes
+  - projectsnippetnoteawardemojis
+  - projectsnippetnotes
   - projectsnippets
   - projecttags
   - projecttargetbranchrules
   - projectvariables
+  - projectvulnerabilitynotes
+  - projectwikipagenotes
   - projectwikipages
   - projectworkitemsavedviews
   verbs: [get, list, watch, update, patch]
@@ -457,6 +485,7 @@ rules:
   - projectcicdcatalogs/status
   - projectclusteragenturlconfigurations/status
   - projectclusters/status
+  - projectcommitdiscussionnotes/status
   - projectcomplianceframeworkses/status
   - projectcontainerrepositoryprotections/status
   - projectcontainerscannings/status
@@ -490,9 +519,12 @@ rules:
   - projectintegrationredmines/status
   - projectintegrationtelegrams/status
   - projectintegrationyoutracks/status
+  - projectissueawardemojis/status
   - projectissueboardlists/status
   - projectissueboards/status
+  - projectissuediscussionnotes/status
   - projectissuelinks/status
+  - projectissuenoteawardemojis/status
   - projectissuenotes/status
   - projectissues/status
   - projectjobtokengrouppolicieses/status
@@ -503,7 +535,10 @@ rules:
   - projectlevelnotificationses/status
   - projectmemberships/status
   - projectmergerequestapprovalrules/status
+  - projectmergerequestawardemojis/status
   - projectmergerequestblocks/status
+  - projectmergerequestdiscussionnotes/status
+  - projectmergerequestnoteawardemojis/status
   - projectmergerequestnotes/status
   - projectmergerequests/status
   - projectmilestones/status
@@ -525,10 +560,16 @@ rules:
   - projectserviceaccountaccesstokens/status
   - projectserviceaccounts/status
   - projectsharegroups/status
+  - projectsnippetawardemojis/status
+  - projectsnippetdiscussionnotes/status
+  - projectsnippetnoteawardemojis/status
+  - projectsnippetnotes/status
   - projectsnippets/status
   - projecttags/status
   - projecttargetbranchrules/status
   - projectvariables/status
+  - projectvulnerabilitynotes/status
+  - projectwikipagenotes/status
   - projectwikipages/status
   - projectworkitemsavedviews/status
   verbs: [get, update, patch]
@@ -541,6 +582,7 @@ rules:
   - projectcicdcatalogs/finalizers
   - projectclusteragenturlconfigurations/finalizers
   - projectclusters/finalizers
+  - projectcommitdiscussionnotes/finalizers
   - projectcomplianceframeworkses/finalizers
   - projectcontainerrepositoryprotections/finalizers
   - projectcontainerscannings/finalizers
@@ -574,9 +616,12 @@ rules:
   - projectintegrationredmines/finalizers
   - projectintegrationtelegrams/finalizers
   - projectintegrationyoutracks/finalizers
+  - projectissueawardemojis/finalizers
   - projectissueboardlists/finalizers
   - projectissueboards/finalizers
+  - projectissuediscussionnotes/finalizers
   - projectissuelinks/finalizers
+  - projectissuenoteawardemojis/finalizers
   - projectissuenotes/finalizers
   - projectissues/finalizers
   - projectjobtokengrouppolicieses/finalizers
@@ -587,7 +632,10 @@ rules:
   - projectlevelnotificationses/finalizers
   - projectmemberships/finalizers
   - projectmergerequestapprovalrules/finalizers
+  - projectmergerequestawardemojis/finalizers
   - projectmergerequestblocks/finalizers
+  - projectmergerequestdiscussionnotes/finalizers
+  - projectmergerequestnoteawardemojis/finalizers
   - projectmergerequestnotes/finalizers
   - projectmergerequests/finalizers
   - projectmilestones/finalizers
@@ -609,10 +657,16 @@ rules:
   - projectserviceaccountaccesstokens/finalizers
   - projectserviceaccounts/finalizers
   - projectsharegroups/finalizers
+  - projectsnippetawardemojis/finalizers
+  - projectsnippetdiscussionnotes/finalizers
+  - projectsnippetnoteawardemojis/finalizers
+  - projectsnippetnotes/finalizers
   - projectsnippets/finalizers
   - projecttags/finalizers
   - projecttargetbranchrules/finalizers
   - projectvariables/finalizers
+  - projectvulnerabilitynotes/finalizers
+  - projectwikipagenotes/finalizers
   - projectwikipages/finalizers
   - projectworkitemsavedviews/finalizers
   verbs: [update]
