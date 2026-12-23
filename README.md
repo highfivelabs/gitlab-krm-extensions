@@ -391,9 +391,10 @@ and pass `--groups` to the manager.
   object removes the override.
 - `InstanceNamespaceQuota` sets a namespace's compute minutes, purchased
   storage and subscription attributes (an administrator's token). GitLab has
-  deprecated this call since 17.8. A self-managed instance does not answer
-  the compute minutes, so they are written when the spec changes and not
-  compared. Deleting the object leaves the values.
+  deprecated this call since 17.8. Only GitLab.com
+  answers these values, so they are written when the spec changes and not
+  compared. `Group` and `User` have the compute minutes too: set them in one
+  place, or the two objects overwrite each other. Deleting the object leaves the values.
 - Many kinds need GitLab Premium or Ultimate, or an administrator's token;
   they are proven on the fake only (readiness `fake`).
 

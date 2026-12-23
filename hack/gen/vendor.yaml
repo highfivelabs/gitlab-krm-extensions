@@ -199,7 +199,7 @@ overrides:
     # The override is read back as override_limit and override_ttl.
     "/admin/sidekiq/concurrency_limits/{worker_class}": [limit, ttl]
     # No read of a namespace answers its subscription's attributes as sent.
-    "/namespaces/{id}": [shared_runners_minutes_limit, extra_shared_runners_minutes_limit, gitlab_subscription_attributes]
+    "/namespaces/{id}": [shared_runners_minutes_limit, extra_shared_runners_minutes_limit, additional_purchased_storage_size, additional_purchased_storage_ends_on, gitlab_subscription_attributes]
     # Written as IDs or actions and read back as whole objects, another
     # field, or not at all.
     "/projects/{id}/merge_requests/{merge_request_iid}": [add_labels, remove_labels, assignee_id, assignee_ids, reviewer_ids, milestone, milestone_id, remove_source_branch, approvals_before_merge, allow_collaboration, allow_maintainer_to_push]
@@ -361,6 +361,8 @@ describe:
     spec.ttl: How many seconds the override lasts. The manager sets it again when it has run out.
   InstanceNamespaceQuota:
     spec.namespaceID: The namespace, by ID or full path. Deleting this object leaves the values as they are.
+    spec.shared_runners_minutes_limit: Set it here or on the Group or User, not on both.
+    spec.extra_shared_runners_minutes_limit: Set it here or on the Group or User, not on both.
   ProjectIssueNote:
     spec.noteableID: The issue's number in the project (its IID).
   ProjectMergeRequestApprovalRule:

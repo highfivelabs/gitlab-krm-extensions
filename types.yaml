@@ -5260,6 +5260,8 @@ kinds:
   - name: id
     field: namespaceID
   writeOnly:
+  - additional_purchased_storage_ends_on
+  - additional_purchased_storage_size
   - extra_shared_runners_minutes_limit
   - gitlab_subscription_attributes
   - shared_runners_minutes_limit
@@ -5267,7 +5269,6 @@ kinds:
   sample:
     namespaceID: example-id
     shared_runners_minutes_limit: 400
-    additional_purchased_storage_ends_on: example-additional-purchased-storage-ends-on
   serverFields:
     avatar_url: https://example.com/avatar/12345
     billable_members_count: 2
