@@ -20,6 +20,9 @@ create:
     }
   variables: {groupId: "gid://gitlab/Group/{groupId}", name: "{name}", content: "{content}"}
   result: groupSavedReplyCreate/savedReply
+  refusals:
+    source: https://docs.gitlab.com/api/graphql/#mutations
+    messages: ["you don't have permission to perform this action"]
 read:
   query: |
     query GroupSavedReply($fullPath: ID!, $id: GroupsSavedReplyID!) {

@@ -17,6 +17,9 @@ create:
     }
   variables: {name: "{name}", content: "{content}"}
   result: savedReplyCreate/savedReply
+  refusals:
+    source: https://docs.gitlab.com/api/graphql/#mutations
+    messages: ["you don't have permission to perform this action"]
 read:
   query: |
     query UserSavedReply($id: UsersSavedReplyID!) {

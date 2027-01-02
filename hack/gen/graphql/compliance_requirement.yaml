@@ -21,6 +21,9 @@ create:
   variables:
     input: {complianceFrameworkId: "{frameworkId}", params: {name: "{name}", description: "{description}"}}
   result: createComplianceRequirement/requirement
+  refusals:
+    source: https://docs.gitlab.com/api/graphql/#mutations
+    messages: ["you don't have permission to perform this action"]
 read:
   query: |
     query ComplianceRequirements($fullPath: ID!, $id: ComplianceManagementFrameworkID!) {
