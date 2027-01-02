@@ -34,6 +34,9 @@ create:
       description: "{description}"
       multipleSelection: "{multipleSelection}"
   result: securityCategoryCreate/securityCategory
+  refusals:
+    source: https://docs.gitlab.com/api/graphql/#mutations
+    messages: ["you don't have permission to perform this action"]
 read:
   query: |
     query SecurityAttributeCategory($groupIds: [ID!]!) {

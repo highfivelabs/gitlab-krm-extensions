@@ -6899,6 +6899,10 @@ kinds:
             description: "{description}"
       result: createComplianceRequirement/requirement
       errors: createComplianceRequirement/errors
+      refusals:
+        source: https://docs.gitlab.com/api/graphql/#mutations
+        messages:
+        - you don't have permission to perform this action
   read:
     method: POST
     path: /api/graphql
@@ -7047,6 +7051,10 @@ kinds:
         hideClosedList: "{hide_closed_list}"
       result: epicBoardCreate/epicBoard
       errors: epicBoardCreate/errors
+      refusals:
+        source: https://docs.gitlab.com/api/graphql/#mutations
+        messages:
+        - you don't have permission to perform this action
   read:
     method: GET
     path: /groups/{groupPath}/epic_boards/{id}
@@ -7104,6 +7112,10 @@ kinds:
         content: "{content}"
       result: groupSavedReplyCreate/savedReply
       errors: groupSavedReplyCreate/errors
+      refusals:
+        source: https://docs.gitlab.com/api/graphql/#mutations
+        messages:
+        - you don't have permission to perform this action
   read:
     method: POST
     path: /api/graphql
@@ -7557,6 +7569,10 @@ kinds:
           jobTokenPolicies: "{jobTokenPolicies}"
       result: ciJobTokenScopeAddGroupOrProject/ciJobTokenScopeAllowlistEntry
       errors: ciJobTokenScopeAddGroupOrProject/errors
+      refusals:
+        source: https://docs.gitlab.com/api/graphql/#mutations
+        messages:
+        - you don't have permission to perform this action
   read:
     method: POST
     path: /api/graphql
@@ -7634,6 +7650,10 @@ kinds:
           jobTokenPolicies: "{jobTokenPolicies}"
       result: ciJobTokenScopeAddGroupOrProject/ciJobTokenScopeAllowlistEntry
       errors: ciJobTokenScopeAddGroupOrProject/errors
+      refusals:
+        source: https://docs.gitlab.com/api/graphql/#mutations
+        messages:
+        - you don't have permission to perform this action
   read:
     method: POST
     path: /api/graphql
@@ -7750,6 +7770,10 @@ kinds:
         content: "{content}"
       result: projectSavedReplyCreate/savedReply
       errors: projectSavedReplyCreate/errors
+      refusals:
+        source: https://docs.gitlab.com/api/graphql/#mutations
+        messages:
+        - you don't have permission to perform this action
   read:
     method: POST
     path: /api/graphql
@@ -7899,6 +7923,10 @@ kinds:
           targetBranch: "{targetBranch}"
       result: projectTargetBranchRuleCreate/targetBranchRule
       errors: projectTargetBranchRuleCreate/errors
+      refusals:
+        source: https://docs.gitlab.com/api/graphql/#mutations
+        messages:
+        - you don't have permission to perform this action
   read:
     method: POST
     path: /api/graphql
@@ -8021,6 +8049,10 @@ kinds:
           sort: "{sort}"
       result: workItemSavedViewCreate/savedView
       errors: workItemSavedViewCreate/errors
+      refusals:
+        source: https://docs.gitlab.com/api/graphql/#mutations
+        messages:
+        - you don't have permission to perform this action
   read:
     method: POST
     path: /api/graphql
@@ -8098,6 +8130,10 @@ kinds:
           multipleSelection: "{multipleSelection}"
       result: securityCategoryCreate/securityCategory
       errors: securityCategoryCreate/errors
+      refusals:
+        source: https://docs.gitlab.com/api/graphql/#mutations
+        messages:
+        - you don't have permission to perform this action
   read:
     method: POST
     path: /api/graphql
@@ -8167,6 +8203,10 @@ kinds:
         content: "{content}"
       result: savedReplyCreate/savedReply
       errors: savedReplyCreate/errors
+      refusals:
+        source: https://docs.gitlab.com/api/graphql/#mutations
+        messages:
+        - you don't have permission to perform this action
   read:
     method: POST
     path: /api/graphql

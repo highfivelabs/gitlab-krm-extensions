@@ -150,3 +150,18 @@
          kind = src.get("kind") or ctx["camel"](words)
          # group: the API group's first label, where the Terraform type's
          # first word is not the area (Anthropic's anthropic_beta_agent: the
+--- a/graphqlgen.py
++++ b/graphqlgen.py
+@@ -355,6 +355,12 @@
+         errors = f"{root}/errors"
+     if errors:
+         g["errors"] = errors
++    if src.get("refusals"):
++        if name != "create":
++            sys.exit(f"{where}: only a create says what it refuses")
++        if not src["refusals"].get("source"):
++            sys.exit(f"{where}: refusals needs a source: where the vendor says it")
++        g["refusals"] = src["refusals"]
+     if src.get("exists"):
+         if name != "read":
+             sys.exit(f"{where}: only a read says whether the object exists")

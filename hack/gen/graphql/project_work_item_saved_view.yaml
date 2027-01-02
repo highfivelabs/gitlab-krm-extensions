@@ -49,6 +49,9 @@ create:
       displaySettings: "{displaySettings}"
       sort: "{sort}"
   result: workItemSavedViewCreate/savedView
+  refusals:
+    source: https://docs.gitlab.com/api/graphql/#mutations
+    messages: ["you don't have permission to perform this action"]
 read:
   query: |
     query ProjectWorkItemSavedView($projectPath: ID!, $id: WorkItemsSavedViewsSavedViewID!) {

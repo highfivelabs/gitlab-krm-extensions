@@ -46,6 +46,9 @@ create:
   variables:
     input: {projectPath: "{projectPath}", targetPath: "{targetPath}", defaultPermissions: false, jobTokenPolicies: "{jobTokenPolicies}"}
   result: ciJobTokenScopeAddGroupOrProject/ciJobTokenScopeAllowlistEntry
+  refusals:
+    source: https://docs.gitlab.com/api/graphql/#mutations
+    messages: ["you don't have permission to perform this action"]
 update:
   query: |
     mutation UpdateProjectJobTokenGroupPolicies($input: CiJobTokenScopeUpdatePoliciesInput!) {

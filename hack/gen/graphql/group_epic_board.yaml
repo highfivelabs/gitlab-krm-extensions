@@ -22,6 +22,9 @@ create:
     }
   variables: {groupPath: "{groupPath}", name: "{name}", hideBacklogList: "{hide_backlog_list}", hideClosedList: "{hide_closed_list}"}
   result: epicBoardCreate/epicBoard
+  refusals:
+    source: https://docs.gitlab.com/api/graphql/#mutations
+    messages: ["you don't have permission to perform this action"]
 read:
   method: GET
   path: /groups/{groupPath}/epic_boards/{id}

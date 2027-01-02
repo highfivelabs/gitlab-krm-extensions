@@ -21,6 +21,9 @@ create:
   variables:
     input: {projectId: "gid://gitlab/Project/{projectId}", name: "{name}", targetBranch: "{targetBranch}"}
   result: projectTargetBranchRuleCreate/targetBranchRule
+  refusals:
+    source: https://docs.gitlab.com/api/graphql/#mutations
+    messages: ["you don't have permission to perform this action"]
 read:
   query: |
     query ProjectTargetBranchRules($fullPath: ID!) {
